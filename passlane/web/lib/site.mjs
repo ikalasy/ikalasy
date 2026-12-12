@@ -480,7 +480,7 @@ ${sample.map((q, i) => questionHtml(q, i + 1, sample.length, { headingLevel: 'h3
 <dl class="facts">
   <div><dt>Practice questions</dt><dd>${pack.questions.length}</dd></div>
   <div><dt>Topics</dt><dd>${pack.topics.length}</dd></div>
-  ${examLen ? `<div><dt>Simulated exam</dt><dd>${examLen} questions</dd></div>` : ''}
+  ${examLen ? `<div><dt>Simulated exam</dt><dd>${examLen}<span class="unit"> questions</span></dd></div>` : ''}
   <div><dt>Pass mark in the app</dt><dd>${percent(passMark)}</dd></div>
 </dl>
 <p class="small">PassLane's exam simulator models this test as ${examLen ? `${examLen} questions with ` : ''}a pass mark of ${percent(passMark)}. The exact length and pass mark can differ by state, so check your state's CDL manual.</p>

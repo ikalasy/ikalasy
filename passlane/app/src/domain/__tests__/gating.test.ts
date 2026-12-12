@@ -18,7 +18,7 @@ function expected(feature: Feature, packFree: boolean, isPlus: boolean, used: nu
   return { allowed: false, reason: 'plusFeature' };
 }
 
-const table: Array<[Feature, boolean, boolean, number]> = [];
+const table: [Feature, boolean, boolean, number][] = [];
 for (const f of FEATURES) for (const packFree of [true, false]) for (const isPlus of [true, false]) for (const used of [0, 1]) {
   table.push([f, packFree, isPlus, used]);
 }

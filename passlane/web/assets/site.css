@@ -244,3 +244,4 @@ a.route:hover .route-title { text-decoration: underline; }
   .answer[open] .answer-body { display: block; }
 }
 .feedback .answer-body { border-left: 0; padding-left: 0; }
+.facts .unit { font: 600 .85rem/1 var(--body); font-stretch: normal; color: var(--muted); }

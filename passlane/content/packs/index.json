@@ -19,5 +19,12 @@
     "description": "Driving, coupling, uncoupling and inspecting tractor-trailers and other combination vehicles, including their trailer air brakes.",
     "free": false,
     "questionCount": 55
+  },
+  {
+    "packId": "cdl-hazardous-materials",
+    "title": "Hazardous Materials",
+    "description": "The rules for carrying hazardous materials: shipping papers, labels and placards, loading, driving and parking, and what to do in an emergency.",
+    "free": false,
+    "questionCount": 59
   }
 ]

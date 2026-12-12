@@ -36,7 +36,7 @@ describe('validatePack', () => {
     expect(validatePack(hostile).length).toBeGreaterThan(0);
   });
 
-  const cases: Array<[string, (p: any) => void, RegExp]> = [
+  const cases: [string, (p: any) => void, RegExp][] = [
     ['packId not kebab', (p) => { p.packId = 'General_Knowledge'; }, /packId/],
     ['packId with trailing dash', (p) => { p.packId = 'cdl-'; }, /packId/],
     ['missing exam', (p) => { delete p.exam; }, /exam/],

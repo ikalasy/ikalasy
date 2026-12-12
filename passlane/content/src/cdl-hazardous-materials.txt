@@ -1,0 +1,491 @@
+@pack cdl-hazardous-materials
+@prefix hm
+@exam cdl
+@title Hazardous Materials
+@description The rules for carrying hazardous materials: shipping papers, labels and placards, loading, driving and parking, and what to do in an emergency.
+@version 1
+@free false
+@passMark 0.8
+@examQuestionCount 30
+
+## roles | Purpose of the rules and who does what
+
+Q What are the three main goals of the hazardous materials rules?
+- To lower costs, speed up deliveries and reduce paperwork
+* To contain the material, communicate the risk, and ensure safe drivers and equipment
+- To tax dangerous goods, track drivers and limit routes
+- To protect the cargo, the shipper and the carrier's profits
+E The rules aim to keep the material contained in safe packaging, to communicate its risk to everyone through papers, labels and placards, and to make sure drivers and equipment are safe.
+S 9.1
+
+Q Who decides a hazardous material's proper shipping name, hazard class, identification number and packing group?
+* The shipper
+- The driver
+- The consignee who receives it
+- The police at a weigh station
+E The shipper uses the hazardous materials rules to decide the proper shipping name, hazard class, ID number, packing group, packaging, labels, markings and placards.
+S 9.2
+
+Q Who certifies on the shipping paper that a hazardous materials shipment has been prepared according to the rules?
+- The driver
+- The receiving business
+- A state inspector
+* The shipper
+E The shipper packages, marks and labels the material, prepares the shipping paper, and signs a certification that the shipment has been prepared according to the rules.
+S 9.2
+
+Q Who reports accidents and incidents involving hazardous materials to the proper government agency?
+- The shipper
+- The manufacturer of the packaging
+- Only the police
+* The carrier
+E The carrier takes the shipment to its destination, checks that the shipper has named, labeled and marked it correctly, refuses improper shipments, and reports accidents and incidents to the proper government agency.
+S 9.2
+
+Q A shipper offers you a package of hazardous materials that is leaking. What should you do?
+- Accept it and wrap it in plastic
+- Accept it if the leak is small
+* Refuse it
+- Accept it and drive straight to the destination
+E Part of the driver's job is to refuse leaking packages and shipments, and to make sure the shipper has identified, marked and labeled the material.
+S 9.2
+
+Q Which of these is one of the driver's duties for a hazardous materials shipment?
+- Choosing the hazard class of the material
+* Placarding the vehicle when loading, if placards are required
+- Signing the shipper's certification
+- Writing the emergency response telephone number on the paper
+E The driver checks the shipment, refuses leaking packages, placards the vehicle when loading if required, transports the load safely without delay, and keeps the shipping papers and emergency response information in the proper place.
+S 9.2
+
+## communication | Shipping papers, labels and placards
+
+Q What is hazard Class 3?
+- Explosives
+- Corrosives
+- Radioactive materials
+* Flammable liquids
+E Class 3 is flammable liquids (and combustible liquids). Class 1 is explosives, Class 7 radioactive and Class 8 corrosive.
+S 9.3
+
+Q Which hazard class is corrosive material?
+- Class 2
+- Class 5
+- Class 6
+* Class 8
+E Class 8 is corrosive material. Class 2 is gases, Class 5 oxidizers and organic peroxides, and Class 6 poisons (toxic) and infectious substances.
+S 9.3
+
+Q Which hazard class is explosives?
+* Class 1
+- Class 4
+- Class 7
+- Class 9
+E Class 1 is explosives, divided into Divisions 1.1 to 1.6. Class 4 is flammable solids, Class 7 radioactive and Class 9 miscellaneous hazardous materials.
+S 9.3
+
+Q What is hazard Class 7?
+* Radioactive materials
+- Oxidizers
+- Gases
+- Miscellaneous hazardous materials
+E Class 7 is radioactive materials. Class 2 is gases, Class 5 oxidizers and organic peroxides, and Class 9 miscellaneous hazardous materials.
+S 9.3
+
+Q What does the packing group of a hazardous material tell you?
+* The degree of danger, with Packing Group I the most dangerous
+- How many packages are on the vehicle
+- The size of the box it is shipped in
+- Which trailer the material must be loaded in
+E The packing group shows the degree of danger of the material. It is shown in Roman numerals: I is the greatest danger and III the least.
+S 9.3
+
+Q In what order are the parts of a hazardous material's basic description given on the shipping paper?
+- Hazard class, packing group, shipping name, ID number
+- Packing group, hazard class, ID number, shipping name
+- Proper shipping name, weight, ID number, hazard class
+* Identification number, proper shipping name, hazard class or division, packing group
+E The basic description gives the identification number, then the proper shipping name, then the hazard class or division, then the packing group.
+S 9.3
+
+Q How can you tell which items on a shipping paper are hazardous materials when other cargo is listed too?
+* They are listed first, highlighted in a contrasting colour, or marked with an "X" or "RQ" in the hazardous materials column
+- They are written in pencil
+- They are listed on the back of the paper
+- They are listed at the bottom of the paper
+E Hazardous materials must stand out on a shipping paper: they are entered first, highlighted in a contrasting colour, or marked with an "X" (or "RQ") in the column headed "HM".
+S 9.3
+
+Q What do the letters "RQ" on a shipping paper or package mean?
+* Reportable quantity: any spill of the material during transport must be reported
+- Restricted quantity: the material may only be carried in small amounts
+- Required quarantine: the material must be kept away from food
+- Return quickly: the shipment must not be delayed
+E RQ means reportable quantity. You or your employer must report any spill of the material that occurs during transportation.
+S 9.3
+
+Q The words "Inhalation Hazard" appear on the shipping paper. What does this mean for placarding?
+- No placards are needed because the material is a gas
+- Only a placard on the front of the vehicle is needed
+- The shipper must remove all other placards
+* Poison Inhalation Hazard or Poison Gas placards are required in addition to the other placards for the hazard class
+E When the shipping paper or package says "Inhalation Hazard", the vehicle must display Poison Inhalation Hazard or Poison Gas placards as appropriate, as well as any other placards needed for the hazard class.
+S 9.3
+
+Q While you are driving, where must the hazardous materials shipping papers be kept?
+- In a locked box in the trailer
+* In a pouch on the driver's door, or in clear view within reach while your seat belt is fastened
+- In the sleeper berth
+- With the cargo, so emergency crews can find them
+E While driving, keep the shipping papers in a pouch on the driver's door or in clear view within immediate reach with your seat belt fastened, so you or emergency responders can find them quickly.
+S 9.3
+
+Q Where must the hazardous materials shipping papers be when you are out of the vehicle?
+- In your pocket
+* On the driver's seat or in a pouch on the driver's door
+- Inside the cargo area
+- Back at the shipper's office
+E When you are away from the vehicle, leave the shipping papers on the driver's seat or in the pouch on the driver's door, where emergency responders will look for them.
+S 9.3
+
+Q Which of these materials must be placarded whatever the amount carried?
+- Class 3 flammable liquids
+- Class 8 corrosives
+* Division 1.1 explosives
+- Class 9 miscellaneous hazardous materials
+E Placard Table 1 materials, such as Division 1.1, 1.2 and 1.3 explosives and Division 2.3 poison gas, must be placarded in any amount. Most other classes are placarded only at 1,001 pounds or more.
+S 9.3
+
+Q For materials in placard Table 2, at what total weight must you placard?
+- Any amount
+- 100 pounds or more
+* 1,001 pounds or more
+- 5,000 pounds or more
+E Table 2 materials must be placarded when the total gross weight of Table 2 materials on the vehicle is 1,001 pounds or more.
+S 9.3
+
+Q How far must a placard be from any other marking on the vehicle?
+- At least 1 inch
+* At least 3 inches
+- At least 12 inches
+- At least 3 feet
+E Placards must be at least 3 inches away from any other markings, and must be readable from all four directions.
+S 9.3
+
+Q When may a "DANGEROUS" placard be used?
+* Instead of separate placards when you carry 1,001 pounds or more of two or more categories of Table 2 materials
+- Whenever the right placard is not available
+- For any load that contains explosives
+- Only on empty cargo tanks
+E With two or more categories of Table 2 materials you may use DANGEROUS placards instead of separate ones, but if 2,205 pounds or more of one category is loaded at one facility, you must use the placard for that material.
+S 9.3
+
+Q What do hazardous materials labels on packages look like?
+- Round orange stickers
+- Square red tags tied to the handle
+- Black and white bar codes
+* Diamond-shaped labels that look like small placards
+E Shippers put diamond-shaped warning labels on most hazardous materials packages. They look like small versions of the placards.
+S 9.3
+
+Q When you haul hazardous waste, which document must you sign and carry?
+- A bill of lading only
+- A driver's daily log only
+* A Uniform Hazardous Waste Manifest
+- A safety data sheet signed by the receiver
+E Hazardous waste requires a Uniform Hazardous Waste Manifest, which the driver must sign and carry, along with the shipping papers.
+S 9.3
+
+Q In the Hazardous Materials Table, what does the letter "A" in the first column mean?
+- The material is extremely dangerous
+- The material may be carried by any carrier
+- The material must be carried in an approved tank
+* The material is regulated only when it is shipped by air, unless it is a hazardous substance or hazardous waste
+E An "A" in column 1 means the material is regulated only when shipped by air, unless it is a hazardous substance or hazardous waste. A "W" means it is regulated only when shipped by water in the same way.
+S 9.3
+
+## loading | Loading, unloading and bulk packaging
+
+Q What must you do with the engine before you load or unload any explosives?
+- Leave it idling so you can move quickly
+- Run it at high speed to keep the air pressure up
+* Turn it off
+- Nothing, the engine does not matter
+E Turn the engine off before loading or unloading any explosives. Then check that the cargo space has no sharp points that could damage the cargo and that cargo heaters are disabled.
+S 9.4
+
+Q How must Class 1 explosives, Class 4 flammable solids and Class 5 oxidizers be carried?
+* In a closed cargo space, unless every package is fire and water resistant or covered with a fire and water resistant tarp
+- In the tractor cab
+- As an overhang or tailgate load
+- On an open flatbed so fumes can escape
+E You may not carry these materials as overhang or tailgate loads. They must be in a closed cargo space unless all packages are fire and water resistant or covered with a fire and water resistant tarp.
+S 9.4
+
+Q Where must you never load a package labeled POISON or POISON INHALATION HAZARD?
+- At the rear of the trailer
+- Next to empty pallets
+* In the cab or sleeper, or with food for people or animals
+- On the trailer floor
+E Never carry poison or poison inhalation hazard packages in the driver's cab or sleeper, or with food meant for people or animals.
+S 9.4
+
+Q How should cylinders of compressed gas be loaded if the vehicle has no racks to hold them?
+- Stacked loosely on their sides
+* Held upright or braced lying flat on a flat floor, or in boxes that keep them from turning over
+- Hung from the roof of the cargo space
+- Standing upside down so the valves are protected
+E Without racks the floor must be flat, and cylinders must be held upright or braced lying down flat, or carried in boxes that will keep them from turning over.
+S 9.4
+
+Q What is the highest total transport index allowed for all radioactive packages in a single vehicle?
+- 10
+- 25
+* 50
+- 100
+E The transport index shows how much control a radioactive package needs in transport. The total transport index of all packages in one vehicle must not be more than 50.
+S 9.4
+
+Q Where must nitric acid never be loaded?
+* Above any other product
+- Next to the trailer doors
+- On the floor of the cargo space
+- In a closed van
+E Do not load nitric acid above any other product. Load breakable containers of corrosive liquid one by one, right side up, onto an even floor.
+S 9.4
+
+Q How should you load breakable containers of corrosive liquid by hand?
+- Roll them into place to save time
+- Stack them as high as possible
+- On their sides so they cannot tip
+* One by one, right side up, without dropping or rolling them
+E Load breakable containers of corrosive liquid one by one and keep them right side up. Do not drop or roll them, and load them onto an even floor surface.
+S 9.4
+
+Q Which of these must not be loaded together in the same vehicle?
+- Two packages of the same flammable liquid
+* Cyanides or cyanide mixtures and acids
+- Empty pallets and boxes of paper
+- Fire extinguishers and warning triangles
+E Some materials must be kept apart because they react dangerously together. For example, Division 6.1 cyanides or cyanide mixtures must not be loaded with acids.
+S 9.4
+
+Q During a trip, may you move hazardous materials from one package into another?
+- Yes, if the first package is damaged
+- Yes, if you wear gloves
+- Yes, if the shipper agrees by phone
+* No, never transfer hazardous materials from one package to another while in transit
+E Do not open any package during the trip, and never transfer hazardous materials from one package to another while in transit. You may empty a cargo tank, but not any other package while it is on the vehicle.
+S 9.4
+
+Q Someone must watch a cargo tank while it is being loaded or unloaded. Which of these is required of that person?
+* To be alert, within 25 feet of the tank, with a clear view of it
+- To be inside the building, near a telephone
+- To be in the sleeper berth of the vehicle
+- To be at least 100 feet away for safety
+E The person watching must be alert, have a clear view of the tank, be within 25 feet of it, know the hazards and emergency procedures, and be authorized and able to move the tank.
+S 9.5
+
+Q When must the manholes and valves of a cargo tank be closed?
+- Only when the tank is full
+* Before the tank is moved, however small the amount inside or short the distance
+- Only when you drive on a highway
+- Only when the tank carries flammable liquid
+E Close all manholes and valves before moving a tank of hazardous materials, no matter how small the amount in the tank or how short the distance you are going.
+S 9.5
+
+Q Before you load or unload a flammable liquid from a cargo tank, what should you do?
+- Leave the engine running at high idle
+- Open all the valves before grounding the tank
+* Turn the engine off unless you need it to run a pump, and ground the tank before opening the filling hole
+- Move the tank so it faces downhill
+E Turn off the engine unless it is needed to operate a pump. Ground the cargo tank correctly before opening the filling hole, and keep it grounded until after the filling hole is closed.
+S 9.5
+
+## driving-parking | Driving and parking rules
+
+Q Your vehicle is loaded with Division 1.1, 1.2 or 1.3 explosives. How close to the traveled part of the road may you park?
+- Right at the edge of the road
+- 2 feet from the road
+* Never within 5 feet of the traveled part of the road
+- Anywhere on the shoulder
+E Never park a vehicle loaded with Division 1.1, 1.2 or 1.3 explosives within 5 feet of the traveled part of the road.
+S 9.6
+
+Q Except for short periods needed to operate the vehicle, how far must a vehicle loaded with Division 1.1, 1.2 or 1.3 explosives be parked from a bridge, tunnel, building, place where people gather or open fire?
+- 50 feet
+- 100 feet
+* 300 feet
+- 1,000 feet
+E Except briefly for things like fueling, do not park within 300 feet of a bridge, tunnel or building, a place where people gather, or an open fire.
+S 9.6
+
+Q A person is attending a parked placarded vehicle. Which of these meets the rule?
+- Asleep in the sleeper berth
+- In a nearby restaurant, out of sight of the vehicle
+- Within half a mile, with the keys
+* In the vehicle, awake and not in the sleeper berth, or within 100 feet with the vehicle in clear view
+E The attendant must be awake in the vehicle and not in the sleeper, or within 100 feet of it with it in clear view. They must know the hazards, know what to do in an emergency and be able to move the vehicle.
+S 9.6
+
+Q What is a "safe haven"?
+- Any truck stop with security lights
+- The shipper's loading dock
+* An approved place where vehicles loaded with explosives may be parked unattended
+- A police station car park
+E A safe haven is an area approved for parking unattended vehicles loaded with explosives. Safe havens are usually designated by local authorities.
+S 9.6
+
+Q You break down while hauling a tank of flammable liquid. What should you use to warn traffic?
+- Flares
+* Reflective triangles or red electric lights
+- Fusees
+- Nothing, because warning devices attract attention to the load
+E Never use burning signals such as flares or fusees around a tank used for Class 3 flammable liquids or Division 2.1 flammable gas, loaded or empty, or a vehicle with Division 1.1, 1.2 or 1.3 explosives.
+S 9.6
+
+Q On a placarded vehicle with dual tires, when must you check the tires?
+- Once a week
+- Only when a tire looks low
+* At the start of each trip and each time you park
+- Every 500 miles
+E Check the tires of a placarded vehicle with dual tires at the start of each trip and each time you park. The only acceptable way to check tire pressure is with a tire pressure gauge.
+S 9.6
+
+Q What is the only acceptable way to check the air pressure of the tires on a placarded vehicle?
+* Using a tire pressure gauge
+- Hitting them with a tire iron
+- Looking at how much the sidewall bulges
+- Kicking the tires
+E The only acceptable way to check tire pressure is with a tire pressure gauge. Do not drive with a leaking or flat tire except to the nearest safe place to fix it.
+S 9.6
+
+Q You find an overheated tire on a placarded vehicle. What should you do?
+- Cool it with water and drive on
+* Remove it, place it a safe distance from the vehicle, and fix the cause before driving on
+- Let some air out of it
+- Drive faster to the next town so air cools it
+E Remove any overheated tire and place it a safe distance from your vehicle. Do not drive on until you have corrected the cause of the overheating.
+S 9.6
+
+Q How close to a placarded vehicle carrying explosives, oxidizers or flammable materials may you smoke?
+* Not within 25 feet
+- Not within 10 feet
+- Not within 5 feet
+- Smoking is allowed if the doors are closed
+E Do not smoke, or carry a lit cigarette, cigar or pipe, within 25 feet of a placarded vehicle containing Class 1 explosives, Class 5 oxidizers or flammable materials in Classes 2, 3 or 4.
+S 9.6
+
+Q What is the rule for refueling a placarded vehicle?
+- Keep the engine running so the air pressure stays up
+- Refuel only at night
+* Turn the engine off, and have someone at the nozzle controlling the fuel flow at all times
+- Lock the nozzle open and wait in the cab
+E Turn your engine off before fueling a placarded vehicle, and someone must always be at the nozzle, controlling the flow of fuel.
+S 9.6
+
+Q What fire extinguisher must the power unit of a placarded vehicle carry?
+- Any fire extinguisher
+* A UL rating of 10 B:C or more
+- A UL rating of 1 A
+- A water extinguisher
+E The power unit of a placarded vehicle must have a fire extinguisher with a UL rating of 10 B:C or more.
+S 9.6
+
+Q What extra equipment must a driver hauling chlorine in a cargo tank have?
+* An approved gas mask, and an emergency kit for controlling leaks in the dome cover plate fittings
+- A second fire extinguisher
+- Spare placards for every class
+- A Geiger counter
+E Drivers transporting chlorine in cargo tanks must have an approved gas mask in the vehicle and an emergency kit for controlling leaks in the dome cover plate fittings on the tank.
+S 9.6
+
+Q Which of these vehicles must stop before a railroad crossing?
+- Any truck over 26,000 pounds
+- Only loaded cargo tanks
+- Only vehicles carrying explosives
+* A placarded vehicle, any vehicle carrying chlorine, or a cargo tank used for hazardous materials, loaded or empty
+E Placarded vehicles, vehicles carrying any amount of chlorine, and cargo tanks used for hazardous materials, loaded or empty, must stop 15 to 50 feet before the nearest rail.
+S 9.6
+
+Q You are required to stop at a railroad crossing because you are placarded. How far from the nearest rail must you stop?
+- 5 to 10 feet
+* 15 to 50 feet
+- 50 to 100 feet
+- 100 to 200 feet
+E Stop 15 to 50 feet before the nearest rail, listen and look both ways, then proceed only when you are sure no train is coming. Do not change gears while crossing.
+S 9.6
+
+Q May you uncouple a trailer loaded with hazardous materials and leave it on a public street?
+- Yes, if it is placarded
+* No
+- Yes, for up to one hour
+- Yes, if the trailer brakes are set
+E Do not uncouple a trailer and leave it with hazardous materials on a public street. When parked on a public roadway or shoulder, a placarded vehicle must be watched.
+S 9.6
+
+## emergencies | Emergencies
+
+Q Who is the Emergency Response Guidebook (ERG) mainly written for?
+- Shippers, to choose packaging
+- Drivers, to plan their routes
+- Tax inspectors
+* Firefighters, police and industry workers responding to a hazardous materials incident
+E The ERG was developed by the Department of Transportation for emergency personnel. It tells them how to protect themselves and the public, and is indexed by proper shipping name and ID number.
+S 9.7
+
+Q Hazardous material has spilled at a crash scene. How should you protect yourself?
+- Smell the material to identify it
+- Walk through the spill to reach the shipping papers
+* Do not touch it or breathe the fumes, and stay upwind
+- Wash it away with water
+E Never walk into or touch spilled hazardous material, and avoid breathing fumes, smoke and vapors. Do not try to identify it by smell. Keep people away and stay upwind.
+S 9.7
+
+Q Hazardous material starts leaking from your vehicle while you are driving. What should you do?
+* Move the vehicle no more than safety requires, park, warn others and get help
+- Drive faster to reach your destination
+- Drive on to the next truck stop to find a phone
+- Open the cargo doors to let the fumes out
+E Never keep driving with hazardous materials leaking to find a phone or help. Move off the road and away from people only if that is safer, then park, secure the vehicle and get help.
+S 9.7
+
+Q You think there may be a fire in your trailer. What should you do before opening the cargo doors?
+- Open them quickly to let the smoke out
+* Feel the doors to see if they are hot, and do not open them if they are
+- Spray water through the door seals
+- Drive faster to cool the trailer
+E Feel the trailer doors to see whether they are hot before opening them. If they are hot you may have a cargo fire, and opening the doors lets air in to feed it.
+S 9.7
+
+Q Should a driver try to fight a fire involving hazardous materials?
+- Yes, always, as quickly as possible
+- Yes, if the fire is small and nobody else is there
+* Not unless the driver has been trained to do so
+- Yes, using water on any fire
+E Do not try to fight a hazardous materials fire unless you have been trained to do so. Warn others, keep people away and call for help.
+S 9.7
+
+Q Vehicles carrying explosives have been in a collision. What must be done before the vehicles are separated?
+- Spray the explosives with water
+* Remove the explosives and place them at least 200 feet from the vehicles and occupied buildings
+- Drive the vehicles to a safe haven together
+- Cover the explosives with a tarp and separate the vehicles
+E Remove all explosives before separating vehicles involved in a collision. Place them at least 200 feet from the vehicles and occupied buildings, and stay a safe distance away.
+S 9.7
+
+Q What does the National Response Center do?
+* It helps coordinate the emergency response to chemical hazards and keeps a 24-hour toll-free line
+- It writes the shipping papers for carriers
+- It issues hazardous materials endorsements
+- It inspects cargo tanks
+E The National Response Center helps coordinate the emergency response to chemical hazards and is a resource for police and firefighters. It has a 24-hour toll-free line.
+S 9.7
+
+Q What is CHEMTREC?
+- A government agency that issues placards
+- A company that cleans up spills for drivers
+- A database of driver licences
+* A 24-hour center that gives emergency personnel technical information about chemical products
+E The Chemical Transportation Emergency Center (CHEMTREC) has a 24-hour toll-free line and gives emergency personnel technical information about the physical properties of hazardous products.
+S 9.7

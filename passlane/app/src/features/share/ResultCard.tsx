@@ -4,7 +4,7 @@
  * and link along the bottom edge. Rendered inside a capturable View (see shareResult).
  */
 import { forwardRef } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type HostInstance } from 'react-native';
 import { APP_LINK, APP_NAME } from '../../domain/share';
 import { colors, Icon, radius, space, Text } from '../../ui';
 
@@ -24,7 +24,7 @@ export function displayLink(link: string): string {
   return link.replace(/^https?:\/\//, '').replace(/^www\./, '');
 }
 
-export const ResultCard = forwardRef<View, ResultCardProps>(function ResultCard(props, ref) {
+export const ResultCard = forwardRef<HostInstance, ResultCardProps>(function ResultCard(props, ref) {
   const pct = props.total > 0 ? Math.round((props.correct / props.total) * 100) : 0;
   const verdict = props.passed === true ? 'Pass mark met' : props.passed === false ? 'Keep practising' : null;
   const label = [

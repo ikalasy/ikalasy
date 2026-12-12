@@ -6,7 +6,7 @@
  * - web: navigator.share when present, else copy the message to the clipboard.
  */
 import type { RefObject } from 'react';
-import { Platform, Share, type View } from 'react-native';
+import { Platform, Share, type HostInstance } from 'react-native';
 import * as Sharing from 'expo-sharing';
 import { captureRef } from 'react-native-view-shot';
 import { APP_LINK, APP_NAME, buildShareMessage } from '../../domain/share';
@@ -67,7 +67,7 @@ function browserEnv(): WebShareEnv {
   };
 }
 
-export async function shareResult(a: ShareInput & { cardRef?: RefObject<View | null> }): Promise<ShareOutcome> {
+export async function shareResult(a: ShareInput & { cardRef?: RefObject<HostInstance | null> }): Promise<ShareOutcome> {
   const message = safeShareMessage(a);
   try {
     if (Platform.OS === 'web') return await shareOnWeb(message, browserEnv());

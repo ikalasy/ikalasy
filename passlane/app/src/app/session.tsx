@@ -5,7 +5,7 @@
  */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 import { useBilling } from '../billing';
 import { getFreePack } from '../content';
 import { canAccess, studyPacks } from '../domain/gating';
@@ -138,7 +138,7 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
   const finished = useRef(false);
   const chosenRef = useRef(chosen);
   chosenRef.current = chosen;
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
 
   const q = questions[index];
   const isLast = index === questions.length - 1;
