@@ -1,0 +1,15 @@
+{
+  "name": "passlane-content",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PassLane content packs, schema, pack builder and validator",
+  "scripts": {
+    "build": "node scripts/build-packs.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1"
+  }
+}
