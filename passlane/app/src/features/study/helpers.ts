@@ -86,17 +86,17 @@ export function spokenClock(totalSeconds: number): string {
 }
 
 /**
- * Polite screen-reader announcement for the exam clock, only at a few milestones so it never
- * chatters: every 10 minutes, then at 5 min, 1 min and 10 s. null when nothing to announce.
+ * Text for the polite live region of the exam clock. It only changes at a few milestones, so a
+ * screen reader announces it then and stays quiet otherwise: every 10 minutes, then 5 min,
+ * 1 min, 10 s and "Time is up".
  */
-export function clockAnnouncement(remainingSeconds: number): string | null {
+export function clockMilestone(remainingSeconds: number): string {
   const s = Math.floor(remainingSeconds);
-  if (s <= 0) return null;
-  if (s === 10) return '10 seconds left';
-  if (s === 60) return '1 minute left';
-  if (s === 300) return '5 minutes left';
-  if (s % 600 === 0) return `${s / 60} minutes left`;
-  return null;
+  if (s <= 0) return 'Time is up';
+  if (s <= 10) return '10 seconds left';
+  if (s <= 60) return '1 minute left';
+  if (s <= 300) return '5 minutes left';
+  return `${Math.ceil(s / 600) * 10} minutes left`;
 }
 
 // ---------- streak / test date ----------

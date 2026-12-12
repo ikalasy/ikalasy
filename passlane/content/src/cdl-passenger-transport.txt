@@ -1,0 +1,355 @@
+@pack cdl-passenger-transport
+@prefix pt
+@exam cdl
+@title Passenger Transport
+@description Safe bus driving for passenger carriers: inspections, loading, hazardous materials limits, railroad crossings and drawbridges, and practices to avoid.
+@version 1
+@free false
+@passMark 0.8
+@examQuestionCount 20
+
+## bus-inspection | Inspecting a bus
+
+Q Where on a bus are recapped or regrooved tires not allowed?
+- On the rear drive wheels
+- On any wheel of a school bus only
+* On the front wheels
+- On the inside dual wheels
+E Buses must not have recapped or regrooved tires on the front wheels. Check the tires along with the brakes, steering, lights, horn, wipers, mirrors and other parts before every trip.
+S 4.1
+
+Q Which of these does the inside of a bus need to be checked for before a trip?
+- The colour of the seat covers
+* Secure handholds and railings, safe floor covering, working signaling devices and emergency exit handles
+- The volume of the radio
+- The temperature setting of the heater
+E Riders can damage interior parts. Check that handholds and railings are secure, the floor covering will not trip anyone, signaling devices including any restroom emergency buzzer work, and emergency exit handles are in good condition.
+S 4.1
+
+Q May you drive a bus with an emergency exit door or window open?
+- Yes, on hot days for ventilation
+- Yes, if no passengers are seated near it
+* No, never
+- Yes, at speeds below 30 mph
+E Never drive with an open emergency exit door or window. The "Emergency Exit" signs must be clearly visible, and any red emergency door light must work.
+S 4.1
+
+Q When must the red emergency door light be turned on, if the bus has one?
+- Only in fog
+- Only when the emergency door is open
+- Only when the bus is stopped
+* At night, or whenever the outside lights are used
+E If there is a red emergency door light it must work. Turn it on at night or whenever you use the outside lights.
+S 4.1
+
+Q What is the rule about leaving roof hatches open?
+- They must be fully open whenever the bus carries passengers
+- They may be removed in summer
+- They must never be opened under any circumstances
+* Some may be locked partly open for fresh air, but do not leave them open as a regular practice
+E Some roof hatches can be locked in a partly open position for fresh air. Do not leave them open as a regular practice, and remember the bus's higher clearance while driving with them open.
+S 4.1
+
+Q A bus is not fitted with circuit breakers. What spare items must it carry?
+- Spare light bulbs
+* Spare electrical fuses
+- Spare fan belts
+- A spare battery
+E Buses must have a fire extinguisher and the emergency reflectors required by law, and spare electrical fuses unless the bus has circuit breakers.
+S 4.1
+
+## loading-trip-start | Loading and starting the trip
+
+Q Where must passengers not leave their carry-on baggage?
+* In a doorway or the aisle
+- Under their seat
+- On the overhead rack
+- In the baggage compartment
+E Do not let passengers leave carry-on baggage in a doorway or the aisle. There should be nothing in the aisle that might trip other riders.
+S 4.2
+
+Q Baggage and freight on a bus must be secured so that which of these is possible?
+- Bags can be handed out at every stop
+- More bags fit in the aisle
+- The driver can reach the bags while driving
+* Passengers can get out by any window or door in an emergency
+E Secure baggage and freight so the driver can move freely, passengers can leave by any window or door in an emergency, and passengers are protected if carry-ons fall or shift.
+S 4.2
+
+Q Which hazardous materials may a bus carry?
+* Small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs
+- Liquid Class 6 poison in sealed bottles
+- Small amounts of tear gas
+- Any explosives, if they are in the baggage compartment
+E Buses may carry small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.
+S 4.2
+
+Q Which of these must a bus never carry?
+- Emergency hospital supplies
+- Prescription drugs
+- Small-arms ammunition labeled ORM-D
+* Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material
+E Buses must never carry Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material.
+S 4.2
+
+Q What is the most hazardous material, in total, that a bus may carry?
+* 500 pounds, with no more than 100 pounds of any one class
+- 1,000 pounds, with no more than 500 pounds of any one class
+- 100 pounds, with no more than 10 pounds of any one class
+- There is no limit if the materials are labeled
+E A bus must never carry more than 500 pounds total of the allowed hazardous materials, or more than 100 pounds of any one class.
+S 4.2
+
+Q Where on a bus may labeled radioactive materials be carried?
+* Never in the space occupied by people
+- In the overhead racks
+- Under the passenger seats
+- Anywhere, if the driver is told
+E Buses must never carry labeled radioactive materials in the space occupied by people. Explosives are also banned from that space, except small-arms ammunition.
+S 4.2
+
+Q A passenger wants to bring a car battery and a can of gasoline on board. What should you do?
+- Allow them under the passenger's seat
+- Allow them if they are kept in the aisle
+* Not allow them on board
+- Allow them if the passenger signs a form
+E Some riders may try to bring common hazardous materials such as car batteries or gasoline on the bus. Do not allow them.
+S 4.2
+
+Q How can you spot baggage that may contain hazardous materials?
+- By its weight
+* By looking for diamond-shaped hazard labels
+- By how new it looks
+- By the passenger's destination
+E Watch for cargo or baggage containing hazardous materials, and look for the diamond-shaped hazard labels. Most hazardous materials cannot be carried on a bus.
+S 4.2
+
+Q When may a bus carry small amounts of hazardous materials other than ORM-D small-arms ammunition, emergency hospital supplies and drugs?
+- Whenever the passenger has a receipt for them
+* Only if the shipper cannot send them any other way
+- Only on night trips
+- Whenever there are fewer than ten passengers
+E Apart from the items buses may carry, small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way, and always within the limits.
+S 4.2
+
+Q What is the most solid Class 6 poison a bus may carry?
+* 100 pounds
+- None at all
+- 500 pounds
+- 1,000 pounds
+E A bus must never carry more than 100 pounds of solid Class 6 poisons. Liquid Class 6 poisons may not be carried at all.
+S 4.2
+
+Q Which explosives may be carried in the space occupied by bus passengers?
+- Any explosives in their original packaging
+* Small-arms ammunition only
+- Fireworks, if they are in a closed bag
+- None, not even small-arms ammunition
+E Buses must never carry explosives in the space occupied by people, except small-arms ammunition.
+S 4.2
+
+Q What does the standee line mark?
+- Where passengers queue to board
+- Where wheelchairs must be secured
+- The edge of the step-down to the aisle
+* The point forward of which no rider may stand
+E No rider may stand forward of the rear of the driver's seat. Buses that allow standing have a 2-inch line on the floor, or some other means, showing riders where they cannot stand.
+S 4.2
+
+Q How far forward may a standing rider be on a bus?
+- Anywhere, if the bus is under 30 mph
+- Up to the front door
+* No farther forward than the rear of the driver's seat
+- Next to the driver, if they hold a rail
+E All standing riders must stay behind the standee line, so no rider stands forward of the rear of the driver's seat.
+S 4.2
+
+Q On a charter trip, why should you not let riders on the bus until departure time?
+- So they cannot choose their seats early
+- Because the insurance does not start until departure
+- To save fuel on the heater
+* To help prevent theft or vandalism of the bus
+E Charter bus drivers should not let riders board until departure time, which helps prevent theft or vandalism of the bus.
+S 4.2
+
+Q When you arrive at a destination, what should you remind riders to do?
+- Leave their carry-ons for the next trip
+- Stand up before the bus stops so they can get off quickly
+* Take their carry-on items with them
+- Stay on the bus until you have refueled
+E Announce the location, the reason for stopping, the next departure time and the bus number, and remind riders to take their carry-ons. If the aisle is lower than the seats, remind them of the step-down before the bus stops.
+S 4.2
+
+## on-the-road | On the road
+
+Q When is the best time to tell riders about rules on smoking, drinking or playing radios?
+* At the start of the trip
+- After the first complaint
+- At the first rest stop
+- Only if a rider asks
+E Many carriers have passenger comfort and safety rules. Mentioning them at the start of the trip helps avoid trouble later on.
+S 4.3
+
+Q A rider is disruptive and has to leave the bus. Where should you let them off?
+- Wherever they start causing trouble
+- On the shoulder of the highway
+* Somewhere safe for them, such as the next scheduled stop or a well-lit area with other people around
+- At the end of the line only
+E You must not discharge a disruptive rider where it would be unsafe for them. It may be safer at the next scheduled stop or in a well-lit area where there are other people.
+S 4.3
+
+Q Where do many bus crashes happen?
+- On straight rural highways
+* At intersections
+- In parking lots
+- On bridges
+E Bus crashes often happen at intersections. Use caution even when a signal or stop sign controls the other traffic.
+S 4.3
+
+Q You are pulling out from a bus stop. What should you do?
+* Wait for a gap big enough to merge, and watch your clearance for mirrors, poles and tree limbs
+- Signal and pull out, because other drivers must let you in
+- Pull out quickly before a gap closes
+- Sound the horn and pull out
+E Buses sometimes scrape off mirrors or hit passing vehicles when pulling out. Know the gap your bus needs, wait for it, and never assume other drivers will brake to give you room.
+S 4.3
+
+Q Your bus leans toward the outside on a banked curve. What does this tell you?
+- The tires are over-inflated
+- The road is correctly banked for a bus
+- The passengers are seated on one side
+* You are driving too fast for the curve
+E If your bus leans toward the outside on a banked curve, you are driving too fast. The posted speed may be safe for cars but too high for many buses.
+S 4.3
+
+Q What can happen if you take a curve too fast in a bus?
+* With good traction it may roll over, and with poor traction it may slide off the curve
+- Nothing, because buses have a low centre of gravity
+- Only the passengers feel uncomfortable
+- The brakes lock automatically
+E Crashes on curves that kill people often come from too much speed. With good traction the bus may roll over; with poor traction it may slide off the curve. Reduce speed for curves.
+S 4.3
+
+Q How far before a railroad crossing must a bus stop?
+- At the crossing gate, whatever the distance
+- Within 10 feet of the nearest rail
+- At least 100 feet from the nearest rail
+* Between 15 and 50 feet from the nearest rail
+E Stop the bus between 15 and 50 feet before the crossing, then listen and look both ways for an approaching train.
+S 4.3
+
+Q At a railroad crossing, why might you open the bus's forward door?
+- To let a passenger look out for trains
+* To help you see or hear an approaching train
+- To cool the bus
+- Because the law requires all doors open while crossing
+E Open the forward door if it improves your ability to see or hear an approaching train. After a train has passed, make sure no other train is coming before you cross.
+S 4.3
+
+Q At which railroad crossing is a bus not required to stop, though it must still slow down and check carefully?
+- A crossing on a quiet country road
+* A crossing marked "exempt" or "abandoned"
+- Any crossing where you can see a long way down the tracks
+- A crossing with no gates or signals
+E A bus need not stop, but must slow down and check carefully, at streetcar crossings, where a police officer or flagger directs traffic, where a traffic signal shows green, and at crossings marked exempt or abandoned.
+S 4.3
+
+Q At a drawbridge with no signal light and no traffic control attendant, where must you stop?
+- You need not stop at drawbridges
+- At least 15 feet before the draw of the bridge
+* At least 50 feet before the draw of the bridge
+- Right at the edge of the draw
+E Stop at least 50 feet before the draw of the bridge and look to make sure the draw is completely closed before crossing.
+S 4.3
+
+Q At which drawbridge may a bus cross without stopping, after slowing down and making sure it is safe?
+- One with no attendant, if no boats are in sight
+- Any drawbridge in daylight
+* One with a traffic light showing green, or an attendant who controls traffic when the bridge opens
+- Any drawbridge shorter than 50 feet
+E You do not need to stop, but must slow down and make sure it is safe, when a traffic light shows green or the bridge has an attendant or traffic officer who controls traffic whenever it opens.
+S 4.3
+
+## after-trip-prohibited | After-trip inspection and prohibited practices
+
+Q If you drive for an interstate carrier, what must you complete at the end of each shift?
+- A fuel receipt for each tank filled
+- Nothing, if the bus is not damaged
+- A passenger head count report
+* A written inspection report for each bus driven
+E Inspect your bus at the end of each shift. If you work for an interstate carrier, you must complete a written inspection report for each bus you drove.
+S 4.4
+
+Q You find no defects during your after-trip inspection. What should your written report say?
+- Nothing; leave it blank
+- Only the mileage
+- Only the fuel level
+* That there are no defects
+E The report must list any defect that would affect safety or cause a breakdown. If there are no defects, the report should say so.
+S 4.4
+
+Q Why should you report rider damage to seats, handholds, emergency exits or windows at the end of your shift?
+- So the bus can be taken out of service permanently
+- So the riders can be charged for it
+* So mechanics can repair it before the bus goes out again
+- It does not need to be reported
+E Riders sometimes damage safety-related parts. Reporting the damage at the end of your shift lets mechanics repair it before the bus is used again.
+S 4.4
+
+Q What should mass transit drivers also check after a trip?
+- The tire tread only
+- That every seat has a seat belt
+* That the passenger signaling devices and brake-door interlocks work properly
+- The radio and the air conditioning
+E Mass transit drivers should also make sure the passenger signaling devices and brake-door interlocks work properly.
+S 4.4
+
+Q What is the rule about fueling a bus with riders on board?
+* Avoid it unless absolutely necessary, and never refuel in a closed building with riders on board
+- It is allowed only inside a garage
+- Riders must stand outside the door while you fuel
+- It is fine anywhere, at any time
+E Avoid fueling the bus with riders on board unless it is absolutely necessary, and never refuel in a closed building with riders on board.
+S 4.5
+
+Q Your bus has broken down with riders aboard. May you have it towed or pushed with them on board?
+* Only if getting off would be unsafe, and then only to the nearest safe place to let them off
+- Yes, if the riders agree
+- Yes, to the nearest garage
+- Yes, at any time
+E Do not tow or push a disabled bus with riders aboard unless getting off would be unsafe. Then only tow or push it to the nearest safe spot to discharge the passengers.
+S 4.5
+
+Q Should you hold conversations with riders while you are driving?
+- Yes, it keeps you alert
+* No, do not talk with riders or do anything else distracting while driving
+- Yes, if they sit behind the standee line
+- Yes, as long as you keep looking at them
+E Do not talk with riders or engage in any other distracting activity while you are driving.
+S 4.5
+
+## interlocks | Brake-door interlocks
+
+Q What does a brake and accelerator interlock on an urban transit bus do?
+- It stops the engine when a rider stands forward of the standee line
+- It locks the doors while the bus is moving
+* It applies the brakes and holds the throttle at idle when the rear door is open
+- It sounds a buzzer when the bus is speeding
+E Urban mass transit coaches may have a brake and accelerator interlock, which applies the brakes and holds the throttle in the idle position when the rear door is open.
+S 4.6
+
+Q When does the brake-door interlock release?
+- After 30 seconds
+* When you close the rear door
+- When you set the parking brake
+- When you press the accelerator hard
+E The interlock releases when you close the rear door.
+S 4.6
+
+Q May you use the brake-door interlock in place of the parking brake?
+- Yes, it does the same job
+* No, do not use it instead of the parking brake
+- Yes, but only for short stops
+- Yes, if the engine is off
+E The interlock is a safety feature, not a parking brake. Do not use it in place of the parking brake.
+S 4.6

@@ -16,7 +16,7 @@ import { buildDailySession, buildReviewSession, buildTest, buildTopicSession, ex
 import type { AnswerRecord, Pack, ProgressState, Question } from '../domain/types';
 import { ExplainBlock } from '../features/study/ExplainBlock';
 import {
-  clockAnnouncement, featureForMode, formatClock, modeTitle, paywallHref, parseSessionParams,
+  clockMilestone, featureForMode, formatClock, modeTitle, paywallHref, parseSessionParams,
   revealsAfterEachAnswer, spokenClock, type RunnerMode,
 } from '../features/study/helpers';
 import { useApp } from '../state/AppStore';
@@ -75,32 +75,39 @@ function buildPlan(a: {
 
 export default function SessionScreen() {
   const params = useLocalSearchParams<{ mode?: string; packId?: string; topicId?: string }>();
-  const [{ mode, packId, topicId }] = useState(() => parseSessionParams(params));
+  const [parsed] = useState(() => parseSessionParams(params));
   const app = useApp();
   const billing = useBilling();
-  const ready = app.ready && billing.ready;
+  if (!app.ready || !billing.ready) return <Preparing />;
+  // mounted only once both stores are ready, so the plan is built exactly once in its initializer
+  return <PlannedSession {...parsed} />;
+}
 
-  const [plan, setPlan] = useState<Plan | null>(null);
+function Preparing() {
+  return (
+    <Screen testID="session-screen">
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+        <ActivityIndicator color={colors.asphalt} accessibilityLabel="Preparing your questions" />
+      </View>
+    </Screen>
+  );
+}
+
+function PlannedSession(props: { mode: RunnerMode; packId: string | null; topicId: string | null }) {
+  const app = useApp();
+  const billing = useBilling();
+  const [plan] = useState<Plan>(() => buildPlan({
+    ...props, packs: app.packs, progress: app.progress, isPlus: billing.isPlus, today: app.today,
+  }));
   useEffect(() => {
-    if (plan || !ready) return;
-    const built = buildPlan({ mode, packId, topicId, packs: app.packs, progress: app.progress, isPlus: billing.isPlus, today: app.today });
-    setPlan(built);
-    if (built.kind === 'redirect') router.replace(built.href);
-  }, [plan, ready, mode, packId, topicId, app.packs, app.progress, app.today, billing.isPlus]);
+    if (plan.kind === 'redirect') router.replace(plan.href);
+  }, [plan]);
 
-  if (!plan || plan.kind === 'redirect') {
-    return (
-      <Screen testID="session-screen">
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          <ActivityIndicator color={colors.asphalt} accessibilityLabel="Preparing your questions" />
-        </View>
-      </Screen>
-    );
-  }
+  if (plan.kind === 'redirect') return <Preparing />;
   if (plan.kind === 'missing' || plan.questions.length === 0) {
-    return <EmptySession mode={mode} message={plan.kind === 'missing' ? plan.message : undefined} />;
+    return <EmptySession mode={props.mode} message={plan.kind === 'missing' ? plan.message : undefined} />;
   }
-  return <Runner mode={mode} plan={plan} />;
+  return <Runner mode={props.mode} plan={plan} />;
 }
 
 function leave() {
@@ -136,8 +143,8 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
   const [confirmQuit, setConfirmQuit] = useState(false);
   const recorded = useRef<Set<number>>(new Set());
   const finished = useRef(false);
-  const chosenRef = useRef(chosen);
-  chosenRef.current = chosen;
+  // mirror of `chosen` for callbacks that run outside render (finish, timer); updated in handlers
+  const chosenRef = useRef<(number | null)[]>(chosen);
   const scrollRef = useRef<ScrollViewInstance>(null);
 
   const q = questions[index];
@@ -163,14 +170,21 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
     router.replace('/result');
   }, [questions, mode, plan.pack, plan.title, app.today, app.actions, billing.isPlus]);
 
+  const setPick = (i: number) => {
+    const n = [...chosenRef.current];
+    n[index] = i;
+    chosenRef.current = n;
+    setChosen(n);
+  };
+
   const choose = (i: number) => {
     if (instant) {
       if (revealed) return;
-      setChosen((c) => { const n = [...c]; n[index] = i; return n; });
+      setPick(i);
       setRevealed(true);
       record(index, i);
     } else {
-      setChosen((c) => { const n = [...c]; n[index] = i; return n; });
+      setPick(i);
     }
   };
 
@@ -185,23 +199,18 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
   // ---- exam clock ----
   const [startedAt] = useState(() => Date.now());
   const [now, setNow] = useState(() => Date.now());
-  const [announce, setAnnounce] = useState('');
   const remaining = plan.timeLimit === null ? null : Math.max(0, plan.timeLimit - Math.floor((now - startedAt) / 1000));
   useEffect(() => {
     if (plan.timeLimit === null) return;
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, [plan.timeLimit]);
+  const announce = remaining === null ? '' : clockMilestone(remaining);
   useEffect(() => {
-    if (remaining === null) return;
-    const a = clockAnnouncement(remaining);
-    if (a) setAnnounce(a);
-    if (remaining <= 0 && !finished.current) {
-      // time is up: keep the current pick (if any) and finish
-      record(index, chosenRef.current[index]);
-      setAnnounce('Time is up. Showing your results.');
-      finish();
-    }
+    if (remaining === null || remaining > 0 || finished.current) return;
+    // time is up: keep the current pick (if any) and finish
+    record(index, chosenRef.current[index]);
+    finish();
   }, [remaining, finish, record, index]);
 
   // Android back button asks before leaving

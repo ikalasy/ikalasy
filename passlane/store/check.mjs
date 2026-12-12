@@ -38,7 +38,7 @@ const BANNED = [
   [/\b(government|state|FMCSA|DOT)[- ]?(approved|endorsed|certified)\b/i, "government approval claim"],
   [/\bapproved by\b/i, "approved by"],
   [/\bendorsed by\b/i, "endorsed by"],
-  [/#\s?1\b/, "#1"],
+  [/(^|[^#\w])#1\b/, "#1"],
   [/\bnumber one\b/i, "number one"],
   [/\bbest\b/i, "best"],
   [/\bpass(ing)? rates?\b/i, "pass rate"],

@@ -26,5 +26,12 @@
     "description": "The rules for carrying hazardous materials: shipping papers, labels and placards, loading, driving and parking, and what to do in an emergency.",
     "free": false,
     "questionCount": 59
+  },
+  {
+    "packId": "cdl-passenger-transport",
+    "title": "Passenger Transport",
+    "description": "Safe bus driving for passenger carriers: inspections, loading, hazardous materials limits, railroad crossings and drawbridges, and practices to avoid.",
+    "free": false,
+    "questionCount": 42
   }
 ]

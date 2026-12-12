@@ -1,5 +1,5 @@
 import {
-  activityCells, clockAnnouncement, explainView, featureForMode, formatClock, freeTestLabel,
+  activityCells, clockMilestone, explainView, featureForMode, formatClock, freeTestLabel,
   paywallHref, parseSessionParams, percent, resultVerdict, revealsAfterEachAnswer, sessionHref,
   spokenClock, stepTime, streakCaption, testDateLabel,
 } from '../helpers';
@@ -53,13 +53,16 @@ describe('clock', () => {
     expect(spokenClock(120)).toBe('2 minutes left');
     expect(spokenClock(0)).toBe('0 seconds left');
   });
-  it('announces only at milestones', () => {
-    expect(clockAnnouncement(1800)).toBe('30 minutes left');
-    expect(clockAnnouncement(300)).toBe('5 minutes left');
-    expect(clockAnnouncement(60)).toBe('1 minute left');
-    expect(clockAnnouncement(10)).toBe('10 seconds left');
-    expect(clockAnnouncement(299)).toBeNull();
-    expect(clockAnnouncement(0)).toBeNull();
+  it('changes the announced text only at milestones', () => {
+    expect(clockMilestone(3600)).toBe('60 minutes left');
+    expect(clockMilestone(3001)).toBe('60 minutes left');
+    expect(clockMilestone(3000)).toBe('50 minutes left');
+    expect(clockMilestone(301)).toBe('10 minutes left');
+    expect(clockMilestone(300)).toBe('5 minutes left');
+    expect(clockMilestone(61)).toBe('5 minutes left');
+    expect(clockMilestone(60)).toBe('1 minute left');
+    expect(clockMilestone(10)).toBe('10 seconds left');
+    expect(clockMilestone(0)).toBe('Time is up');
   });
 });
 
