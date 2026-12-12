@@ -13,7 +13,7 @@
 Q An air brake system is really made up of which three braking systems?
 - Front brakes, rear brakes and trailer brakes
 - Drum brakes, disc brakes and wedge brakes
-- The foot brake, the engine brake and the retarder
+- The foot brake, the engine brake and the retarder working as one system
 * The service brake, the parking brake and the emergency brake
 E Air brakes combine three systems: the service brake used with the pedal in normal driving, the parking brake, and the emergency brake, which uses parts of the other two to stop the vehicle if the system fails.
 S 5.1
@@ -22,7 +22,7 @@ Q What is the job of the air compressor governor?
 * It controls when the compressor pumps air into the air tanks
 - It controls how hard the brakes are applied
 - It limits how fast the vehicle can travel
-- It warns you when the brakes are out of adjustment
+- It warns you when the brakes are out of adjustment by sounding a buzzer
 E The governor stops the compressor from pumping when tank pressure reaches the cut-out level and lets it pump again when pressure falls to the cut-in level.
 S 5.1
 
@@ -43,7 +43,7 @@ E When tank pressure falls to the cut-in level, around 100 psi, the governor all
 S 5.1
 
 Q Why do the air storage tanks hold a large volume of air?
-- So the compressor can be switched off during long trips
+- So the compressor can be switched off during long trips to save on fuel and wear
 - So the tires can be inflated from them
 - So the vehicle can carry less fuel
 * So the brakes can be used several times even if the compressor stops working
@@ -53,13 +53,13 @@ S 5.1
 Q Why do air tanks need to be drained?
 - To lower the pressure before the vehicle is parked
 - To stop the safety valve from opening
-- To make room for alcohol from the evaporator
-* Compressed air usually contains water and compressor oil, which are bad for the brake system
+- To make room for alcohol from the evaporator before each cold-weather trip
+* Water and compressor oil collect in them and are bad for the brakes
 E Compressed air usually has some water and compressor oil in it. They can damage the system, and water can freeze in cold weather and cause the brakes to fail.
 S 5.1
 
 Q How is a manually operated air tank drain usually opened?
-- By pressing the brake pedal three times
+- By pressing the brake pedal three times with the engine off and the key on
 - By loosening the tank from its mounting
 - By pulling the parking brake knob
 * By turning a valve a quarter turn or by pulling a cable
@@ -67,9 +67,9 @@ E Each tank has a drain valve in the bottom. Manual valves are opened by turning
 S 5.1
 
 Q What does an alcohol evaporator do?
-- It removes oil from the compressed air
+- It removes oil and water from the compressed air before it reaches the tanks
 - It cools the air compressor
-* It puts alcohol into the air system to reduce the risk of ice in the valves in cold weather
+* It adds alcohol to the air to reduce the risk of ice in cold weather
 - It measures how much moisture is in the tanks
 E Some systems have an alcohol evaporator that puts alcohol into the air system, which helps reduce the risk of ice in air brake valves and other parts during cold weather.
 S 5.1
@@ -84,7 +84,7 @@ S 5.1
 
 Q Your air system has an alcohol evaporator but no automatic drains. Do you still need to drain the air tanks?
 - Only if the safety valve has opened
-- No, the alcohol absorbs all the water
+- No, the alcohol absorbs all the water and the oil, so draining is not needed
 - Only in summer
 * Yes, the tanks still need draining to get rid of water and oil
 E An alcohol evaporator helps prevent ice, but daily draining is still needed to remove water and oil unless the system has automatic drain valves.
@@ -101,7 +101,7 @@ S 5.1
 Q The safety valve on the air system is releasing air. What does this tell you?
 * Something is wrong, and the fault should be fixed by a mechanic
 - The spring brakes are about to come on
-- The tanks are full and everything is working normally
+- The tanks are full and the system is working normally, so carry on driving
 - The alcohol evaporator is empty
 E The safety valve opens only when the pressure is too high. If it releases air, something is wrong and should be fixed by a mechanic.
 S 5.1
@@ -109,7 +109,7 @@ S 5.1
 Q In an air brake system, what is the brake pedal also called?
 - The slack adjuster
 - The governor
-- The relay valve
+- The relay valve or quick release valve
 * The foot valve or treadle valve
 E The brake pedal in an air brake system is called the foot valve or treadle valve. Pushing it down harder applies more air pressure to the brakes.
 S 5.1
@@ -149,7 +149,7 @@ S 5.1
 Q What does an application pressure gauge show?
 - The pressure in the air tanks
 * How much air pressure you are applying to the brakes
-- The pressure at which the governor cuts in
+- The pressure at which the governor cuts in and the compressor starts
 - The temperature of the brake drums
 E The application pressure gauge shows how much air pressure is being applied to the brakes. Not every vehicle has one.
 S 5.1
@@ -171,7 +171,7 @@ E A low air pressure warning is required on vehicles with air brakes. It must co
 S 5.1
 
 Q What is a "wig wag"?
-- A valve that swaps between the primary and secondary air systems
+- A valve that swaps automatically between the primary and secondary air systems
 * A low air pressure warning that drops a mechanical arm into your view
 - A switch that turns on the brake lights
 - A type of slack adjuster
@@ -239,7 +239,7 @@ S 5.2
 Q In a typical dual air brake system, which brakes does the primary system operate?
 - The front axle only
 * The regular brakes on the rear axle or axles
-- The parking brakes only
+- The parking brakes only, on every axle of the vehicle
 - The trailer only
 E The primary system typically operates the regular brakes on the rear axle or axles. The secondary system operates the front axle brakes and possibly one rear axle.
 S 5.2
@@ -262,7 +262,7 @@ S 5.2
 
 Q While driving a vehicle with dual air brakes, the warning light and buzzer come on because one system has lost pressure. What should you do?
 - Pull the parking brake knob at once, at any speed
-- Keep driving, since the other system still works
+- Keep driving to the end of your shift, since the other system still works
 - Pump the brake pedal to rebuild the pressure
 * Stop and park safely, and have the system repaired before going on
 E A dual system has enough air to stop the vehicle safely if one half fails, but you should stop, park safely and have the system repaired.
@@ -273,7 +273,7 @@ S 5.2
 Q During the engine compartment check, what should you check on a belt-driven air compressor?
 * The condition and tightness of the drive belt
 - The colour of the compressor oil
-- That the compressor turns by hand
+- That the compressor turns freely by hand with the belt removed
 - The governor cut-out pressure
 E If the compressor is belt-driven, check the condition and tightness of the belt during the engine compartment check.
 S 5.3
@@ -298,7 +298,7 @@ Q What is the most common problem found in roadside inspections of air brakes?
 - Empty alcohol evaporators
 * Brakes that are out of adjustment
 - Broken safety valves
-- Faulty supply pressure gauges
+- Faulty supply pressure gauges on the dash
 E Out-of-adjustment brakes are the most common problem found in roadside inspections. Vehicles with too much brake slack can be very hard to stop.
 S 5.3
 
@@ -410,7 +410,7 @@ S 5.4
 
 Q Why are brakes that are out of adjustment a danger on a long downgrade?
 * They stop working before the other brakes, which then overheat and fade
-- They make the vehicle pull toward the side of the road
+- They make the vehicle pull toward the side of the road when you are not braking
 - They use up the alcohol in the evaporator
 - They turn the low air warning on
 E Brakes out of adjustment stop doing their share of the work first. The other brakes then overheat and fade, so there may not be enough braking to control the vehicle.
@@ -443,7 +443,7 @@ S 5.4
 Q When should you avoid using the parking brakes when you park?
 - When you park on a hill
 * When the brakes are very hot, or very wet in freezing temperatures
-- When you park for more than an hour
+- When you park for more than an hour, because the springs can weaken
 - When the vehicle is loaded
 E Very hot brakes, for example just after a steep downgrade, can be damaged if you set the parking brakes. Very wet brakes in freezing weather can freeze so the vehicle cannot move.
 S 5.4

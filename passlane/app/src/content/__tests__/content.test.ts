@@ -1,6 +1,7 @@
 import { buildContentIndex, contentSource, findQuestion, getFreePack, getPack, getPacks } from '../index';
 import { RAW_PACKS } from '../generated';
 import { validatePack, validatePackSet } from '../../domain/validatePack';
+import { PACK_IDS } from '../../domain/plan';
 
 describe('bundled content', () => {
   it('loads at least one pack and every loaded pack validates', () => {
@@ -45,6 +46,37 @@ describe('bundled content', () => {
 
   it('reports its source', () => {
     expect(['bundled', 'fixture']).toContain(contentSource());
+  });
+
+  it('every bundled pack id is one the study plan knows (PACK_IDS in domain/plan.ts)', () => {
+    const known = new Set<string>(Object.values(PACK_IDS));
+    for (const p of getPacks()) expect(known.has(p.packId)).toBe(true);
+  });
+
+  it('question ids follow the content schema pattern and are unique across packs', () => {
+    const seen = new Set<string>();
+    for (const p of getPacks()) {
+      for (const q of p.questions) {
+        expect(q.id).toMatch(/^[a-z0-9]+-[0-9]{4}$/);
+        expect(seen.has(q.id)).toBe(false);
+        seen.add(q.id);
+      }
+    }
+  });
+
+  it('when bundled, matches content/packs/index.json (ids, free flag, question counts)', () => {
+    if (contentSource() !== 'bundled') return;
+    const index = require('../../../../content/packs/index.json') as {
+      packId: string; free: boolean; questionCount: number;
+    }[];
+    const byId = new Map(getPacks().map((p) => [p.packId, p]));
+    for (const entry of index) {
+      const pack = byId.get(entry.packId);
+      expect(pack).toBeDefined();
+      expect(pack?.free).toBe(entry.free);
+      expect(pack?.questions.length).toBe(entry.questionCount);
+    }
+    expect(index.map((e) => e.packId).sort()).toEqual(getPacks().map((p) => p.packId).sort());
   });
 });
 

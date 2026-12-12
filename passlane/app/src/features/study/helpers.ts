@@ -235,6 +235,30 @@ export function explainView(r: ExplainResult): ExplainView {
   }
 }
 
+/** Support mailbox for user reports (matches the Play listing contact in store/listing.md). */
+export const SUPPORT_EMAIL = 'support@passlane.app';
+
+/**
+ * mailto: link that reports a bad AI-generated explanation (Google Play AI-generated content
+ * policy: users must be able to flag offensive or wrong AI output). Prefilled with the question
+ * id, the answer the user chose and the explanation text so support can reproduce it.
+ */
+export function reportExplanationMailto(a: { questionId: string; chosenIndex: number | null; explanation: string }): string {
+  const subject = `PassLane: report AI explanation for ${a.questionId}`;
+  const chosen = a.chosenIndex === null || a.chosenIndex < 0 ? 'none' : String(a.chosenIndex + 1);
+  const body = [
+    'What is wrong with this explanation? (wrong, unclear, offensive, other)',
+    '',
+    '',
+    '---',
+    `Question: ${a.questionId}`,
+    `Answer chosen: ${chosen}`,
+    'AI explanation shown:',
+    a.explanation.length > 1500 ? `${a.explanation.slice(0, 1500)}...` : a.explanation,
+  ].join('\n');
+  return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 // ---------- free tier ----------
 
 export function freeTestLabel(used: number, limit: number): string {

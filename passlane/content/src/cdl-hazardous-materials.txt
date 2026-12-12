@@ -54,7 +54,7 @@ Q Which of these is one of the driver's duties for a hazardous materials shipmen
 - Choosing the hazard class of the material
 * Placarding the vehicle when loading, if placards are required
 - Signing the shipper's certification
-- Writing the emergency response telephone number on the paper
+- Writing the emergency response telephone number on the shipping paper
 E The driver checks the shipment, refuses leaking packages, placards the vehicle when loading if required, transports the load safely without delay, and keeps the shipping papers and emergency response information in the proper place.
 S 9.2
 
@@ -96,7 +96,7 @@ Q What does the packing group of a hazardous material tell you?
 * The degree of danger, with Packing Group I the most dangerous
 - How many packages are on the vehicle
 - The size of the box it is shipped in
-- Which trailer the material must be loaded in
+- Which trailer or compartment the material must be loaded in on the vehicle
 E The packing group shows the degree of danger of the material. It is shown in Roman numerals: I is the greatest danger and III the least.
 S 9.3
 
@@ -118,7 +118,7 @@ S 9.3
 
 Q What do the letters "RQ" on a shipping paper or package mean?
 * Reportable quantity: any spill of the material during transport must be reported
-- Restricted quantity: the material may only be carried in small amounts
+- Restricted quantity: the material may only be carried in small amounts on any one vehicle
 - Required quarantine: the material must be kept away from food
 - Return quickly: the shipment must not be delayed
 E RQ means reportable quantity. You or your employer must report any spill of the material that occurs during transportation.
@@ -136,7 +136,7 @@ Q While you are driving, where must the hazardous materials shipping papers be k
 - In a locked box in the trailer
 * In a pouch on the driver's door, or in clear view within reach while your seat belt is fastened
 - In the sleeper berth
-- With the cargo, so emergency crews can find them
+- With the cargo they describe, so emergency crews can find them next to the packages
 E While driving, keep the shipping papers in a pouch on the driver's door or in clear view within immediate reach with your seat belt fastened, so you or emergency responders can find them quickly.
 S 9.3
 
@@ -144,7 +144,7 @@ Q Where must the hazardous materials shipping papers be when you are out of the 
 - In your pocket
 * On the driver's seat or in a pouch on the driver's door
 - Inside the cargo area
-- Back at the shipper's office
+- Back at the shipper's office, so they cannot be lost or damaged in a crash
 E When you are away from the vehicle, leave the shipping papers on the driver's seat or in the pouch on the driver's door, where emergency responders will look for them.
 S 9.3
 
@@ -182,7 +182,7 @@ S 9.3
 
 Q What do hazardous materials labels on packages look like?
 - Round orange stickers
-- Square red tags tied to the handle
+- Square red tags tied to the handle of each package with wire
 - Black and white bar codes
 * Diamond-shaped labels that look like small placards
 E Shippers put diamond-shaped warning labels on most hazardous materials packages. They look like small versions of the placards.
@@ -223,7 +223,7 @@ E You may not carry these materials as overhang or tailgate loads. They must be 
 S 9.4
 
 Q Where must you never load a package labeled POISON or POISON INHALATION HAZARD?
-- At the rear of the trailer
+- At the rear of the trailer, near the doors, where it can be unloaded first
 - Next to empty pallets
 * In the cab or sleeper, or with food for people or animals
 - On the trailer floor
@@ -257,7 +257,7 @@ S 9.4
 Q How should you load breakable containers of corrosive liquid by hand?
 - Roll them into place to save time
 - Stack them as high as possible
-- On their sides so they cannot tip
+- On their sides, packed tightly together so they cannot tip over in transit
 * One by one, right side up, without dropping or rolling them
 E Load breakable containers of corrosive liquid one by one and keep them right side up. Do not drop or roll them, and load them onto an even floor surface.
 S 9.4
@@ -274,13 +274,13 @@ Q During a trip, may you move hazardous materials from one package into another?
 - Yes, if the first package is damaged
 - Yes, if you wear gloves
 - Yes, if the shipper agrees by phone
-* No, never transfer hazardous materials from one package to another while in transit
+* No, never while in transit
 E Do not open any package during the trip, and never transfer hazardous materials from one package to another while in transit. You may empty a cargo tank, but not any other package while it is on the vehicle.
 S 9.4
 
 Q Someone must watch a cargo tank while it is being loaded or unloaded. Which of these is required of that person?
 * To be alert, within 25 feet of the tank, with a clear view of it
-- To be inside the building, near a telephone
+- To be inside the building, near a telephone, so help can be called at once
 - To be in the sleeper berth of the vehicle
 - To be at least 100 feet away for safety
 E The person watching must be alert, have a clear view of the tank, be within 25 feet of it, know the hazards and emergency procedures, and be authorized and able to move the tank.
@@ -288,9 +288,9 @@ S 9.5
 
 Q When must the manholes and valves of a cargo tank be closed?
 - Only when the tank is full
-* Before the tank is moved, however small the amount inside or short the distance
+* Before the tank is moved, whatever the amount inside
 - Only when you drive on a highway
-- Only when the tank carries flammable liquid
+- Only when the tank carries flammable liquid and is more than half full
 E Close all manholes and valves before moving a tank of hazardous materials, no matter how small the amount in the tank or how short the distance you are going.
 S 9.5
 
@@ -308,7 +308,7 @@ Q Your vehicle is loaded with Division 1.1, 1.2 or 1.3 explosives. How close to 
 - Right at the edge of the road
 - 2 feet from the road
 * Never within 5 feet of the traveled part of the road
-- Anywhere on the shoulder
+- Anywhere on the shoulder, as long as the four-way flashers are on
 E Never park a vehicle loaded with Division 1.1, 1.2 or 1.3 explosives within 5 feet of the traveled part of the road.
 S 9.6
 
@@ -329,9 +329,9 @@ E The attendant must be awake in the vehicle and not in the sleeper, or within 1
 S 9.6
 
 Q What is a "safe haven"?
-- Any truck stop with security lights
+- Any truck stop that has security lights and a guard on duty through the night
 - The shipper's loading dock
-* An approved place where vehicles loaded with explosives may be parked unattended
+* An approved place to leave vehicles loaded with explosives unattended
 - A police station car park
 E A safe haven is an area approved for parking unattended vehicles loaded with explosives. Safe havens are usually designated by local authorities.
 S 9.6
@@ -346,7 +346,7 @@ S 9.6
 
 Q On a placarded vehicle with dual tires, when must you check the tires?
 - Once a week
-- Only when a tire looks low
+- Only when a tire looks low or the steering starts to pull to one side
 * At the start of each trip and each time you park
 - Every 500 miles
 E Check the tires of a placarded vehicle with dual tires at the start of each trip and each time you park. The only acceptable way to check tire pressure is with a tire pressure gauge.
@@ -379,7 +379,7 @@ S 9.6
 Q What is the rule for refueling a placarded vehicle?
 - Keep the engine running so the air pressure stays up
 - Refuel only at night
-* Turn the engine off, and have someone at the nozzle controlling the fuel flow at all times
+* Turn the engine off and have someone at the nozzle at all times
 - Lock the nozzle open and wait in the cab
 E Turn your engine off before fueling a placarded vehicle, and someone must always be at the nozzle, controlling the flow of fuel.
 S 9.6
@@ -388,7 +388,7 @@ Q What fire extinguisher must the power unit of a placarded vehicle carry?
 - Any fire extinguisher
 * A UL rating of 10 B:C or more
 - A UL rating of 1 A
-- A water extinguisher
+- A water extinguisher of any size, mounted in the cab
 E The power unit of a placarded vehicle must have a fire extinguisher with a UL rating of 10 B:C or more.
 S 9.6
 
@@ -428,15 +428,15 @@ S 9.6
 
 Q Who is the Emergency Response Guidebook (ERG) mainly written for?
 - Shippers, to choose packaging
-- Drivers, to plan their routes
+- Drivers, to plan their routes around tunnels, bridges and crowded areas
 - Tax inspectors
-* Firefighters, police and industry workers responding to a hazardous materials incident
+* Firefighters, police and industry workers at an incident
 E The ERG was developed by the Department of Transportation for emergency personnel. It tells them how to protect themselves and the public, and is indexed by proper shipping name and ID number.
 S 9.7
 
 Q Hazardous material has spilled at a crash scene. How should you protect yourself?
 - Smell the material to identify it
-- Walk through the spill to reach the shipping papers
+- Walk through the spill quickly to reach the shipping papers in the cab
 * Do not touch it or breathe the fumes, and stay upwind
 - Wash it away with water
 E Never walk into or touch spilled hazardous material, and avoid breathing fumes, smoke and vapors. Do not try to identify it by smell. Keep people away and stay upwind.
@@ -445,7 +445,7 @@ S 9.7
 Q Hazardous material starts leaking from your vehicle while you are driving. What should you do?
 * Move the vehicle no more than safety requires, park, warn others and get help
 - Drive faster to reach your destination
-- Drive on to the next truck stop to find a phone
+- Drive on to the nearest truck stop to find a phone and get help from the people there
 - Open the cargo doors to let the fumes out
 E Never keep driving with hazardous materials leaking to find a phone or help. Move off the road and away from people only if that is safer, then park, secure the vehicle and get help.
 S 9.7
@@ -453,7 +453,7 @@ S 9.7
 Q You think there may be a fire in your trailer. What should you do before opening the cargo doors?
 - Open them quickly to let the smoke out
 * Feel the doors to see if they are hot, and do not open them if they are
-- Spray water through the door seals
+- Spray water through the door seals for several minutes, then open the doors
 - Drive faster to cool the trailer
 E Feel the trailer doors to see whether they are hot before opening them. If they are hot you may have a cargo fire, and opening the doors lets air in to feed it.
 S 9.7
@@ -475,8 +475,8 @@ E Remove all explosives before separating vehicles involved in a collision. Plac
 S 9.7
 
 Q What does the National Response Center do?
-* It helps coordinate the emergency response to chemical hazards and keeps a 24-hour toll-free line
-- It writes the shipping papers for carriers
+* It helps coordinate the response to chemical hazards, with a 24-hour line
+- It writes the shipping papers for carriers and checks them at weigh stations
 - It issues hazardous materials endorsements
 - It inspects cargo tanks
 E The National Response Center helps coordinate the emergency response to chemical hazards and is a resource for police and firefighters. It has a 24-hour toll-free line.
@@ -484,8 +484,8 @@ S 9.7
 
 Q What is CHEMTREC?
 - A government agency that issues placards
-- A company that cleans up spills for drivers
+- A private company that drivers must hire to clean up every spill they have
 - A database of driver licences
-* A 24-hour center that gives emergency personnel technical information about chemical products
+* A 24-hour center giving emergency crews information on chemical products
 E The Chemical Transportation Emergency Center (CHEMTREC) has a 24-hour toll-free line and gives emergency personnel technical information about the physical properties of hazardous products.
 S 9.7

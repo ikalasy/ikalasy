@@ -52,7 +52,7 @@
         "Keeping the cargo as close to the ground as possible and going slowly around turns",
         "Keeping the fuel tanks full and using the retarder",
         "Driving in the right lane and using high beams",
-        "Loading the heaviest cargo at the top and braking in curves"
+        "Loading the heaviest cargo on top of the load and braking hard in the middle of every curve"
       ],
       "answerIndex": 0,
       "explanation": "Keeping the load low lowers the centre of gravity, and rollovers happen when you turn too fast. Drive slowly around corners and on on-ramps and off-ramps, and avoid quick lane changes when loaded.",
@@ -63,7 +63,7 @@
       "topicId": "driving-combinations",
       "prompt": "What causes the \"crack-the-whip\" effect that can turn a trailer over during a quick lane change?",
       "choices": [
-        "Brake lag",
+        "Brake lag in the trailer air lines",
         "Rearward amplification",
         "Off-tracking",
         "Engine braking"
@@ -78,7 +78,7 @@
       "prompt": "What does a rearward amplification of 2.0 mean?",
       "choices": [
         "The trailer brakes take twice as long to work",
-        "The rig needs twice the normal following distance",
+        "The rig needs twice the normal following distance in every kind of weather",
         "The trailer is twice as heavy as the tractor",
         "The rear trailer is twice as likely to turn over as the tractor"
       ],
@@ -92,7 +92,7 @@
       "prompt": "Why must you steer gently and smoothly when pulling trailers?",
       "choices": [
         "To keep the tires from wearing unevenly",
-        "To keep the air lines from disconnecting",
+        "To keep the air lines and electrical cord from pulling out of their sockets",
         "A sudden steering movement could tip a trailer over",
         "To reduce fuel use"
       ],
@@ -105,8 +105,8 @@
       "topicId": "driving-combinations",
       "prompt": "Why is it very easy to lock the wheels of a lightly loaded combination vehicle?",
       "choices": [
-        "The air pressure is higher when the trailer is empty",
-        "Its stiff suspension springs and strong brakes give poor traction when there is little weight",
+        "The air pressure in the brake system rises when the trailer is empty, making the brakes grab",
+        "Stiff springs and strong brakes give poor traction with little weight",
         "The ABS does not work on empty trailers",
         "The tires are inflated for a heavy load"
       ],
@@ -119,7 +119,7 @@
       "topicId": "driving-combinations",
       "prompt": "How does a \"bobtail\" tractor, driven without a semitrailer, compare with a fully loaded tractor-semitrailer for stopping?",
       "choices": [
-        "It stops much more quickly",
+        "It stops much more quickly, because it has less weight to bring to a stop",
         "It stops in exactly the same distance",
         "It cannot skid",
         "It can be very hard to stop smoothly and takes longer to stop"
@@ -135,8 +135,8 @@
       "choices": [
         "Short, single-axle box trailers",
         "Tank trailers",
-        "Flatbed trailers with a load of lumber",
-        "Low-slung units such as lowboys, car carriers, moving vans and possum-belly livestock trailers"
+        "Flatbed trailers carrying a load of lumber that is stacked high",
+        "Low-slung units such as lowboys and car carriers"
       ],
       "answerIndex": 3,
       "explanation": "Low-slung units can hang up on a raised crossing. A single-axle tractor pulling a long trailer with its landing gear set for a tandem-axle tractor can also get stuck.",
@@ -150,7 +150,7 @@
         "Get out of the vehicle and away from the tracks",
         "Keep trying to drive off the tracks",
         "Uncouple the trailer",
-        "Set out your warning triangles on the tracks"
+        "Set out your warning triangles along the tracks in both directions"
       ],
       "answerIndex": 0,
       "explanation": "Get out of the vehicle and away from the tracks first. Then look on the signposts or signal housing for emergency notification information and call 911 or the number given, describing your location.",
@@ -163,7 +163,7 @@
       "choices": [
         "Steering too gently",
         "Using the tractor brakes only",
-        "Driving with a full load in a straight line",
+        "Driving with a full, evenly balanced load in a straight line at a steady speed",
         "The trailer wheels locking up, so the trailer swings around"
       ],
       "answerIndex": 3,
@@ -190,7 +190,7 @@
       "prompt": "The trailer of your rig starts to skid and swing out. What should you do?",
       "choices": [
         "Release the brakes so the trailer wheels can grip the road again",
-        "Apply the trailer hand brake to straighten out the rig",
+        "Apply the trailer hand brake firmly to pull the trailer back into line",
         "Brake harder with the foot brake",
         "Steer sharply away from the skid"
       ],
@@ -233,7 +233,7 @@
       "choices": [
         "The same way as when backing a car",
         "The opposite way to when backing a car or straight truck",
-        "You should not steer at all while backing a trailer",
+        "You should not steer at all; let the trailer find its own path backward",
         "Fully in one direction, then fully the other"
       ],
       "answerIndex": 1,
@@ -247,7 +247,7 @@
       "choices": [
         "Turn the top of the steering wheel in the direction of the drift",
         "Turn the top of the steering wheel away from the drift",
-        "Stop and pull forward the full length of the rig every time",
+        "Stop and pull forward the full length of the rig every time it drifts at all",
         "Speed up so the trailer straightens"
       ],
       "answerIndex": 0,
@@ -288,7 +288,7 @@
       "prompt": "Why should you never use the trailer hand valve to hold a parked rig?",
       "choices": [
         "It switches off the trailer lights",
-        "It drains the tractor's air tanks",
+        "It drains the tractor's air tanks, so the tractor brakes will not work when you return",
         "It locks the fifth wheel",
         "The air could leak away and release the brakes on a trailer without spring brakes"
       ],
@@ -330,7 +330,7 @@
       "prompt": "What happens when you pull out the red, eight-sided trailer air supply knob?",
       "choices": [
         "Air is pumped into the trailer tanks",
-        "The tractor parking brakes are released",
+        "The tractor and trailer parking brakes are both released so the rig can move off",
         "The air to the trailer is shut off and the trailer emergency brakes come on",
         "The fifth wheel jaws open"
       ],
@@ -343,8 +343,8 @@
       "topicId": "trailer-air-brakes",
       "prompt": "What does the service air line carry?",
       "choices": [
-        "Air that fills the trailer air tanks",
-        "Air controlled by the foot brake or the trailer hand brake, which applies the trailer brakes",
+        "Air that fills the trailer air tanks and keeps the trailer spring brakes released",
+        "Air from the foot brake or trailer hand brake that applies the trailer brakes",
         "Air for the trailer suspension",
         "Air that releases the fifth wheel"
       ],
@@ -360,7 +360,7 @@
         "To work the horn and the wipers",
         "To carry air to the tires and to the suspension",
         "To supply air to the trailer air tanks and to control the trailer emergency brakes",
-        "To apply the service brakes and to release the fifth wheel"
+        "To apply the trailer service brakes when you press the pedal and to release the fifth wheel"
       ],
       "answerIndex": 2,
       "explanation": "The emergency line supplies air to the trailer tanks and controls the emergency brakes. Losing pressure in this line makes the trailer emergency brakes come on.",
@@ -372,7 +372,7 @@
       "prompt": "The trailer breaks loose and tears the emergency air hose apart. What happens?",
       "choices": [
         "Nothing until you press the brake pedal",
-        "The loss of pressure in the emergency line makes the trailer emergency brakes come on",
+        "The trailer emergency brakes come on",
         "The tractor brakes release",
         "The trailer lights start flashing"
       ],
@@ -387,7 +387,7 @@
       "choices": [
         "Red for the emergency (supply) line and blue for the service line",
         "Blue for the emergency line and red for the service line",
-        "Yellow for the emergency line and green for the service line",
+        "Yellow for the emergency (supply) line and green for the service (control) line",
         "Black for both lines"
       ],
       "answerIndex": 0,
@@ -400,9 +400,9 @@
       "prompt": "What are glad hands?",
       "choices": [
         "The handles used to crank the landing gear",
-        "Clamps that hold the electrical cable",
+        "Clamps that hold the electrical cable to the back of the cab while driving",
         "Grips on the steering wheel",
-        "Couplers used to connect the service and emergency air lines from the tractor to the trailer"
+        "Couplers that connect the tractor and trailer air lines"
       ],
       "answerIndex": 3,
       "explanation": "Glad hands are the coupling devices that connect the tractor's service and emergency air lines to the trailer. A rubber seal in each keeps air from escaping.",
@@ -428,9 +428,9 @@
       "prompt": "What are dummy couplers for?",
       "choices": [
         "Testing the trailer brakes",
-        "Connecting a second trailer",
+        "Connecting a second trailer behind the first one in a set of doubles",
         "Holding the electrical cord",
-        "Keeping water and dirt out of the couplers and air lines when they are not connected to a trailer"
+        "Keeping water and dirt out of unused couplers and air lines"
       ],
       "answerIndex": 3,
       "explanation": "Dummy, or \"dead end\", couplers let you attach the hoses when they are not in use. This keeps water and dirt out of the coupler and the air lines, and the air supply must be kept clean.",
@@ -443,7 +443,7 @@
       "choices": [
         "The trailer lights",
         "The air line connections, which may be crossed",
-        "The fifth wheel grease",
+        "The amount of grease on the fifth wheel plate and kingpin",
         "The tractor's fuel level"
       ],
       "answerIndex": 1,
@@ -457,7 +457,7 @@
       "choices": [
         "You could drive away without working trailer brakes",
         "The trailer will not move at all",
-        "The tractor brakes will lock up",
+        "The tractor brakes will lock up as soon as you release the parking brake",
         "The air lines will burst"
       ],
       "answerIndex": 0,
@@ -471,8 +471,8 @@
       "choices": [
         "The parking brake will not set on a trailer",
         "Chocks are needed only for loaded trailers",
-        "To keep the landing gear from sinking",
-        "Its emergency brakes hold only as long as air remains in its tank, and the air will eventually leak away"
+        "To keep the landing gear from sinking into soft ground over time",
+        "Its emergency brakes hold only while air remains in its tank"
       ],
       "answerIndex": 3,
       "explanation": "Trailers without spring brakes rely on air stored in the trailer tank for their emergency brakes. Eventually that air leaks away and there are no brakes, so use wheel chocks.",
@@ -500,7 +500,7 @@
         "All trailers built after 1975",
         "Only tank trailers",
         "Those built on or after March 1, 1998",
-        "Only trailers longer than 48 feet"
+        "Only trailers longer than 48 feet that carry hazardous materials"
       ],
       "answerIndex": 2,
       "explanation": "Trailers and converter dollies built on or after March 1, 1998 are required to have antilock brakes. Many built earlier have been fitted with ABS voluntarily.",
@@ -514,7 +514,7 @@
         "In the middle of the rear doors",
         "On the left side, at the front or rear corner",
         "On the right side, near the rear wheels",
-        "Under the trailer, next to the landing gear"
+        "Under the trailer, next to the landing gear crank handle"
       ],
       "answerIndex": 1,
       "explanation": "Trailers with ABS have a yellow malfunction lamp on the left side, either on the front or the rear corner.",
@@ -542,7 +542,7 @@
         "Brake harder",
         "Apply the trailer hand valve",
         "Let up on the brakes, if you can safely do so, until you regain control",
-        "Steer sharply in the opposite direction"
+        "Steer sharply in the opposite direction while holding the brakes on hard"
       ],
       "answerIndex": 2,
       "explanation": "With ABS on the trailer only, the trailer is less likely to swing out. If you lose steering control or start a tractor jackknife, let up on the brakes, if you can safely do so, until you gain control.",
@@ -553,8 +553,8 @@
       "topicId": "coupling",
       "prompt": "Why should the fifth wheel plate be kept greased?",
       "choices": [
-        "Lack of grease can cause steering problems from friction between the tractor and the trailer",
-        "To keep the kingpin from rusting",
+        "Friction from lack of grease can cause steering problems",
+        "To keep the kingpin from rusting while the trailer is parked uncoupled",
         "To make the trailer quieter on rough roads",
         "To lower the trailer height"
       ],
@@ -582,7 +582,7 @@
       "prompt": "Why should you never back under a trailer at an angle?",
       "choices": [
         "You might push the trailer sideways and break the landing gear",
-        "The air lines will not reach",
+        "The air lines and electrical cord will not reach the trailer connections",
         "It wears the tractor tires",
         "The trailer lights will not connect"
       ],
@@ -667,7 +667,7 @@
       "choices": [
         "So the trailer sits level",
         "So the electrical cord does not tangle",
-        "So the trailer brakes release",
+        "So the trailer brakes can release fully and the trailer can roll freely behind you",
         "Landing gear left part way up may catch on railroad tracks or other things"
       ],
       "answerIndex": 3,
@@ -696,7 +696,7 @@
         "So the trailer will not fall to the ground if the landing gear collapses or sinks",
         "So the trailer lights stay on",
         "To keep the trailer brakes locked",
-        "So you can reconnect the air lines"
+        "So you can reconnect the air lines quickly if you change your mind about uncoupling"
       ],
       "answerIndex": 0,
       "explanation": "Pull forward until the fifth wheel comes out from under the trailer, then stop with the tractor frame under it. This stops the trailer from falling if the landing gear collapses or sinks.",
@@ -709,7 +709,7 @@
       "choices": [
         "Lying on the ground behind the tractor",
         "Hanging with the plug pointing down, so moisture cannot get in",
-        "Plugged into the trailer",
+        "Plugged into the trailer, so the trailer lights stay on while it is parked",
         "Wrapped around the glad hands"
       ],
       "answerIndex": 1,
@@ -722,7 +722,7 @@
       "prompt": "When you pull the fifth wheel release handle to open it, what safety step should you take?",
       "choices": [
         "Keep the engine running at high speed",
-        "Stand between the tractor and the trailer",
+        "Stand between the tractor and the trailer so you can watch the jaws open",
         "Keep your legs and feet clear of the rear tractor wheels",
         "Release the tractor parking brakes"
       ],
@@ -791,7 +791,7 @@
       "topicId": "inspecting-combinations",
       "prompt": "What should you check about the air lines to the trailer during an inspection?",
       "choices": [
-        "That they are pulled tight with no slack",
+        "That they are pulled tight with no slack, so they cannot rub on the deck plate in turns",
         "That they are properly connected, not leaking, secured, and have enough slack for turns",
         "That they are disconnected until you start moving",
         "That they are wrapped around the fifth wheel"

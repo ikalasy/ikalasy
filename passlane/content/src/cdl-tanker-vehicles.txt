@@ -20,7 +20,7 @@ S 8
 
 Q For the tank vehicle endorsement, does the tank have to be permanently attached to the vehicle?
 - Yes, portable tanks never count
-- Only if the tank carries hazardous materials
+- Only if the tank carries hazardous materials or is filled with a flammable liquid
 * No, it applies whether the tank is permanently or temporarily attached
 - Only if the tank is over 5,000 gallons
 E The endorsement covers vehicles designed to carry liquid or gaseous materials in a tank that is either permanently or temporarily attached to the vehicle or chassis.
@@ -37,7 +37,7 @@ S 8.1
 Q You find that a tank is leaking slightly. May you carry liquid in it?
 - Yes, if you drive slowly
 * No, do not carry liquids or gases in a leaking tank
-- Yes, if the leak is at the top of the tank
+- Yes, if the leak is at the top of the tank, above the level of the liquid
 - Yes, if you top it up at each stop
 E Do not carry liquids or gases in a leaking tank. Check the tank body or shell for dents or leaks before every trip.
 S 8.1
@@ -61,7 +61,7 @@ S 8.1
 Q What should you check on the tank vents?
 - That they are sealed shut
 * That they are clear, so they work correctly
-- That they are pointed toward the cab
+- That they are pointed toward the cab so the driver can hear them working
 - That they are covered with tape
 E Keep the vents clear so they work correctly.
 S 8.1
@@ -93,10 +93,10 @@ S 8.1
 ## tank-handling | How tank vehicles handle
 
 Q Why do tank vehicles roll over easily?
-- Their tires are narrower than other trucks'
+- Their tires are narrower than other trucks', so they grip the road less
 - They have weaker brakes
 - They are always shorter than other trucks
-* They have a high centre of gravity, because much of the load's weight is carried high off the road
+* Much of the load's weight is carried high off the road
 E Much of the load in a tank vehicle is carried high up off the road, which makes the vehicle top-heavy and easy to roll over. Liquid tankers are especially easy to roll over.
 S 8.2
 
@@ -120,7 +120,7 @@ Q What is liquid surge?
 - Liquid boiling in a hot tank
 - Liquid leaking out of the vents
 * Movement of the liquid in a partly filled tank
-- Pressure building up in a full tank
+- Pressure building up in a full tank as the liquid warms during the trip
 E Liquid surge is the movement of the liquid in a partly filled tank. It can have bad effects on how the vehicle handles.
 S 8.2
 
@@ -133,7 +133,7 @@ E When stopping, the liquid surges back and forth. When the wave hits the end of
 S 8.2
 
 Q You have stopped a partly loaded tanker on ice at an intersection. What can liquid surge do?
-- Nothing, once the truck has stopped
+- Nothing, once the truck has stopped and the parking brake is set
 * Shove the stopped truck out into the intersection
 - Make the tank leak
 - Lock the brakes
@@ -144,7 +144,7 @@ Q What are bulkheads in a liquid tank?
 * Walls that divide the tank into several smaller tanks
 - Vents on the top of the tank
 - Ladders to the manhole covers
-- Valves for loading and unloading
+- Valves for loading and unloading the tank from the bottom or the top
 E Some liquid tanks are divided into several smaller tanks by bulkheads.
 S 8.2
 
@@ -158,7 +158,7 @@ S 8.2
 
 Q What are baffles in a liquid tank?
 - Solid walls with no openings
-- Floating covers on the liquid
+- Floating covers that lie on top of the liquid to stop it from moving
 - Heating coils
 * Bulkheads with holes in them that let the liquid flow through
 E Baffled tanks have bulkheads in them with holes that let the liquid flow through. The baffles help control forward and backward surge.
@@ -173,7 +173,7 @@ E The holes in the baffles slow the liquid as it moves, which helps control forw
 S 8.2
 
 Q Which kind of surge can still happen in a baffled tank?
-- Forward surge only
+- Forward surge only, when you brake hard to a stop
 - Backward surge only
 * Side-to-side surge, which can cause a rollover
 - None at all
@@ -182,7 +182,7 @@ S 8.2
 
 Q What is a "smooth bore" tank?
 - A tank with extra baffles
-- A tank with a polished outside
+- A tank with a polished, smooth outside surface to reduce wind drag
 * A tank with nothing inside it to slow the flow of the liquid
 - A tank with no manhole covers
 E A smooth bore, or unbaffled, tank has nothing inside to slow down the flow of the liquid, so forward-and-back surge is very strong.
@@ -192,7 +192,7 @@ Q Which products are usually carried in unbaffled tanks?
 - Gasoline
 * Food products such as milk
 - Acids
-- Compressed gases
+- Compressed gases and liquefied gases
 E Unbaffled tanks are usually those that carry food products such as milk.
 S 8.2
 
@@ -207,7 +207,7 @@ S 8.2
 Q How should you drive a smooth bore tank?
 - The same as any other truck
 * Slowly and carefully, especially when starting and stopping
-- Quickly, to keep the liquid moving in one direction
+- Quickly, so the liquid keeps moving in one direction and cannot surge back
 - With the tank as close to empty as possible
 E Forward-and-back surge is very strong in a smooth bore tank. Be extremely cautious, slow and careful, especially when starting and stopping.
 S 8.2
@@ -216,7 +216,7 @@ S 8.2
 
 Q What is "outage"?
 * The room left in a tank for the liquid to expand
-- The time a tank is out of service for repair
+- The time a tank is out of service for repair or cleaning
 - The amount of liquid lost through the vents
 - The weight of an empty tank
 E Never load a cargo tank totally full. Liquids expand as they warm, and the room you must leave for this is called outage.
@@ -234,7 +234,7 @@ Q Why might you only partly fill a tank with a dense liquid, such as some acids?
 * Because a full tank of dense liquid may be over the legal weight limits
 - To save loading time
 - Because dense liquids expand more
-- To reduce surge
+- To reduce surge, because a full tank surges more than a partly filled one
 E A full tank of a dense liquid may exceed legal weight limits, so you may often only partly fill tanks with heavy liquids.
 S 8.2
 
@@ -249,7 +249,7 @@ S 8.2
 Q Should a cargo tank ever be loaded completely full?
 - Yes, it reduces surge
 * No, room must always be left for the liquid to expand
-- Yes, if the liquid is cold
+- Yes, if the liquid is cold when it is loaded and the trip is short
 - Yes, on short trips
 E Never load a cargo tank totally full. Liquids expand as they warm, and you must leave room for the expanding liquid.
 S 8.2
@@ -266,7 +266,7 @@ S 8.3
 
 Q How should you use the brakes to control surge when you stop a tanker?
 - Pump the brakes quickly
-- Release the brakes just before the vehicle stops
+- Release the brakes just before the vehicle stops, so the liquid settles gently
 - Brake hard at the last moment
 * Keep a steady pressure on the brakes and do not release them too soon
 E To control surge, keep a steady pressure on the brakes. Do not release them too soon when coming to a stop.
@@ -276,7 +276,7 @@ Q What should you do about braking distance and following distance in a tanker?
 - Brake later and follow more closely
 - Use only the trailer brakes
 * Brake far ahead of a stop and increase your following distance
-- Keep the same following distance as in a car
+- Keep the same following distance as you would in a passenger car
 E Brake far ahead of a stop and increase your following distance, so you can stop smoothly and control surge.
 S 8.3
 
@@ -297,7 +297,7 @@ E Steering quickly while braking can roll a tank vehicle over because of its hig
 S 8.3
 
 Q How should you drive a tank vehicle through a curve?
-- Speed up before the curve so you can coast through it
+- Speed up before the curve so you can coast through it without using the brakes
 - Brake firmly in the middle of the curve
 - Enter at the posted speed and coast through
 * Slow down before the curve, then accelerate slightly through it
@@ -338,7 +338,7 @@ S 8.3
 
 Q Your tank vehicle starts to skid. What must you do?
 - Brake harder to stop the slide
-- Steer as far as you can in one direction
+- Steer as far as you can in one direction and hold the wheel there
 * Take action to restore the tires' grip on the road
 - Accelerate hard
 E When any vehicle starts to skid, you must take action to restore the tires' grip on the road, for example by releasing the brake or the accelerator.

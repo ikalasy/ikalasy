@@ -37,7 +37,7 @@ S 7.1
 Q How can you help prevent a double or triple trailer from rolling over?
 - Accelerate through curves
 - Brake hard in the middle of curves
-- Change lanes quickly to reduce time beside other vehicles
+- Change lanes quickly so you spend less time beside other vehicles on the highway
 * Steer gently and go slowly around corners, on-ramps, off-ramps and curves
 E To prevent a rollover, steer gently and go slowly around corners, on-ramps, off-ramps and curves.
 S 7.1
@@ -45,13 +45,13 @@ S 7.1
 Q Why should you look far ahead when pulling doubles or triples?
 - To read road signs sooner
 - So you can use the mirrors less
-- So you can drive closer to the vehicle ahead
+- So you can safely drive closer to the vehicle ahead and save fuel in its draft
 * So you can slow down or change lanes gradually when you need to
 E Doubles and triples must be driven very smoothly to avoid a rollover or jackknife. Looking far ahead lets you slow down or change lanes gradually.
 S 7.1
 
 Q Why do doubles and triples need more space than other commercial vehicles?
-- They are wider
+- They are wider, so they need a full extra lane width on each side
 * They are longer, and they cannot be turned or stopped suddenly
 - They are taller
 - They must stay in the left lane
@@ -61,7 +61,7 @@ S 7.1
 Q Before you enter or cross traffic with doubles or triples, what should you make sure of?
 * That the gap is large enough for your whole rig
 - That the trailers are empty
-- That the traffic behind will stop for you
+- That the traffic behind you will slow down and stop to let you in
 - That you have sounded the horn
 E Make sure you have large enough gaps before entering or crossing traffic, and be certain you are clear at the sides before changing lanes.
 S 7.1
@@ -75,8 +75,8 @@ E You must be especially careful with double and triple bottoms in bad weather, 
 S 7.1
 
 Q What should you avoid when parking doubles or triples?
-* Getting into a position you cannot pull straight ahead from, and congested lots
-- Parking where you can pull straight ahead
+* Positions you cannot pull straight ahead from, and congested lots
+- Parking in places where you can pull straight ahead when you leave
 - Parking on level ground
 - Parking in truck stops
 E Make sure you do not get into a position you cannot pull straight ahead from, and avoid congested parking lots.
@@ -117,7 +117,7 @@ E Release the dolly brakes by opening the air tank petcock. If the dolly has spr
 S 7.2
 
 Q Where should the converter dolly be placed before you couple it to the rear trailer?
-- Beside the rear trailer
+- Beside the rear trailer, parallel to it, so the tongue points at the tractor
 * In front of the rear trailer, in line with its kingpin
 - Behind the rear trailer
 - Under the tractor
@@ -135,7 +135,7 @@ S 7.2
 Q Before you back the converter dolly under the rear trailer, what should you make sure of?
 * That the rear trailer's brakes are locked and/or its wheels are chocked
 - That the rear trailer's landing gear is fully raised
-- That the shut-off valves at the rear of the first trailer are closed
+- That the shut-off valves at the rear of the first trailer are already fully closed
 - That the dolly's pintle hook is unlocked
 E Make sure the trailer brakes are locked and/or the wheels chocked, and that the trailer height is correct, before backing the converter dolly under the rear trailer.
 S 7.2
@@ -150,7 +150,7 @@ S 7.2
 
 Q After backing the converter dolly under the rear trailer, why do you raise the landing gear slightly off the ground before testing the coupling?
 - To lock the trailer brakes
-- To release the dolly brakes
+- To release the dolly brakes so the dolly can roll under the trailer
 - To level the load
 * To prevent damage if the trailer moves
 E Raise the landing gear slightly off the ground to prevent damage if the trailer moves, then test the coupling by pulling against the pin of the second semitrailer.
@@ -158,7 +158,7 @@ S 7.2
 
 Q How do you test the coupling between the converter dolly and the rear trailer?
 - Shake the trailer by hand
-- Drive the rig around the block
+- Drive the rig around the block at low speed and watch the mirrors
 * Pull against the pin of the second semitrailer
 - Open the dolly air tank petcock
 E With the landing gear raised slightly, test the coupling by pulling against the pin of the number two semitrailer, then check visually that there is no space between the upper and lower fifth wheel and that the jaws are closed on the kingpin.
@@ -176,7 +176,7 @@ Q After coupling the converter dolly to the rear trailer, what should you connec
 - Only the light cord
 - Only the air hoses
 * The safety chains, the air hoses and the light cords
-- Nothing; the fifth wheel carries everything
+- Nothing; the fifth wheel carries the air and electrical connections
 E After checking the coupling visually, connect the safety chains, air hoses and light cords.
 S 7.2
 
@@ -192,7 +192,7 @@ Q When uncoupling the rear trailer, why do you lower its landing gear before pul
 - To lock the trailer brakes
 - To disconnect the air lines
 * To remove some weight from the dolly
-- To raise the trailer for inspection
+- To raise the trailer so you can inspect the kingpin
 E Lower the landing gear of the second semitrailer enough to remove some weight from the dolly before releasing the dolly fifth wheel latch.
 S 7.2
 
@@ -214,14 +214,14 @@ S 7.2
 
 Q Before you release the pintle hook to uncouple the converter dolly, what must you do to keep the dolly from rolling?
 - Raise the dolly's landing gear
-- Connect its air lines to the tractor
+- Connect its air lines to the tractor so its brakes stay charged
 - Open its air tank petcock
 * Apply the converter gear spring brakes or chock the wheels
 E Lower the dolly landing gear, disconnect the safety chains, and apply the converter gear spring brakes or chock the wheels. Then release the pintle hook and slowly pull clear of the dolly.
 S 7.2
 
 Q When coupling a tractor and its first semitrailer to the second and third trailers of a triple, what is done first?
-* The second and third trailers are coupled together, using the method for coupling doubles
+* The second and third trailers are coupled together
 - The tractor is coupled directly to the third trailer
 - All three trailers are coupled at the same time
 - The first and third trailers are coupled together
@@ -290,7 +290,7 @@ Q What should you check about the light cords on doubles and triples?
 - That they are pulled tight
 - That they are disconnected until dark
 * That they are firmly in their sockets on the trailers
-- That they are wrapped around the pintle hook
+- That they are wrapped around the pintle hook to keep them off the road
 E Be sure the light cords are firmly in the sockets on the trailers, and that the air lines are supported and the glad hands properly connected.
 S 7.3
 
@@ -314,7 +314,7 @@ S 7.4
 
 Q At the rear of the last trailer you open the emergency line shut-off valve. What should happen?
 * You should hear air escaping, which shows the whole system is charged
-- The trailer brakes should release
+- The trailer brakes should release, and you should feel the whole rig roll forward
 - Nothing
 - The trailer lights should flash
 E Air escaping from the open emergency line valve at the rear of the last trailer shows that the entire system is charged. Close the valve again afterward.

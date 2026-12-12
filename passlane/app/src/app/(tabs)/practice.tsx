@@ -95,7 +95,7 @@ export default function PracticeScreen() {
                 return (
                   <NavRow
                     key={topic.id}
-                    testID={`topic-${topic.id}`}
+                    testID={`topic-${pack.packId}-${topic.id}`}
                     title={topic.title}
                     detail={`${tr.score}% · ${bandLabel(tr.band)} · ${tr.seen} of ${tr.total} seen`}
                     accessibilityLabel={`${topic.title}. Readiness ${tr.score} percent, ${bandLabel(tr.band)}.${ta.allowed ? '' : ' Requires PassLane Plus.'}`}

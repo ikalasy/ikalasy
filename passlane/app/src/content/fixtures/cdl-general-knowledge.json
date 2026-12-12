@@ -31,7 +31,7 @@
   ],
   "questions": [
     {
-      "id": "gk-fx-0001",
+      "id": "gkfx-0001",
       "topicId": "vehicle-inspection",
       "prompt": "What is the minimum tread depth for the front (steering axle) tires?",
       "choices": [
@@ -45,7 +45,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-fx-0002",
+      "id": "gkfx-0002",
       "topicId": "vehicle-inspection",
       "prompt": "What is the minimum tread depth for tires that are not on the steering axle?",
       "choices": [
@@ -59,7 +59,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-fx-0003",
+      "id": "gkfx-0003",
       "topicId": "vehicle-inspection",
       "prompt": "During an inspection you notice rust trails around the lug nuts of a wheel. What could this mean?",
       "choices": [
@@ -73,7 +73,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-fx-0004",
+      "id": "gkfx-0004",
       "topicId": "vehicle-inspection",
       "prompt": "How much free play in the steering wheel makes a vehicle hard to steer and should be reported?",
       "choices": [
@@ -86,7 +86,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-fx-0005",
+      "id": "gkfx-0005",
       "topicId": "vehicle-inspection",
       "prompt": "To test hydraulic brakes for leaks, you pump the pedal three times, then hold firm pressure for five seconds. What should happen?",
       "choices": [
@@ -100,7 +100,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-fx-0006",
+      "id": "gkfx-0006",
       "topicId": "vehicle-inspection",
       "prompt": "Why should you not remove the radiator cap when the engine is hot?",
       "choices": [
@@ -113,7 +113,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-fx-0007",
+      "id": "gkfx-0007",
       "topicId": "seeing-communicating",
       "prompt": "How far ahead should you look while driving?",
       "choices": [
@@ -127,7 +127,7 @@
       "source": "CDL Manual section 2.4"
     },
     {
-      "id": "gk-fx-0008",
+      "id": "gkfx-0008",
       "topicId": "seeing-communicating",
       "prompt": "At highway speed, about how much distance does a 12 to 15 second look-ahead cover?",
       "choices": [
@@ -141,7 +141,7 @@
       "source": "CDL Manual section 2.4"
     },
     {
-      "id": "gk-fx-0009",
+      "id": "gkfx-0009",
       "topicId": "seeing-communicating",
       "prompt": "After stopping on the shoulder of a road for an emergency, within how many minutes should you put out your warning devices?",
       "choices": [
@@ -155,7 +155,7 @@
       "source": "CDL Manual section 2.5"
     },
     {
-      "id": "gk-fx-0010",
+      "id": "gkfx-0010",
       "topicId": "seeing-communicating",
       "prompt": "You stop on a two-lane road carrying traffic in both directions. Where do you place the three warning triangles?",
       "choices": [
@@ -169,7 +169,7 @@
       "source": "CDL Manual section 2.5"
     },
     {
-      "id": "gk-fx-0011",
+      "id": "gkfx-0011",
       "topicId": "seeing-communicating",
       "prompt": "If a hill or curve keeps drivers behind you from seeing your stopped vehicle, how far back may you move the rear warning triangle?",
       "choices": [
@@ -182,7 +182,7 @@
       "source": "CDL Manual section 2.5"
     },
     {
-      "id": "gk-fx-0012",
+      "id": "gkfx-0012",
       "topicId": "speed-space",
       "prompt": "You drive a 40-foot vehicle at less than 40 mph. What is the minimum following distance you should keep?",
       "choices": [
@@ -196,7 +196,7 @@
       "source": "CDL Manual section 2.7"
     },
     {
-      "id": "gk-fx-0013",
+      "id": "gkfx-0013",
       "topicId": "speed-space",
       "prompt": "The same 40-foot vehicle is now traveling above 40 mph. What following distance should you keep?",
       "choices": [
@@ -210,7 +210,7 @@
       "source": "CDL Manual section 2.7"
     },
     {
-      "id": "gk-fx-0014",
+      "id": "gkfx-0014",
       "topicId": "speed-space",
       "prompt": "Total stopping distance is made up of which three parts?",
       "choices": [
@@ -224,7 +224,7 @@
       "source": "CDL Manual section 2.6"
     },
     {
-      "id": "gk-fx-0015",
+      "id": "gkfx-0015",
       "topicId": "speed-space",
       "prompt": "If you double your speed, about how much longer is your braking distance?",
       "choices": [
@@ -238,7 +238,7 @@
       "source": "CDL Manual section 2.6"
     },
     {
-      "id": "gk-fx-0016",
+      "id": "gkfx-0016",
       "topicId": "speed-space",
       "prompt": "Why does an empty truck usually need a longer distance to stop than a loaded one?",
       "choices": [
@@ -252,7 +252,7 @@
       "source": "CDL Manual section 2.6"
     },
     {
-      "id": "gk-fx-0017",
+      "id": "gkfx-0017",
       "topicId": "speed-space",
       "prompt": "Hydroplaning on a wet road can happen at speeds as low as:",
       "choices": [
@@ -266,7 +266,7 @@
       "source": "CDL Manual section 2.6"
     },
     {
-      "id": "gk-fx-0018",
+      "id": "gkfx-0018",
       "topicId": "emergencies",
       "prompt": "A vehicle pulls out in front of you and there is no room to stop. Why is steering around it often the better choice?",
       "choices": [
@@ -280,7 +280,7 @@
       "source": "CDL Manual section 2.17"
     },
     {
-      "id": "gk-fx-0019",
+      "id": "gkfx-0019",
       "topicId": "emergencies",
       "prompt": "If you must leave the road to avoid a crash, how should you brake?",
       "choices": [
@@ -294,7 +294,7 @@
       "source": "CDL Manual section 2.17"
     },
     {
-      "id": "gk-fx-0020",
+      "id": "gkfx-0020",
       "topicId": "emergencies",
       "prompt": "What should you do first when a tire fails at speed?",
       "choices": [
@@ -308,7 +308,7 @@
       "source": "CDL Manual section 2.17"
     },
     {
-      "id": "gk-fx-0021",
+      "id": "gkfx-0021",
       "topicId": "emergencies",
       "prompt": "Your vehicle has ABS and the ABS stops working. What braking ability do you still have?",
       "choices": [
@@ -321,7 +321,7 @@
       "source": "CDL Manual section 2.18"
     },
     {
-      "id": "gk-fx-0022",
+      "id": "gkfx-0022",
       "topicId": "emergencies",
       "prompt": "When using a fire extinguisher on a vehicle fire, where should you stand?",
       "choices": [
@@ -335,7 +335,7 @@
       "source": "CDL Manual section 2.21"
     },
     {
-      "id": "gk-fx-0023",
+      "id": "gkfx-0023",
       "topicId": "driving-conditions",
       "prompt": "At night, when should you dim your high beams for an oncoming vehicle?",
       "choices": [
@@ -349,7 +349,7 @@
       "source": "CDL Manual section 2.11"
     },
     {
-      "id": "gk-fx-0024",
+      "id": "gkfx-0024",
       "topicId": "driving-conditions",
       "prompt": "When should you choose the gear for going down a long, steep grade?",
       "choices": [
@@ -363,7 +363,7 @@
       "source": "CDL Manual section 2.16"
     },
     {
-      "id": "gk-fx-0025",
+      "id": "gkfx-0025",
       "topicId": "driving-conditions",
       "prompt": "Your safe speed on a downgrade is 40 mph. Using the proper braking technique, when should you release the brakes?",
       "choices": [
@@ -377,7 +377,7 @@
       "source": "CDL Manual section 2.16"
     },
     {
-      "id": "gk-fx-0026",
+      "id": "gkfx-0026",
       "topicId": "driving-conditions",
       "prompt": "What should you avoid doing while driving across railroad tracks?",
       "choices": [
@@ -390,7 +390,7 @@
       "source": "CDL Manual section 2.15"
     },
     {
-      "id": "gk-fx-0027",
+      "id": "gkfx-0027",
       "topicId": "driving-conditions",
       "prompt": "In hot weather, how often should you check your tires during a trip?",
       "choices": [

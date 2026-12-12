@@ -47,5 +47,12 @@
     "description": "Pulling, coupling, uncoupling and inspecting double and triple trailers, including converter dollies and the air brake check.",
     "free": false,
     "questionCount": 41
+  },
+  {
+    "packId": "cdl-school-bus",
+    "title": "School Bus",
+    "description": "School bus safety: danger zones and mirrors, loading and unloading, evacuation, railroad crossings, student management and special driving situations.",
+    "free": false,
+    "questionCount": 54
   }
 ]

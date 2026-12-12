@@ -1,0 +1,451 @@
+@pack cdl-school-bus
+@prefix sb
+@exam cdl
+@title School Bus
+@description School bus safety: danger zones and mirrors, loading and unloading, evacuation, railroad crossings, student management and special driving situations.
+@version 1
+@free false
+@passMark 0.8
+@examQuestionCount 20
+
+## danger-zones-mirrors | Danger zones and mirrors
+
+Q What is the "danger zone" around a school bus?
+- The road ahead beyond the stop sign
+- The inside aisle of the bus
+* The area around the bus where children are most at risk of being hit
+- Only the area within 1 foot of the bus doors, and only while the doors are open
+E The danger zone is the area on all sides of the bus where children are in the most danger of being hit, either by another vehicle or by their own bus.
+S 10.1
+
+Q How far in front of the bus can the danger zone extend?
+- About 5 feet
+- About 15 feet
+* As much as 30 feet from the front bumper
+- About 100 feet, as far as the driver can see ahead
+E The danger zone may extend as much as 30 feet from the front bumper, with the first 10 feet being the most dangerous.
+S 10.1
+
+Q Which part of the danger zone in front of the bus is the most dangerous?
+* The first 10 feet from the front bumper
+- The area 20 to 30 feet ahead, at the far edge of the zone
+- The area beside the driver's window
+- The area above the bumper
+E The front danger zone may extend 30 feet from the bumper, and the first 10 feet are the most dangerous.
+S 10.1
+
+Q How far out from the left and right sides of the bus does the danger zone extend?
+- 2 feet
+* 10 feet
+- 30 feet
+- 50 feet
+E The danger zone extends 10 feet from the left and right sides of the bus and 10 feet behind the rear bumper.
+S 10.1
+
+Q Why is the area to the left of the bus always considered dangerous?
+- Because the driver cannot see it at all
+* Because of passing cars
+- Because the fuel tank is on that side
+- Because the emergency door is on that side
+E In addition to the danger zones, the area to the left of the bus is always considered dangerous because of passing cars.
+S 10.1
+
+Q How should the outside flat mirrors be adjusted?
+- To show only the road directly beside the front wheels
+- To show the sky and the top of the bus
+- To show the inside of the bus
+* To show 200 feet, or 4 bus lengths, behind the bus, along the sides, and the rear tires touching the ground
+E Adjust the flat mirrors so you can see 200 feet, or 4 bus lengths, behind the bus, along the sides of the bus, and the rear tires touching the ground.
+S 10.1
+
+Q What should you be able to see in the outside convex mirrors?
+- Only the rear bumper
+- The students in their seats
+* The entire side of the bus up to the mirror mounts, the front of the rear tires touching the ground, and at least one traffic lane on either side
+- The area directly in front of the bus
+E Convex mirrors show the sides at a wide angle. You should see the whole side of the bus up to the mirror mounts, the front of the rear tires touching the ground, and at least one lane of traffic on either side.
+S 10.1
+
+Q What are the crossover mirrors on a school bus used for?
+- To watch passengers inside the bus
+* To see the danger zone in front of the bus that you cannot see directly, and the sides including the service door and front wheels
+- To see traffic 200 feet behind the bus
+- To check the roof hatches
+E Crossover mirrors, mounted on the front corners, let you see the area directly in front of the bus that you cannot see directly, and the danger zones at the sides, including the service door and front wheel area.
+S 10.1
+
+Q What should you keep in mind about the image in a crossover mirror?
+- It shows people and objects exactly as they are, at their true size and distance
+- It shows only moving objects
+- It is reversed top to bottom
+* It does not show their true size or distance from the bus
+E The image in a crossover mirror does not accurately reflect the size of people and objects or their distance from the bus, so make sure the mirrors are properly adjusted and use them with your other mirrors.
+S 10.1
+
+Q How should the crossover mirrors be adjusted?
+- So they show the traffic lanes beside the bus
+- So they point at the sky to reduce glare
+- So they show only the service door
+* So you can see the whole area in front of the bus from the bumper at ground level to where your direct vision begins
+E Adjust them to show the entire area in front of the bus from the front bumper at ground level to the point where direct vision is possible, so that the mirror view and direct vision overlap, plus both front tires and the area to the service door.
+S 10.1
+
+Q What is the overhead inside rearview mirror used for?
+* Monitoring what the passengers are doing inside the bus
+- Seeing the front bumper
+- Watching traffic approaching from behind and in the lanes on either side
+- Checking the tail swing
+E The inside mirror, mounted above the windshield on the driver's side, is used to monitor passenger activity inside the bus.
+S 10.1
+
+Q How should the overhead inside rearview mirror be adjusted?
+- To show the driver's face
+- To show the road behind the bus
+- To show only the rear emergency door
+* To show the top of the rear window at the top of the mirror and all the students, including the heads of those right behind you
+E Adjust the inside mirror so the top of the rear window is at the top of the mirror and you can see all the students, including the heads of the students right behind you.
+S 10.1
+
+Q How far behind a school bus can the blind spot extend?
+* Up to 400 feet or more
+- About 50 feet at most
+- About 10 feet
+- There is no blind spot behind a bus with mirrors
+E A large blind spot begins at the rear bumper and could extend up to 400 feet or more behind the bus. Use the outside mirrors to watch traffic approaching and entering it.
+S 10.1
+
+## loading-unloading | Loading and unloading
+
+Q When are more students killed in school bus incidents?
+* While getting on or off the bus
+- While riding as passengers inside the bus
+- While the bus is parked at the depot
+- While the bus is on the highway
+E More students are killed each year while getting on or off a school bus than are killed as passengers inside it, so loading and unloading need your full attention.
+S 10.2
+
+Q How far from the students waiting at a stop should the front bumper of the bus be when you stop?
+- As close to them as possible
+- About 2 feet
+- At least 100 feet
+* At least 10 feet
+E Stop with the front bumper at least 10 feet away from the students. This makes them walk to the bus, which gives you a better view of their movements.
+S 10.2
+
+Q What should you do with the transmission and parking brake at each stop?
+* Put it in Park, or in neutral if there is no Park position, and set the parking brake
+- Put it in neutral without the parking brake
+- Leave it in gear and hold the brake pedal
+- Switch the engine off and leave it in gear
+E At each stop, place the transmission in Park, or in neutral if there is no Park position, and set the parking brake.
+S 10.2
+
+Q What should you check before you open the door fully and signal students to approach?
+- That the radio is off
+* That all traffic has stopped
+- That the students have their tickets
+- That the heater is on
+E Make a final check to see that all traffic has stopped before completely opening the door and signaling students to approach.
+S 10.2
+
+Q How should students wait for the bus at a stop?
+- Standing at the edge of the road
+* In a designated place, facing the bus as it approaches
+- Behind the bus
+- Wherever they like, as long as an adult is somewhere nearby
+E Students should wait in a designated location for the bus, facing it as it approaches, and should board only when the driver signals them.
+S 10.2
+
+Q When should students board the bus?
+- As soon as the bus slows down
+- As soon as the door opens
+* Only when the driver signals them
+- When the red lights start flashing
+E Students should board only when you signal them. Monitor all mirrors continuously and count the students at the stop to be sure all of them board.
+S 10.2
+
+Q A student you expected at a stop is missing. What should you do?
+- Leave without checking
+- Wait for 10 minutes at the stop before every departure
+* Ask the other students where the student is
+- Drive around the block to look
+E Count the students at the stop and be sure all of them board. If possible, know the names of the students at each stop, and if one is missing ask the other students where they are.
+S 10.2
+
+Q When may you move the bus after loading?
+- As soon as the door closes
+- As soon as the last student is on the steps and the door is closing
+- When the students have found their friends
+* When the students are seated and facing forward
+E Wait until the students are seated and facing forward before moving the bus. Check all mirrors and make sure no one is running to catch it.
+S 10.2
+
+Q You cannot account for a student outside the bus. What should you do?
+- Sound the horn and drive away slowly
+- Ask a student to look for them
+- Radio the school and leave
+* Secure the bus, take the key, and check around and underneath the bus
+E If you cannot account for a student outside, secure the bus, take the key, and check around and underneath the bus before you move.
+S 10.2
+
+Q When students get off the bus, where should they go?
+- Right beside the service door
+- Straight behind the bus
+* At least 10 feet from the side of the bus, where you can see them
+- Under the side windows, close to the bus and out of the traffic lane
+E Tell students to exit and walk at least 10 feet away from the side of the bus, to a position where you can plainly see them.
+S 10.2
+
+Q Students who must cross the road in front of the bus should first walk to which point?
+* At least 10 feet in front of the right corner of the bumper, staying away from the front of the bus
+- Behind the bus
+- Directly in front of the bus, touching the bumper
+- To the driver's window
+E Students crossing should walk to a point at least 10 feet in front of the right corner of the bumper, while staying away from the front of the bus, and stop at the right edge of the roadway where you can see their feet.
+S 10.2
+
+Q When crossing students reach the edge of the road, what should they do before crossing?
+- Cross at once while the bus blocks traffic
+* Stop, look in all directions, check the red lights are still flashing, and wait for your signal
+- Run across to save time
+- Wave to the traffic to stop
+E At the edge of the roadway students should stop and look in all directions, check that the bus's red lights are still flashing, and wait for your signal before crossing.
+S 10.2
+
+Q When you signal students to cross in front of the bus, where should they walk?
+- Close to the front bumper
+* Far enough in front of the bus to be in your view
+- Behind the bus
+- Along the side of the bus, keeping one hand on it for guidance
+E Students should cross far enough in front of the bus to be in your view, stop at the left edge of the bus to look again for your signal, and keep looking in all directions as they cross.
+S 10.2
+
+Q What should students be taught to do if they drop something near the bus?
+* Leave it, move to a safe place and get the driver's attention
+- Pick it up quickly before the bus moves
+- Crawl under the bus to get it
+- Go back for it once the bus has started moving and is clear of the stop
+E Stopping to pick up a dropped object, or going back for it, can make a student disappear from your sight at a very dangerous moment. Students should leave it, move to safety and get your attention.
+S 10.2
+
+Q Why must you watch students closely as they leave the bus, before you move it?
+- To make sure they say goodbye
+- To check that they have their homework
+- To count how many students get off at each stop for the route records
+* Clothing or body parts can get caught in the handrail or door
+E Students have been injured or killed when clothing, accessories or parts of their body got caught in the handrail or door as they left the bus. Confirm they are in a safe place before you move.
+S 10.2
+
+Q At the end of a route, what should you look for during the post-trip walk through and around the bus?
+* Articles left behind, sleeping students, open windows and doors, mechanical problems and damage
+- Only the fuel level
+- Only litter on the floor
+- Only whether the radio works
+E After the route, walk through and around the bus looking for articles left on it, sleeping students, open windows and doors, mechanical problems (especially mirrors, warning lamps and stop arms) and damage or vandalism.
+S 10.2
+
+## evacuation | Emergency exit and evacuation
+
+Q In which situation should you evacuate the school bus?
+- A student feels unwell and asks to get some fresh air outside
+- It has started to rain
+* The bus has stalled on or next to a railroad crossing
+- The bus is running late
+E Evacuate when the bus is on fire or may catch fire, is stalled on or next to a railroad crossing, may change position and increase the danger, is in imminent danger of a collision, or a hazardous materials spill makes it necessary.
+S 10.3
+
+Q Where should you lead students when you evacuate a bus beside a road?
+* At least 100 feet off the road in the direction of oncoming traffic
+- Right next to the bus
+- 20 feet off the road behind the bus
+- Into the middle of the road, where approaching drivers can easily see them
+E A safe place is at least 100 feet off the road in the direction of oncoming traffic. This keeps the students from being hit by debris if another vehicle collides with the bus.
+S 10.3
+
+Q Why are students led toward the direction of oncoming traffic when they leave a stopped bus in an emergency?
+- So they can wave down passing drivers and ask them for help as quickly as possible
+* So they will not be hit by debris if another vehicle collides with the bus
+- Because traffic is lighter there
+- So they can see the driver
+E If another vehicle hits the bus, debris is thrown forward. Leading students off the road toward the oncoming traffic keeps them out of its path.
+S 10.3
+
+Q The bus is on fire. Which way should you lead the students?
+- Downwind of the bus
+- Into the bus to wait
+- Toward the rear of the bus
+* Upwind of the bus
+E Lead the students upwind of the bus if there is a fire. Do the same, at a safe distance, if there is a risk from spilled hazardous materials.
+S 10.3
+
+Q Before evacuating, what should you do to secure the bus?
+- Leave the engine running so the heater stays on
+- Open all the windows
+* Place the transmission in Park or neutral, set the parking brake, shut off the engine, remove the key and turn on the hazard lights
+- Lock the service door
+E Secure the bus before evacuating: Park or neutral, parking brake set, engine off, key removed, and hazard warning lights on.
+S 10.3
+
+## railroad-crossings | Railroad-highway crossings
+
+Q How far from the nearest rail should a school bus stop at a railroad crossing?
+- Right at the rail
+- 5 to 10 feet
+- At least 100 feet
+* No closer than 15 feet and no farther than 50 feet
+E Stop no closer than 15 feet and no farther than 50 feet from the nearest rail, where you have the best view of the tracks.
+S 10.4
+
+Q While stopped at a railroad crossing, what should you do to help you hear a train?
+- Keep the door closed to keep out noise
+- Turn up the radio so students stay calm
+* Turn off radios and noisy equipment, silence the passengers, and open the service door and driver's window
+- Rev the engine to stay ready
+E Turn off all radios and noisy equipment, silence the passengers, and open the forward door and driver's window. Then look and listen for an approaching train.
+S 10.4
+
+Q What should you do with the service door before you drive across the tracks?
+- Leave it open in case you need to evacuate
+- Open it wider
+* Close it
+- Remove it
+E Close the service door before crossing, and check the crossing signals again before proceeding.
+S 10.4
+
+Q At a crossing with more than one set of tracks, where should a school bus stop?
+- Before each set of tracks
+* Only before the first set of tracks
+- Between the sets of tracks, so you can see along each one
+- After the last set of tracks
+E At a multiple-track crossing, stop only before the first set of tracks. When you are sure no train is coming on any track, cross all the tracks until the bus has completely cleared them.
+S 10.4
+
+Q The crossing gate comes down after you have started across the tracks. What should you do?
+* Drive through it, even if that means breaking the gate
+- Back up off the tracks
+- Stop and wait for the gate to lift
+- Stop on the tracks and evacuate the students through the rear door
+E If the gate comes down after you have started across, drive through it even if it means you will break the gate. Do not stop on the tracks.
+S 10.4
+
+Q Your school bus stalls on the railroad tracks. Where should you lead the students?
+- Along the tracks, away from the approaching train, keeping close to the rails
+* Away from the bus, at an angle away from the tracks and toward the train
+- To the far side of the tracks, then wait
+- Keep them on the bus until help arrives
+E If the bus stalls or is trapped on the tracks, get everyone out and off the tracks immediately. Move everyone far from the bus at an angle that is away from the tracks and toward the train.
+S 10.4
+
+Q As a general rule, how much room do you need past a railroad crossing to stop safely beyond the tracks?
+* The length of the bus plus 15 feet
+- Exactly the length of the bus
+- Half the length of the bus
+- 100 feet, whatever the length of the bus may be
+E Know the length of your bus and the containment area beyond each crossing. As a general rule, add 15 feet to the length of the bus to find an acceptable amount of space: if it won't fit, don't commit.
+S 10.4
+
+Q The view of the tracks at a crossing is blocked. When may you cross?
+- After waiting one minute
+- After sounding the horn
+* Only when you can see far enough down the tracks to know for certain no train is coming
+- When the vehicle ahead has crossed safely
+E Do not try to cross unless you can see far enough down the track to know for certain that no trains are approaching. Plan routes that give the most sight distance at crossings.
+S 10.4
+
+## students-special | Student management and special situations
+
+Q A student misbehaves while you are unloading at a stop. When should you deal with it?
+- At once, turning away from the door to talk to the student face to face
+* After the unloading students are off the bus and have moved away
+- While the next students are boarding
+- Only at the end of the week
+E Loading and unloading need all your concentration, so do not take your eyes off what is happening outside. Wait until the students who are unloading are off the bus and have moved away.
+S 10.5
+
+Q A serious behavior problem means you must deal with it on the route. What should you do first?
+- Turn around in your seat while driving
+* Stop and park in a safe place off the road, and secure the bus
+- Shout at the students
+- Put the offender off the bus at the next corner and call the parents
+E Stop the bus in a safe location off the road, such as a parking lot or driveway, secure it, and take the key if you leave your seat. Then speak to the student calmly and firmly.
+S 10.5
+
+Q Where may you put a student off the bus as a punishment?
+- At any roadside spot that looks safe, as long as it is daylight
+- At the next intersection
+- Wherever the student asks
+* Nowhere except at school or at the student's designated stop
+E Never put a student off the bus except at school or at his or her designated school bus stop.
+S 10.5
+
+Q A student's behavior is so serious that you cannot drive the bus safely. What should you do?
+- Put the student off the bus at the roadside
+* Call a school administrator or the police to come and remove the student
+- Drive on and ignore it
+- Ask some of the older students to hold the student in a seat until school
+E If the offense is serious enough that you cannot safely drive, call for a school administrator or the police to remove the student, following your state or local procedures.
+S 10.5
+
+Q When should the white roof-mounted strobe light be used, if the bus has one?
+- At every stop
+- Only at night
+- When the bus is parked at the depot
+* When visibility is limited
+E The overhead strobe light should be used when you have limited visibility, meaning you cannot easily see around the bus in front, behind or beside it.
+S 10.7
+
+Q Why do strong winds affect a school bus so much?
+- The bus is very light
+- The tires are narrow
+* The side of the bus acts like a sail
+- The open windows let the wind push against the seats
+E The side of a school bus acts like a sail on a sailboat. Strong winds can push the bus sideways, and in extreme conditions move it off the road or tip it over.
+S 10.7
+
+Q You are caught in strong winds. What should you do?
+* Keep a strong grip on the wheel, anticipate gusts, and slow down or pull off the road and wait
+- Speed up to get through quickly
+- Open the windows to let the wind through
+- Drive in the center of the road
+E Keep a strong grip on the steering wheel and try to anticipate gusts. Slow down to lessen the effect of the wind, or pull off the road and wait, and contact your dispatcher for more information.
+S 10.7
+
+Q When may you back a school bus while students are outside it?
+- When a lookout is posted
+* Never
+- When backing less than 10 feet
+- When the students are on the sidewalk
+E Backing a school bus is strongly discouraged, and you should back only when there is absolutely no other safe way to move the vehicle. Never back a school bus when students are outside it.
+S 10.7
+
+Q When you must back a school bus and post a lookout, what is the lookout's job?
+- To tell you how to steer
+- To stop traffic
+* To warn you about obstacles, approaching people and other vehicles, without giving directions on how to back
+- To keep the students quiet
+E The lookout warns you about obstacles, approaching persons and other vehicles. The lookout should not give directions on how to back the bus.
+S 10.7
+
+Q You must back up at a student pickup point. When should the students get on?
+- While you are backing
+- After you back up
+* Before you back up
+- It does not matter
+E If you must back at a pickup point, pick the students up before backing and watch for latecomers. Be sure all students are on the bus before you back.
+S 10.7
+
+Q You must back up at a student drop-off point. When should the students get off?
+* After you have backed up
+- Before you back up
+- While you are backing slowly with a lookout
+- It does not matter
+E If you must back at a drop-off point, unload the students after backing.
+S 10.7
+
+Q About how far can the rear of a school bus swing out when it turns?
+- Not at all
+- About 6 inches
+- Up to about 10 feet
+* Up to about 3 feet
+E A school bus can have up to a 3-foot tail swing. Check your mirrors before and during any turn to monitor it.
+S 10.7

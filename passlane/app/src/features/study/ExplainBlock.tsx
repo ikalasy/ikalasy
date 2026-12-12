@@ -5,10 +5,10 @@
  */
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Linking, View } from 'react-native';
 import { explainDifferently, isExplainConfigured } from '../../ai/explainClient';
 import { Button, colors, InlineNote, space, Tag, Text } from '../../ui';
-import { explainView, paywallHref, type ExplainView } from './helpers';
+import { explainView, paywallHref, reportExplanationMailto, SUPPORT_EMAIL, type ExplainView } from './helpers';
 
 function safeConfigured(): boolean {
   try { return isExplainConfigured(); } catch { return false; }
@@ -18,6 +18,7 @@ export function ExplainBlock(props: {
   questionId: string; chosenIndex: number | null; isPlus: boolean; installId: string; appUserId: string;
 }) {
   const [state, setState] = useState<{ phase: 'idle' } | { phase: 'loading' } | { phase: 'done'; view: ExplainView }>({ phase: 'idle' });
+  const [reportNote, setReportNote] = useState<string | null>(null);
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
 
@@ -86,9 +87,26 @@ export function ExplainBlock(props: {
       ) : null}
       {state.phase === 'done' && state.view.kind === 'text' ? (
         <View testID="ai-explain-result" style={{ gap: space.xs, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: space.md }}>
-          <Text variant="label" color={colors.info}>Another way to see it</Text>
+          <Text variant="label" color={colors.info}>Another way to see it (AI-generated)</Text>
           <Text accessibilityLiveRegion="polite">{state.view.text}</Text>
           <Text variant="small" color={colors.muted}>{state.view.remaining}</Text>
+          <Button
+            label="Report this explanation"
+            variant="ghost"
+            icon="flag"
+            compact
+            testID="ai-explain-report"
+            accessibilityHint={`Opens an email to ${SUPPORT_EMAIL} about this AI explanation`}
+            onPress={() => {
+              const text = state.phase === 'done' && state.view.kind === 'text' ? state.view.text : '';
+              const url = reportExplanationMailto({ questionId: props.questionId, chosenIndex: props.chosenIndex, explanation: text });
+              setReportNote(null);
+              Linking.openURL(url).catch(() => {
+                if (alive.current) setReportNote(`No email app was found. Please write to ${SUPPORT_EMAIL} and mention question ${props.questionId}.`);
+              });
+            }}
+          />
+          {reportNote ? <InlineNote tone="plain" testID="ai-explain-report-note">{reportNote}</InlineNote> : null}
         </View>
       ) : null}
       {state.phase === 'done' && state.view.kind === 'message' ? (

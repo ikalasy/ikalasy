@@ -31,9 +31,11 @@ describe('fixture packs', () => {
     expect(airBrakes.topics.length).toBeGreaterThanOrEqual(2);
     expect(airBrakes.questions.length).toBeGreaterThanOrEqual(8);
   });
-  it.each([[general, 'gk-fx-'], [airBrakes, 'ab-fx-']] as const)('%# uses the id scheme, sources and varied answers', (pack, prefix) => {
+  it.each([[general, 'gkfx-'], [airBrakes, 'abfx-']] as const)('%# uses the id scheme, sources and varied answers', (pack, prefix) => {
     pack.questions.forEach((q, i) => {
       expect(q.id).toBe(`${prefix}${String(i + 1).padStart(4, '0')}`);
+      // Team B's schema (content/schema/pack.schema.json) requires ^[a-z0-9]+-[0-9]{4}$.
+      expect(q.id).toMatch(/^[a-z0-9]+-[0-9]{4}$/);
       expect(q.source).toMatch(/^CDL Manual section \d+(\.\d+)*$/);
     });
     const positions = new Set(pack.questions.map((q) => q.answerIndex));

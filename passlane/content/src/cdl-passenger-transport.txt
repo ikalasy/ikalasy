@@ -36,7 +36,7 @@ S 4.1
 
 Q When must the red emergency door light be turned on, if the bus has one?
 - Only in fog
-- Only when the emergency door is open
+- Only when the emergency door is open and the alarm buzzer is sounding
 - Only when the bus is stopped
 * At night, or whenever the outside lights are used
 E If there is a red emergency door light it must work. Turn it on at night or whenever you use the outside lights.
@@ -51,7 +51,7 @@ E Some roof hatches can be locked in a partly open position for fresh air. Do no
 S 4.1
 
 Q A bus is not fitted with circuit breakers. What spare items must it carry?
-- Spare light bulbs
+- Spare light bulbs for the marker lights
 * Spare electrical fuses
 - Spare fan belts
 - A spare battery
@@ -71,7 +71,7 @@ S 4.2
 Q Baggage and freight on a bus must be secured so that which of these is possible?
 - Bags can be handed out at every stop
 - More bags fit in the aisle
-- The driver can reach the bags while driving
+- The driver can reach any of the bags from the seat while driving
 * Passengers can get out by any window or door in an emergency
 E Secure baggage and freight so the driver can move freely, passengers can leave by any window or door in an emergency, and passengers are protected if carry-ons fall or shift.
 S 4.2
@@ -104,7 +104,7 @@ Q Where on a bus may labeled radioactive materials be carried?
 * Never in the space occupied by people
 - In the overhead racks
 - Under the passenger seats
-- Anywhere, if the driver is told
+- Anywhere, as long as the driver has been told about them
 E Buses must never carry labeled radioactive materials in the space occupied by people. Explosives are also banned from that space, except small-arms ammunition.
 S 4.2
 
@@ -120,7 +120,7 @@ Q How can you spot baggage that may contain hazardous materials?
 - By its weight
 * By looking for diamond-shaped hazard labels
 - By how new it looks
-- By the passenger's destination
+- By the passenger's destination and how far they are traveling
 E Watch for cargo or baggage containing hazardous materials, and look for the diamond-shaped hazard labels. Most hazardous materials cannot be carried on a bus.
 S 4.2
 
@@ -128,7 +128,7 @@ Q When may a bus carry small amounts of hazardous materials other than ORM-D sma
 - Whenever the passenger has a receipt for them
 * Only if the shipper cannot send them any other way
 - Only on night trips
-- Whenever there are fewer than ten passengers
+- Whenever there are fewer than ten passengers on board the bus
 E Apart from the items buses may carry, small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way, and always within the limits.
 S 4.2
 
@@ -151,7 +151,7 @@ S 4.2
 Q What does the standee line mark?
 - Where passengers queue to board
 - Where wheelchairs must be secured
-- The edge of the step-down to the aisle
+- The edge of the step-down between the seats and the aisle
 * The point forward of which no rider may stand
 E No rider may stand forward of the rear of the driver's seat. Buses that allow standing have a 2-inch line on the floor, or some other means, showing riders where they cannot stand.
 S 4.2
@@ -160,7 +160,7 @@ Q How far forward may a standing rider be on a bus?
 - Anywhere, if the bus is under 30 mph
 - Up to the front door
 * No farther forward than the rear of the driver's seat
-- Next to the driver, if they hold a rail
+- Next to the driver, as long as they hold on to a rail or a seat back
 E All standing riders must stay behind the standee line, so no rider stands forward of the rear of the driver's seat.
 S 4.2
 
@@ -191,9 +191,9 @@ E Many carriers have passenger comfort and safety rules. Mentioning them at the 
 S 4.3
 
 Q A rider is disruptive and has to leave the bus. Where should you let them off?
-- Wherever they start causing trouble
+- Wherever they start causing trouble, so the other riders are protected at once
 - On the shoulder of the highway
-* Somewhere safe for them, such as the next scheduled stop or a well-lit area with other people around
+* Somewhere safe, such as the next scheduled stop or a well-lit area
 - At the end of the line only
 E You must not discharge a disruptive rider where it would be unsafe for them. It may be safer at the next scheduled stop or in a well-lit area where there are other people.
 S 4.3
@@ -231,7 +231,7 @@ E Crashes on curves that kill people often come from too much speed. With good t
 S 4.3
 
 Q How far before a railroad crossing must a bus stop?
-- At the crossing gate, whatever the distance
+- At the crossing gate, however close or far that is from the rails
 - Within 10 feet of the nearest rail
 - At least 100 feet from the nearest rail
 * Between 15 and 50 feet from the nearest rail
@@ -275,13 +275,13 @@ S 4.3
 Q If you drive for an interstate carrier, what must you complete at the end of each shift?
 - A fuel receipt for each tank filled
 - Nothing, if the bus is not damaged
-- A passenger head count report
+- A passenger head count report listing every stop on the route
 * A written inspection report for each bus driven
 E Inspect your bus at the end of each shift. If you work for an interstate carrier, you must complete a written inspection report for each bus you drove.
 S 4.4
 
 Q You find no defects during your after-trip inspection. What should your written report say?
-- Nothing; leave it blank
+- Nothing; leave the report blank and hand it in
 - Only the mileage
 - Only the fuel level
 * That there are no defects
@@ -289,7 +289,7 @@ E The report must list any defect that would affect safety or cause a breakdown.
 S 4.4
 
 Q Why should you report rider damage to seats, handholds, emergency exits or windows at the end of your shift?
-- So the bus can be taken out of service permanently
+- So the bus can be taken out of service permanently and replaced
 - So the riders can be charged for it
 * So mechanics can repair it before the bus goes out again
 - It does not need to be reported
@@ -324,7 +324,7 @@ Q Should you hold conversations with riders while you are driving?
 - Yes, it keeps you alert
 * No, do not talk with riders or do anything else distracting while driving
 - Yes, if they sit behind the standee line
-- Yes, as long as you keep looking at them
+- Yes, as long as you keep looking at them in the inside mirror while you talk
 E Do not talk with riders or engage in any other distracting activity while you are driving.
 S 4.5
 
@@ -349,7 +349,7 @@ S 4.6
 Q May you use the brake-door interlock in place of the parking brake?
 - Yes, it does the same job
 * No, do not use it instead of the parking brake
-- Yes, but only for short stops
+- Yes, but only for short stops of a few minutes at a time
 - Yes, if the engine is off
 E The interlock is a safety feature, not a parking brake. Do not use it in place of the parking brake.
 S 4.6

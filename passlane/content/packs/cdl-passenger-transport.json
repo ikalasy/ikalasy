@@ -78,7 +78,7 @@
       "prompt": "When must the red emergency door light be turned on, if the bus has one?",
       "choices": [
         "Only in fog",
-        "Only when the emergency door is open",
+        "Only when the emergency door is open and the alarm buzzer is sounding",
         "Only when the bus is stopped",
         "At night, or whenever the outside lights are used"
       ],
@@ -105,7 +105,7 @@
       "topicId": "bus-inspection",
       "prompt": "A bus is not fitted with circuit breakers. What spare items must it carry?",
       "choices": [
-        "Spare light bulbs",
+        "Spare light bulbs for the marker lights",
         "Spare electrical fuses",
         "Spare fan belts",
         "A spare battery"
@@ -135,7 +135,7 @@
       "choices": [
         "Bags can be handed out at every stop",
         "More bags fit in the aisle",
-        "The driver can reach the bags while driving",
+        "The driver can reach any of the bags from the seat while driving",
         "Passengers can get out by any window or door in an emergency"
       ],
       "answerIndex": 3,
@@ -192,7 +192,7 @@
         "Never in the space occupied by people",
         "In the overhead racks",
         "Under the passenger seats",
-        "Anywhere, if the driver is told"
+        "Anywhere, as long as the driver has been told about them"
       ],
       "answerIndex": 0,
       "explanation": "Buses must never carry labeled radioactive materials in the space occupied by people. Explosives are also banned from that space, except small-arms ammunition.",
@@ -220,7 +220,7 @@
         "By its weight",
         "By looking for diamond-shaped hazard labels",
         "By how new it looks",
-        "By the passenger's destination"
+        "By the passenger's destination and how far they are traveling"
       ],
       "answerIndex": 1,
       "explanation": "Watch for cargo or baggage containing hazardous materials, and look for the diamond-shaped hazard labels. Most hazardous materials cannot be carried on a bus.",
@@ -234,7 +234,7 @@
         "Whenever the passenger has a receipt for them",
         "Only if the shipper cannot send them any other way",
         "Only on night trips",
-        "Whenever there are fewer than ten passengers"
+        "Whenever there are fewer than ten passengers on board the bus"
       ],
       "answerIndex": 1,
       "explanation": "Apart from the items buses may carry, small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way, and always within the limits.",
@@ -275,7 +275,7 @@
       "choices": [
         "Where passengers queue to board",
         "Where wheelchairs must be secured",
-        "The edge of the step-down to the aisle",
+        "The edge of the step-down between the seats and the aisle",
         "The point forward of which no rider may stand"
       ],
       "answerIndex": 3,
@@ -290,7 +290,7 @@
         "Anywhere, if the bus is under 30 mph",
         "Up to the front door",
         "No farther forward than the rear of the driver's seat",
-        "Next to the driver, if they hold a rail"
+        "Next to the driver, as long as they hold on to a rail or a seat back"
       ],
       "answerIndex": 2,
       "explanation": "All standing riders must stay behind the standee line, so no rider stands forward of the rear of the driver's seat.",
@@ -343,9 +343,9 @@
       "topicId": "on-the-road",
       "prompt": "A rider is disruptive and has to leave the bus. Where should you let them off?",
       "choices": [
-        "Wherever they start causing trouble",
+        "Wherever they start causing trouble, so the other riders are protected at once",
         "On the shoulder of the highway",
-        "Somewhere safe for them, such as the next scheduled stop or a well-lit area with other people around",
+        "Somewhere safe, such as the next scheduled stop or a well-lit area",
         "At the end of the line only"
       ],
       "answerIndex": 2,
@@ -413,7 +413,7 @@
       "topicId": "on-the-road",
       "prompt": "How far before a railroad crossing must a bus stop?",
       "choices": [
-        "At the crossing gate, whatever the distance",
+        "At the crossing gate, however close or far that is from the rails",
         "Within 10 feet of the nearest rail",
         "At least 100 feet from the nearest rail",
         "Between 15 and 50 feet from the nearest rail"
@@ -485,7 +485,7 @@
       "choices": [
         "A fuel receipt for each tank filled",
         "Nothing, if the bus is not damaged",
-        "A passenger head count report",
+        "A passenger head count report listing every stop on the route",
         "A written inspection report for each bus driven"
       ],
       "answerIndex": 3,
@@ -497,7 +497,7 @@
       "topicId": "after-trip-prohibited",
       "prompt": "You find no defects during your after-trip inspection. What should your written report say?",
       "choices": [
-        "Nothing; leave it blank",
+        "Nothing; leave the report blank and hand it in",
         "Only the mileage",
         "Only the fuel level",
         "That there are no defects"
@@ -511,7 +511,7 @@
       "topicId": "after-trip-prohibited",
       "prompt": "Why should you report rider damage to seats, handholds, emergency exits or windows at the end of your shift?",
       "choices": [
-        "So the bus can be taken out of service permanently",
+        "So the bus can be taken out of service permanently and replaced",
         "So the riders can be charged for it",
         "So mechanics can repair it before the bus goes out again",
         "It does not need to be reported"
@@ -570,7 +570,7 @@
         "Yes, it keeps you alert",
         "No, do not talk with riders or do anything else distracting while driving",
         "Yes, if they sit behind the standee line",
-        "Yes, as long as you keep looking at them"
+        "Yes, as long as you keep looking at them in the inside mirror while you talk"
       ],
       "answerIndex": 1,
       "explanation": "Do not talk with riders or engage in any other distracting activity while you are driving.",
@@ -611,7 +611,7 @@
       "choices": [
         "Yes, it does the same job",
         "No, do not use it instead of the parking brake",
-        "Yes, but only for short stops",
+        "Yes, but only for short stops of a few minutes at a time",
         "Yes, if the engine is off"
       ],
       "answerIndex": 1,

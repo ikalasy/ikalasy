@@ -75,7 +75,7 @@
       "choices": [
         "Accelerate through curves",
         "Brake hard in the middle of curves",
-        "Change lanes quickly to reduce time beside other vehicles",
+        "Change lanes quickly so you spend less time beside other vehicles on the highway",
         "Steer gently and go slowly around corners, on-ramps, off-ramps and curves"
       ],
       "answerIndex": 3,
@@ -89,7 +89,7 @@
       "choices": [
         "To read road signs sooner",
         "So you can use the mirrors less",
-        "So you can drive closer to the vehicle ahead",
+        "So you can safely drive closer to the vehicle ahead and save fuel in its draft",
         "So you can slow down or change lanes gradually when you need to"
       ],
       "answerIndex": 3,
@@ -101,7 +101,7 @@
       "topicId": "pulling",
       "prompt": "Why do doubles and triples need more space than other commercial vehicles?",
       "choices": [
-        "They are wider",
+        "They are wider, so they need a full extra lane width on each side",
         "They are longer, and they cannot be turned or stopped suddenly",
         "They are taller",
         "They must stay in the left lane"
@@ -117,7 +117,7 @@
       "choices": [
         "That the gap is large enough for your whole rig",
         "That the trailers are empty",
-        "That the traffic behind will stop for you",
+        "That the traffic behind you will slow down and stop to let you in",
         "That you have sounded the horn"
       ],
       "answerIndex": 0,
@@ -143,8 +143,8 @@
       "topicId": "pulling",
       "prompt": "What should you avoid when parking doubles or triples?",
       "choices": [
-        "Getting into a position you cannot pull straight ahead from, and congested lots",
-        "Parking where you can pull straight ahead",
+        "Positions you cannot pull straight ahead from, and congested lots",
+        "Parking in places where you can pull straight ahead when you leave",
         "Parking on level ground",
         "Parking in truck stops"
       ],
@@ -213,7 +213,7 @@
       "topicId": "coupling-doubles",
       "prompt": "Where should the converter dolly be placed before you couple it to the rear trailer?",
       "choices": [
-        "Beside the rear trailer",
+        "Beside the rear trailer, parallel to it, so the tongue points at the tractor",
         "In front of the rear trailer, in line with its kingpin",
         "Behind the rear trailer",
         "Under the tractor"
@@ -243,7 +243,7 @@
       "choices": [
         "That the rear trailer's brakes are locked and/or its wheels are chocked",
         "That the rear trailer's landing gear is fully raised",
-        "That the shut-off valves at the rear of the first trailer are closed",
+        "That the shut-off valves at the rear of the first trailer are already fully closed",
         "That the dolly's pintle hook is unlocked"
       ],
       "answerIndex": 0,
@@ -270,7 +270,7 @@
       "prompt": "After backing the converter dolly under the rear trailer, why do you raise the landing gear slightly off the ground before testing the coupling?",
       "choices": [
         "To lock the trailer brakes",
-        "To release the dolly brakes",
+        "To release the dolly brakes so the dolly can roll under the trailer",
         "To level the load",
         "To prevent damage if the trailer moves"
       ],
@@ -284,7 +284,7 @@
       "prompt": "How do you test the coupling between the converter dolly and the rear trailer?",
       "choices": [
         "Shake the trailer by hand",
-        "Drive the rig around the block",
+        "Drive the rig around the block at low speed and watch the mirrors",
         "Pull against the pin of the second semitrailer",
         "Open the dolly air tank petcock"
       ],
@@ -314,7 +314,7 @@
         "Only the light cord",
         "Only the air hoses",
         "The safety chains, the air hoses and the light cords",
-        "Nothing; the fifth wheel carries everything"
+        "Nothing; the fifth wheel carries the air and electrical connections"
       ],
       "answerIndex": 2,
       "explanation": "After checking the coupling visually, connect the safety chains, air hoses and light cords.",
@@ -342,7 +342,7 @@
         "To lock the trailer brakes",
         "To disconnect the air lines",
         "To remove some weight from the dolly",
-        "To raise the trailer for inspection"
+        "To raise the trailer so you can inspect the kingpin"
       ],
       "answerIndex": 2,
       "explanation": "Lower the landing gear of the second semitrailer enough to remove some weight from the dolly before releasing the dolly fifth wheel latch.",
@@ -382,7 +382,7 @@
       "prompt": "Before you release the pintle hook to uncouple the converter dolly, what must you do to keep the dolly from rolling?",
       "choices": [
         "Raise the dolly's landing gear",
-        "Connect its air lines to the tractor",
+        "Connect its air lines to the tractor so its brakes stay charged",
         "Open its air tank petcock",
         "Apply the converter gear spring brakes or chock the wheels"
       ],
@@ -395,7 +395,7 @@
       "topicId": "coupling-doubles",
       "prompt": "When coupling a tractor and its first semitrailer to the second and third trailers of a triple, what is done first?",
       "choices": [
-        "The second and third trailers are coupled together, using the method for coupling doubles",
+        "The second and third trailers are coupled together",
         "The tractor is coupled directly to the third trailer",
         "All three trailers are coupled at the same time",
         "The first and third trailers are coupled together"
@@ -510,7 +510,7 @@
         "That they are pulled tight",
         "That they are disconnected until dark",
         "That they are firmly in their sockets on the trailers",
-        "That they are wrapped around the pintle hook"
+        "That they are wrapped around the pintle hook to keep them off the road"
       ],
       "answerIndex": 2,
       "explanation": "Be sure the light cords are firmly in the sockets on the trailers, and that the air lines are supported and the glad hands properly connected.",
@@ -550,7 +550,7 @@
       "prompt": "At the rear of the last trailer you open the emergency line shut-off valve. What should happen?",
       "choices": [
         "You should hear air escaping, which shows the whole system is charged",
-        "The trailer brakes should release",
+        "The trailer brakes should release, and you should feel the whole rig roll forward",
         "Nothing",
         "The trailer lights should flash"
       ],

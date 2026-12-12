@@ -59,3 +59,17 @@ describe('sync-packs generate()', () => {
     expect(generate(app).source).toBe('fixture');
   });
 });
+
+describe('sync-packs against this repository', () => {
+  /* eslint-disable @typescript-eslint/no-require-imports */
+  const realFs = require('fs') as { readFileSync(p: string, enc: string): string };
+  const realPath = require('path') as { resolve(...parts: string[]): string };
+  /* eslint-enable @typescript-eslint/no-require-imports */
+  // Jest runs from the app root (package.json), so cwd is passlane/app.
+  const appRoot = realPath.resolve((globalThis as unknown as { process: { cwd(): string } }).process.cwd());
+
+  it('src/content/generated.ts is up to date with ../content/packs (or the fixtures)', () => {
+    const onDisk = realFs.readFileSync(realPath.resolve(appRoot, 'src/content/generated.ts'), 'utf8');
+    expect(onDisk).toBe(generate(appRoot, { warn: jest.fn() }).code);
+  });
+});

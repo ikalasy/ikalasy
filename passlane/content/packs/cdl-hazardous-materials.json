@@ -108,7 +108,7 @@
         "Choosing the hazard class of the material",
         "Placarding the vehicle when loading, if placards are required",
         "Signing the shipper's certification",
-        "Writing the emergency response telephone number on the paper"
+        "Writing the emergency response telephone number on the shipping paper"
       ],
       "answerIndex": 1,
       "explanation": "The driver checks the shipment, refuses leaking packages, placards the vehicle when loading if required, transports the load safely without delay, and keeps the shipping papers and emergency response information in the proper place.",
@@ -178,7 +178,7 @@
         "The degree of danger, with Packing Group I the most dangerous",
         "How many packages are on the vehicle",
         "The size of the box it is shipped in",
-        "Which trailer the material must be loaded in"
+        "Which trailer or compartment the material must be loaded in on the vehicle"
       ],
       "answerIndex": 0,
       "explanation": "The packing group shows the degree of danger of the material. It is shown in Roman numerals: I is the greatest danger and III the least.",
@@ -218,7 +218,7 @@
       "prompt": "What do the letters \"RQ\" on a shipping paper or package mean?",
       "choices": [
         "Reportable quantity: any spill of the material during transport must be reported",
-        "Restricted quantity: the material may only be carried in small amounts",
+        "Restricted quantity: the material may only be carried in small amounts on any one vehicle",
         "Required quarantine: the material must be kept away from food",
         "Return quickly: the shipment must not be delayed"
       ],
@@ -248,7 +248,7 @@
         "In a locked box in the trailer",
         "In a pouch on the driver's door, or in clear view within reach while your seat belt is fastened",
         "In the sleeper berth",
-        "With the cargo, so emergency crews can find them"
+        "With the cargo they describe, so emergency crews can find them next to the packages"
       ],
       "answerIndex": 1,
       "explanation": "While driving, keep the shipping papers in a pouch on the driver's door or in clear view within immediate reach with your seat belt fastened, so you or emergency responders can find them quickly.",
@@ -262,7 +262,7 @@
         "In your pocket",
         "On the driver's seat or in a pouch on the driver's door",
         "Inside the cargo area",
-        "Back at the shipper's office"
+        "Back at the shipper's office, so they cannot be lost or damaged in a crash"
       ],
       "answerIndex": 1,
       "explanation": "When you are away from the vehicle, leave the shipping papers on the driver's seat or in the pouch on the driver's door, where emergency responders will look for them.",
@@ -330,7 +330,7 @@
       "prompt": "What do hazardous materials labels on packages look like?",
       "choices": [
         "Round orange stickers",
-        "Square red tags tied to the handle",
+        "Square red tags tied to the handle of each package with wire",
         "Black and white bar codes",
         "Diamond-shaped labels that look like small placards"
       ],
@@ -399,7 +399,7 @@
       "topicId": "loading",
       "prompt": "Where must you never load a package labeled POISON or POISON INHALATION HAZARD?",
       "choices": [
-        "At the rear of the trailer",
+        "At the rear of the trailer, near the doors, where it can be unloaded first",
         "Next to empty pallets",
         "In the cab or sleeper, or with food for people or animals",
         "On the trailer floor"
@@ -457,7 +457,7 @@
       "choices": [
         "Roll them into place to save time",
         "Stack them as high as possible",
-        "On their sides so they cannot tip",
+        "On their sides, packed tightly together so they cannot tip over in transit",
         "One by one, right side up, without dropping or rolling them"
       ],
       "answerIndex": 3,
@@ -486,7 +486,7 @@
         "Yes, if the first package is damaged",
         "Yes, if you wear gloves",
         "Yes, if the shipper agrees by phone",
-        "No, never transfer hazardous materials from one package to another while in transit"
+        "No, never while in transit"
       ],
       "answerIndex": 3,
       "explanation": "Do not open any package during the trip, and never transfer hazardous materials from one package to another while in transit. You may empty a cargo tank, but not any other package while it is on the vehicle.",
@@ -498,7 +498,7 @@
       "prompt": "Someone must watch a cargo tank while it is being loaded or unloaded. Which of these is required of that person?",
       "choices": [
         "To be alert, within 25 feet of the tank, with a clear view of it",
-        "To be inside the building, near a telephone",
+        "To be inside the building, near a telephone, so help can be called at once",
         "To be in the sleeper berth of the vehicle",
         "To be at least 100 feet away for safety"
       ],
@@ -512,9 +512,9 @@
       "prompt": "When must the manholes and valves of a cargo tank be closed?",
       "choices": [
         "Only when the tank is full",
-        "Before the tank is moved, however small the amount inside or short the distance",
+        "Before the tank is moved, whatever the amount inside",
         "Only when you drive on a highway",
-        "Only when the tank carries flammable liquid"
+        "Only when the tank carries flammable liquid and is more than half full"
       ],
       "answerIndex": 1,
       "explanation": "Close all manholes and valves before moving a tank of hazardous materials, no matter how small the amount in the tank or how short the distance you are going.",
@@ -542,7 +542,7 @@
         "Right at the edge of the road",
         "2 feet from the road",
         "Never within 5 feet of the traveled part of the road",
-        "Anywhere on the shoulder"
+        "Anywhere on the shoulder, as long as the four-way flashers are on"
       ],
       "answerIndex": 2,
       "explanation": "Never park a vehicle loaded with Division 1.1, 1.2 or 1.3 explosives within 5 feet of the traveled part of the road.",
@@ -581,9 +581,9 @@
       "topicId": "driving-parking",
       "prompt": "What is a \"safe haven\"?",
       "choices": [
-        "Any truck stop with security lights",
+        "Any truck stop that has security lights and a guard on duty through the night",
         "The shipper's loading dock",
-        "An approved place where vehicles loaded with explosives may be parked unattended",
+        "An approved place to leave vehicles loaded with explosives unattended",
         "A police station car park"
       ],
       "answerIndex": 2,
@@ -610,7 +610,7 @@
       "prompt": "On a placarded vehicle with dual tires, when must you check the tires?",
       "choices": [
         "Once a week",
-        "Only when a tire looks low",
+        "Only when a tire looks low or the steering starts to pull to one side",
         "At the start of each trip and each time you park",
         "Every 500 miles"
       ],
@@ -667,7 +667,7 @@
       "choices": [
         "Keep the engine running so the air pressure stays up",
         "Refuel only at night",
-        "Turn the engine off, and have someone at the nozzle controlling the fuel flow at all times",
+        "Turn the engine off and have someone at the nozzle at all times",
         "Lock the nozzle open and wait in the cab"
       ],
       "answerIndex": 2,
@@ -682,7 +682,7 @@
         "Any fire extinguisher",
         "A UL rating of 10 B:C or more",
         "A UL rating of 1 A",
-        "A water extinguisher"
+        "A water extinguisher of any size, mounted in the cab"
       ],
       "answerIndex": 1,
       "explanation": "The power unit of a placarded vehicle must have a fire extinguisher with a UL rating of 10 B:C or more.",
@@ -750,9 +750,9 @@
       "prompt": "Who is the Emergency Response Guidebook (ERG) mainly written for?",
       "choices": [
         "Shippers, to choose packaging",
-        "Drivers, to plan their routes",
+        "Drivers, to plan their routes around tunnels, bridges and crowded areas",
         "Tax inspectors",
-        "Firefighters, police and industry workers responding to a hazardous materials incident"
+        "Firefighters, police and industry workers at an incident"
       ],
       "answerIndex": 3,
       "explanation": "The ERG was developed by the Department of Transportation for emergency personnel. It tells them how to protect themselves and the public, and is indexed by proper shipping name and ID number.",
@@ -764,7 +764,7 @@
       "prompt": "Hazardous material has spilled at a crash scene. How should you protect yourself?",
       "choices": [
         "Smell the material to identify it",
-        "Walk through the spill to reach the shipping papers",
+        "Walk through the spill quickly to reach the shipping papers in the cab",
         "Do not touch it or breathe the fumes, and stay upwind",
         "Wash it away with water"
       ],
@@ -779,7 +779,7 @@
       "choices": [
         "Move the vehicle no more than safety requires, park, warn others and get help",
         "Drive faster to reach your destination",
-        "Drive on to the next truck stop to find a phone",
+        "Drive on to the nearest truck stop to find a phone and get help from the people there",
         "Open the cargo doors to let the fumes out"
       ],
       "answerIndex": 0,
@@ -793,7 +793,7 @@
       "choices": [
         "Open them quickly to let the smoke out",
         "Feel the doors to see if they are hot, and do not open them if they are",
-        "Spray water through the door seals",
+        "Spray water through the door seals for several minutes, then open the doors",
         "Drive faster to cool the trailer"
       ],
       "answerIndex": 1,
@@ -833,8 +833,8 @@
       "topicId": "emergencies",
       "prompt": "What does the National Response Center do?",
       "choices": [
-        "It helps coordinate the emergency response to chemical hazards and keeps a 24-hour toll-free line",
-        "It writes the shipping papers for carriers",
+        "It helps coordinate the response to chemical hazards, with a 24-hour line",
+        "It writes the shipping papers for carriers and checks them at weigh stations",
         "It issues hazardous materials endorsements",
         "It inspects cargo tanks"
       ],
@@ -848,9 +848,9 @@
       "prompt": "What is CHEMTREC?",
       "choices": [
         "A government agency that issues placards",
-        "A company that cleans up spills for drivers",
+        "A private company that drivers must hire to clean up every spill they have",
         "A database of driver licences",
-        "A 24-hour center that gives emergency personnel technical information about chemical products"
+        "A 24-hour center giving emergency crews information on chemical products"
       ],
       "answerIndex": 3,
       "explanation": "The Chemical Transportation Emergency Center (CHEMTREC) has a 24-hour toll-free line and gives emergency personnel technical information about the physical properties of hazardous products.",

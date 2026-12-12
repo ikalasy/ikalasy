@@ -33,7 +33,7 @@
       "choices": [
         "Front brakes, rear brakes and trailer brakes",
         "Drum brakes, disc brakes and wedge brakes",
-        "The foot brake, the engine brake and the retarder",
+        "The foot brake, the engine brake and the retarder working as one system",
         "The service brake, the parking brake and the emergency brake"
       ],
       "answerIndex": 3,
@@ -48,7 +48,7 @@
         "It controls when the compressor pumps air into the air tanks",
         "It controls how hard the brakes are applied",
         "It limits how fast the vehicle can travel",
-        "It warns you when the brakes are out of adjustment"
+        "It warns you when the brakes are out of adjustment by sounding a buzzer"
       ],
       "answerIndex": 0,
       "explanation": "The governor stops the compressor from pumping when tank pressure reaches the cut-out level and lets it pump again when pressure falls to the cut-in level.",
@@ -87,7 +87,7 @@
       "topicId": "parts",
       "prompt": "Why do the air storage tanks hold a large volume of air?",
       "choices": [
-        "So the compressor can be switched off during long trips",
+        "So the compressor can be switched off during long trips to save on fuel and wear",
         "So the tires can be inflated from them",
         "So the vehicle can carry less fuel",
         "So the brakes can be used several times even if the compressor stops working"
@@ -103,8 +103,8 @@
       "choices": [
         "To lower the pressure before the vehicle is parked",
         "To stop the safety valve from opening",
-        "To make room for alcohol from the evaporator",
-        "Compressed air usually contains water and compressor oil, which are bad for the brake system"
+        "To make room for alcohol from the evaporator before each cold-weather trip",
+        "Water and compressor oil collect in them and are bad for the brakes"
       ],
       "answerIndex": 3,
       "explanation": "Compressed air usually has some water and compressor oil in it. They can damage the system, and water can freeze in cold weather and cause the brakes to fail.",
@@ -115,7 +115,7 @@
       "topicId": "parts",
       "prompt": "How is a manually operated air tank drain usually opened?",
       "choices": [
-        "By pressing the brake pedal three times",
+        "By pressing the brake pedal three times with the engine off and the key on",
         "By loosening the tank from its mounting",
         "By pulling the parking brake knob",
         "By turning a valve a quarter turn or by pulling a cable"
@@ -129,9 +129,9 @@
       "topicId": "parts",
       "prompt": "What does an alcohol evaporator do?",
       "choices": [
-        "It removes oil from the compressed air",
+        "It removes oil and water from the compressed air before it reaches the tanks",
         "It cools the air compressor",
-        "It puts alcohol into the air system to reduce the risk of ice in the valves in cold weather",
+        "It adds alcohol to the air to reduce the risk of ice in cold weather",
         "It measures how much moisture is in the tanks"
       ],
       "answerIndex": 2,
@@ -158,7 +158,7 @@
       "prompt": "Your air system has an alcohol evaporator but no automatic drains. Do you still need to drain the air tanks?",
       "choices": [
         "Only if the safety valve has opened",
-        "No, the alcohol absorbs all the water",
+        "No, the alcohol absorbs all the water and the oil, so draining is not needed",
         "Only in summer",
         "Yes, the tanks still need draining to get rid of water and oil"
       ],
@@ -187,7 +187,7 @@
       "choices": [
         "Something is wrong, and the fault should be fixed by a mechanic",
         "The spring brakes are about to come on",
-        "The tanks are full and everything is working normally",
+        "The tanks are full and the system is working normally, so carry on driving",
         "The alcohol evaporator is empty"
       ],
       "answerIndex": 0,
@@ -201,7 +201,7 @@
       "choices": [
         "The slack adjuster",
         "The governor",
-        "The relay valve",
+        "The relay valve or quick release valve",
         "The foot valve or treadle valve"
       ],
       "answerIndex": 3,
@@ -271,7 +271,7 @@
       "choices": [
         "The pressure in the air tanks",
         "How much air pressure you are applying to the brakes",
-        "The pressure at which the governor cuts in",
+        "The pressure at which the governor cuts in and the compressor starts",
         "The temperature of the brake drums"
       ],
       "answerIndex": 1,
@@ -311,7 +311,7 @@
       "topicId": "parts",
       "prompt": "What is a \"wig wag\"?",
       "choices": [
-        "A valve that swaps between the primary and secondary air systems",
+        "A valve that swaps automatically between the primary and secondary air systems",
         "A low air pressure warning that drops a mechanical arm into your view",
         "A switch that turns on the brake lights",
         "A type of slack adjuster"
@@ -425,7 +425,7 @@
       "choices": [
         "The front axle only",
         "The regular brakes on the rear axle or axles",
-        "The parking brakes only",
+        "The parking brakes only, on every axle of the vehicle",
         "The trailer only"
       ],
       "answerIndex": 1,
@@ -466,7 +466,7 @@
       "prompt": "While driving a vehicle with dual air brakes, the warning light and buzzer come on because one system has lost pressure. What should you do?",
       "choices": [
         "Pull the parking brake knob at once, at any speed",
-        "Keep driving, since the other system still works",
+        "Keep driving to the end of your shift, since the other system still works",
         "Pump the brake pedal to rebuild the pressure",
         "Stop and park safely, and have the system repaired before going on"
       ],
@@ -481,7 +481,7 @@
       "choices": [
         "The condition and tightness of the drive belt",
         "The colour of the compressor oil",
-        "That the compressor turns by hand",
+        "That the compressor turns freely by hand with the belt removed",
         "The governor cut-out pressure"
       ],
       "answerIndex": 0,
@@ -524,7 +524,7 @@
         "Empty alcohol evaporators",
         "Brakes that are out of adjustment",
         "Broken safety valves",
-        "Faulty supply pressure gauges"
+        "Faulty supply pressure gauges on the dash"
       ],
       "answerIndex": 1,
       "explanation": "Out-of-adjustment brakes are the most common problem found in roadside inspections. Vehicles with too much brake slack can be very hard to stop.",
@@ -718,7 +718,7 @@
       "prompt": "Why are brakes that are out of adjustment a danger on a long downgrade?",
       "choices": [
         "They stop working before the other brakes, which then overheat and fade",
-        "They make the vehicle pull toward the side of the road",
+        "They make the vehicle pull toward the side of the road when you are not braking",
         "They use up the alcohol in the evaporator",
         "They turn the low air warning on"
       ],
@@ -775,7 +775,7 @@
       "choices": [
         "When you park on a hill",
         "When the brakes are very hot, or very wet in freezing temperatures",
-        "When you park for more than an hour",
+        "When you park for more than an hour, because the springs can weaken",
         "When the vehicle is loaded"
       ],
       "answerIndex": 1,

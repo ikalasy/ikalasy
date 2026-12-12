@@ -46,7 +46,7 @@
       "prompt": "For the tank vehicle endorsement, does the tank have to be permanently attached to the vehicle?",
       "choices": [
         "Yes, portable tanks never count",
-        "Only if the tank carries hazardous materials",
+        "Only if the tank carries hazardous materials or is filled with a flammable liquid",
         "No, it applies whether the tank is permanently or temporarily attached",
         "Only if the tank is over 5,000 gallons"
       ],
@@ -75,7 +75,7 @@
       "choices": [
         "Yes, if you drive slowly",
         "No, do not carry liquids or gases in a leaking tank",
-        "Yes, if the leak is at the top of the tank",
+        "Yes, if the leak is at the top of the tank, above the level of the liquid",
         "Yes, if you top it up at each stop"
       ],
       "answerIndex": 1,
@@ -117,7 +117,7 @@
       "choices": [
         "That they are sealed shut",
         "That they are clear, so they work correctly",
-        "That they are pointed toward the cab",
+        "That they are pointed toward the cab so the driver can hear them working",
         "That they are covered with tape"
       ],
       "answerIndex": 1,
@@ -171,10 +171,10 @@
       "topicId": "tank-handling",
       "prompt": "Why do tank vehicles roll over easily?",
       "choices": [
-        "Their tires are narrower than other trucks'",
+        "Their tires are narrower than other trucks', so they grip the road less",
         "They have weaker brakes",
         "They are always shorter than other trucks",
-        "They have a high centre of gravity, because much of the load's weight is carried high off the road"
+        "Much of the load's weight is carried high off the road"
       ],
       "answerIndex": 3,
       "explanation": "Much of the load in a tank vehicle is carried high up off the road, which makes the vehicle top-heavy and easy to roll over. Liquid tankers are especially easy to roll over.",
@@ -216,7 +216,7 @@
         "Liquid boiling in a hot tank",
         "Liquid leaking out of the vents",
         "Movement of the liquid in a partly filled tank",
-        "Pressure building up in a full tank"
+        "Pressure building up in a full tank as the liquid warms during the trip"
       ],
       "answerIndex": 2,
       "explanation": "Liquid surge is the movement of the liquid in a partly filled tank. It can have bad effects on how the vehicle handles.",
@@ -241,7 +241,7 @@
       "topicId": "tank-handling",
       "prompt": "You have stopped a partly loaded tanker on ice at an intersection. What can liquid surge do?",
       "choices": [
-        "Nothing, once the truck has stopped",
+        "Nothing, once the truck has stopped and the parking brake is set",
         "Shove the stopped truck out into the intersection",
         "Make the tank leak",
         "Lock the brakes"
@@ -258,7 +258,7 @@
         "Walls that divide the tank into several smaller tanks",
         "Vents on the top of the tank",
         "Ladders to the manhole covers",
-        "Valves for loading and unloading"
+        "Valves for loading and unloading the tank from the bottom or the top"
       ],
       "answerIndex": 0,
       "explanation": "Some liquid tanks are divided into several smaller tanks by bulkheads.",
@@ -284,7 +284,7 @@
       "prompt": "What are baffles in a liquid tank?",
       "choices": [
         "Solid walls with no openings",
-        "Floating covers on the liquid",
+        "Floating covers that lie on top of the liquid to stop it from moving",
         "Heating coils",
         "Bulkheads with holes in them that let the liquid flow through"
       ],
@@ -311,7 +311,7 @@
       "topicId": "tank-handling",
       "prompt": "Which kind of surge can still happen in a baffled tank?",
       "choices": [
-        "Forward surge only",
+        "Forward surge only, when you brake hard to a stop",
         "Backward surge only",
         "Side-to-side surge, which can cause a rollover",
         "None at all"
@@ -326,7 +326,7 @@
       "prompt": "What is a \"smooth bore\" tank?",
       "choices": [
         "A tank with extra baffles",
-        "A tank with a polished outside",
+        "A tank with a polished, smooth outside surface to reduce wind drag",
         "A tank with nothing inside it to slow the flow of the liquid",
         "A tank with no manhole covers"
       ],
@@ -342,7 +342,7 @@
         "Gasoline",
         "Food products such as milk",
         "Acids",
-        "Compressed gases"
+        "Compressed gases and liquefied gases"
       ],
       "answerIndex": 1,
       "explanation": "Unbaffled tanks are usually those that carry food products such as milk.",
@@ -369,7 +369,7 @@
       "choices": [
         "The same as any other truck",
         "Slowly and carefully, especially when starting and stopping",
-        "Quickly, to keep the liquid moving in one direction",
+        "Quickly, so the liquid keeps moving in one direction and cannot surge back",
         "With the tank as close to empty as possible"
       ],
       "answerIndex": 1,
@@ -382,7 +382,7 @@
       "prompt": "What is \"outage\"?",
       "choices": [
         "The room left in a tank for the liquid to expand",
-        "The time a tank is out of service for repair",
+        "The time a tank is out of service for repair or cleaning",
         "The amount of liquid lost through the vents",
         "The weight of an empty tank"
       ],
@@ -412,7 +412,7 @@
         "Because a full tank of dense liquid may be over the legal weight limits",
         "To save loading time",
         "Because dense liquids expand more",
-        "To reduce surge"
+        "To reduce surge, because a full tank surges more than a partly filled one"
       ],
       "answerIndex": 0,
       "explanation": "A full tank of a dense liquid may exceed legal weight limits, so you may often only partly fill tanks with heavy liquids.",
@@ -439,7 +439,7 @@
       "choices": [
         "Yes, it reduces surge",
         "No, room must always be left for the liquid to expand",
-        "Yes, if the liquid is cold",
+        "Yes, if the liquid is cold when it is loaded and the trip is short",
         "Yes, on short trips"
       ],
       "answerIndex": 1,
@@ -466,7 +466,7 @@
       "prompt": "How should you use the brakes to control surge when you stop a tanker?",
       "choices": [
         "Pump the brakes quickly",
-        "Release the brakes just before the vehicle stops",
+        "Release the brakes just before the vehicle stops, so the liquid settles gently",
         "Brake hard at the last moment",
         "Keep a steady pressure on the brakes and do not release them too soon"
       ],
@@ -482,7 +482,7 @@
         "Brake later and follow more closely",
         "Use only the trailer brakes",
         "Brake far ahead of a stop and increase your following distance",
-        "Keep the same following distance as in a car"
+        "Keep the same following distance as you would in a passenger car"
       ],
       "answerIndex": 2,
       "explanation": "Brake far ahead of a stop and increase your following distance, so you can stop smoothly and control surge.",
@@ -521,7 +521,7 @@
       "topicId": "tank-driving",
       "prompt": "How should you drive a tank vehicle through a curve?",
       "choices": [
-        "Speed up before the curve so you can coast through it",
+        "Speed up before the curve so you can coast through it without using the brakes",
         "Brake firmly in the middle of the curve",
         "Enter at the posted speed and coast through",
         "Slow down before the curve, then accelerate slightly through it"
@@ -592,7 +592,7 @@
       "prompt": "Your tank vehicle starts to skid. What must you do?",
       "choices": [
         "Brake harder to stop the slide",
-        "Steer as far as you can in one direction",
+        "Steer as far as you can in one direction and hold the wheel there",
         "Take action to restore the tires' grip on the road",
         "Accelerate hard"
       ],

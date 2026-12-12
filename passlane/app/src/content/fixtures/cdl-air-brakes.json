@@ -23,7 +23,7 @@
   ],
   "questions": [
     {
-      "id": "ab-fx-0001",
+      "id": "abfx-0001",
       "topicId": "air-brake-parts",
       "prompt": "At about what pressure does the air compressor governor normally stop the compressor from pumping (cut-out)?",
       "choices": [
@@ -37,7 +37,7 @@
       "source": "CDL Manual section 5.1"
     },
     {
-      "id": "ab-fx-0002",
+      "id": "abfx-0002",
       "topicId": "air-brake-parts",
       "prompt": "Why should air tanks be drained?",
       "choices": [
@@ -51,7 +51,7 @@
       "source": "CDL Manual section 5.1"
     },
     {
-      "id": "ab-fx-0003",
+      "id": "abfx-0003",
       "topicId": "air-brake-parts",
       "prompt": "The safety relief valve protects the air tank from too much pressure. At about what pressure is it usually set to open?",
       "choices": [
@@ -65,7 +65,7 @@
       "source": "CDL Manual section 5.1"
     },
     {
-      "id": "ab-fx-0004",
+      "id": "abfx-0004",
       "topicId": "air-brake-parts",
       "prompt": "What is a dual air brake system?",
       "choices": [
@@ -78,7 +78,7 @@
       "source": "CDL Manual section 5.2"
     },
     {
-      "id": "ab-fx-0005",
+      "id": "abfx-0005",
       "topicId": "air-brake-inspection",
       "prompt": "The low air pressure warning must come on before tank pressure falls below:",
       "choices": [
@@ -92,7 +92,7 @@
       "source": "CDL Manual section 5.3"
     },
     {
-      "id": "ab-fx-0006",
+      "id": "abfx-0006",
       "topicId": "air-brake-inspection",
       "prompt": "On a tractor-trailer or single vehicle, the spring brakes should come on automatically when air pressure falls to:",
       "choices": [
@@ -106,7 +106,7 @@
       "source": "CDL Manual section 5.3"
     },
     {
-      "id": "ab-fx-0007",
+      "id": "abfx-0007",
       "topicId": "air-brake-inspection",
       "prompt": "With the engine off and the brakes released, what is the most air pressure a single vehicle should lose in one minute?",
       "choices": [
@@ -120,7 +120,7 @@
       "source": "CDL Manual section 5.3"
     },
     {
-      "id": "ab-fx-0008",
+      "id": "abfx-0008",
       "topicId": "air-brake-inspection",
       "prompt": "With the engine at operating rpm, how quickly should a dual air system build pressure from 85 to 100 psi?",
       "choices": [
@@ -133,7 +133,7 @@
       "source": "CDL Manual section 5.3"
     },
     {
-      "id": "ab-fx-0009",
+      "id": "abfx-0009",
       "topicId": "air-brake-inspection",
       "prompt": "With the engine off and the parking brakes released, you pull hard on each slack adjuster you can reach. What is a sign the brake needs adjustment?",
       "choices": [
@@ -147,7 +147,7 @@
       "source": "CDL Manual section 5.3"
     },
     {
-      "id": "ab-fx-0010",
+      "id": "abfx-0010",
       "topicId": "using-air-brakes",
       "prompt": "Why does it take longer to stop a vehicle with air brakes than one with hydraulic brakes?",
       "choices": [
@@ -161,7 +161,7 @@
       "source": "CDL Manual section 5.4"
     },
     {
-      "id": "ab-fx-0011",
+      "id": "abfx-0011",
       "topicId": "using-air-brakes",
       "prompt": "When should you avoid setting the parking brakes?",
       "choices": [
