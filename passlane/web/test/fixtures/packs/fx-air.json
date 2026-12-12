@@ -33,20 +33,6 @@
       "source": "CDL Manual section 1.1"
     },
     {
-      "id": "fx-a-2",
-      "topicId": "fx-air-parts",
-      "prompt": "PAIDSECRET air two",
-      "choices": [
-        "PAIDSECRET air two choice A",
-        "PAIDSECRET air two choice B",
-        "PAIDSECRET air two choice C",
-        "PAIDSECRET air two choice D"
-      ],
-      "answerIndex": 0,
-      "explanation": "Explanation for fx-a-2.",
-      "source": "CDL Manual section 1.1"
-    },
-    {
       "id": "fx-a-3",
       "topicId": "fx-air-check",
       "prompt": "SAMPLEAIR three",
@@ -72,6 +58,20 @@
       ],
       "answerIndex": 0,
       "explanation": "Explanation for fx-a-4.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-a-2",
+      "topicId": "fx-air-parts",
+      "prompt": "PAIDSECRET air two",
+      "choices": [
+        "PAIDSECRET air two choice A",
+        "PAIDSECRET air two choice B",
+        "PAIDSECRET air two choice C",
+        "PAIDSECRET air two choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-a-2.",
       "source": "CDL Manual section 1.1"
     },
     {

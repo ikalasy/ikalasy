@@ -93,7 +93,7 @@ S 2.1
 Q You test the service brakes by moving forward at about 5 mph and pressing the brake pedal firmly. What can it mean if the vehicle pulls to one side?
 * There may be a brake problem
 - The load is too light
-- The tires are over-inflated
+- The fuel tank is nearly empty
 - This is normal for a heavy vehicle
 E Pulling to one side or the other when you brake can mean brake trouble. An unusual pedal feel or a delayed stopping action can also point to a problem.
 S 2.1
@@ -540,7 +540,7 @@ Q If you must drive in fog, which lights should you use?
 E In fog use low-beam headlights and fog lights for the best visibility, even in daytime. High beams reflect back off the fog and make it harder to see.
 S 2.12
 
-Q Your brakes have got wet from driving through deep water. What can happen?
+Q Your brakes got wet when you drove through deep water. What can happen?
 - They work better than normal because they are cooled
 - They overheat at once
 * They may be weak, apply unevenly or grab
@@ -568,7 +568,7 @@ Q When the temperature is near freezing, which parts of the road are most likely
 - On gravel roads with heavy traffic
 - In tunnels
 * On bridges and in shaded areas
-- On the left lane of a freeway
+- In the left lane of a freeway
 E Bridges freeze before the road on either side of them, and shaded areas stay icy after open areas have melted. Take extra care when the temperature is close to freezing.
 S 2.6
 
@@ -810,7 +810,7 @@ S 2.21
 
 ## driver-fitness | Alcohol, fatigue and hazmat basics
 
-Q Which of these will sober you up after drinking?
+Q What will sober you up after drinking?
 - Strong coffee
 - A cold shower
 * Only time
@@ -910,7 +910,7 @@ S 3.1
 
 Q After the first check, how often should you re-check the cargo during a trip?
 - Every 500 miles or once a day, whichever comes first
-- Once a day
+- Only when you stop for fuel
 - Only at weigh stations
 * Every 3 hours or 150 miles, and after every break
 E Re-check the cargo and securing devices as often as needed to keep the load secure: after you have driven for 3 hours or 150 miles, and after every break you take.
@@ -935,7 +935,7 @@ S 3.2
 Q Why is a load with a high center of gravity dangerous?
 - It makes steering lighter
 - It wears the rear tires out faster than normal
-- It lengthens the stopping distance
+- It improves traction on the drive wheels
 * The vehicle is more likely to roll over
 E A high center of gravity, from cargo piled up high or heavy cargo placed on top, means you are more likely to tip over, especially in curves or if you swerve.
 S 3.2
@@ -949,7 +949,7 @@ E It is very important to distribute the cargo so that it is as low as possible.
 S 3.2
 
 Q What happens if too little weight is carried on the front axle?
-- The brakes on the rear axles overheat and fade quickly
+- The fuel gauge gives a false reading
 - The engine uses more fuel
 * The steering axle can be too light to steer safely
 - The trailer lights stop working
@@ -958,7 +958,7 @@ S 3.2
 
 Q What can happen if there is too much weight on the steering axle?
 * Hard steering, and damage to the steering axle and tires
-- The brakes on the trailer stop working
+- The engine overheats on long climbs
 - The trailer brakes lock
 - The vehicle becomes easier to steer at low speeds
 E Too much weight on the steering axle can cause hard steering and can damage the steering axle and tires.

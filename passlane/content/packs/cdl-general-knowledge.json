@@ -197,7 +197,7 @@
       "choices": [
         "There may be a brake problem",
         "The load is too light",
-        "The tires are over-inflated",
+        "The fuel tank is nearly empty",
         "This is normal for a heavy vehicle"
       ],
       "answerIndex": 0,
@@ -963,7 +963,7 @@
     {
       "id": "gk-0066",
       "topicId": "driving-conditions",
-      "prompt": "Your brakes have got wet from driving through deep water. What can happen?",
+      "prompt": "Your brakes got wet when you drove through deep water. What can happen?",
       "choices": [
         "They work better than normal because they are cooled",
         "They overheat at once",
@@ -1010,7 +1010,7 @@
         "On gravel roads with heavy traffic",
         "In tunnels",
         "On bridges and in shaded areas",
-        "On the left lane of a freeway"
+        "In the left lane of a freeway"
       ],
       "answerIndex": 2,
       "explanation": "Bridges freeze before the road on either side of them, and shaded areas stay icy after open areas have melted. Take extra care when the temperature is close to freezing.",
@@ -1021,7 +1021,7 @@
       "topicId": "driving-conditions",
       "prompt": "In very hot weather, how often should you inspect your tires?",
       "choices": [
-        "Once a day",
+        "Only when you stop for fuel",
         "Every two hours or every 100 miles",
         "Every 500 miles",
         "Only at the start and end of each day's driving"
@@ -1425,7 +1425,7 @@
     {
       "id": "gk-0099",
       "topicId": "driver-fitness",
-      "prompt": "Which of these will sober you up after drinking?",
+      "prompt": "What will sober you up after drinking?",
       "choices": [
         "Strong coffee",
         "A cold shower",
@@ -1596,7 +1596,7 @@
       "prompt": "After the first check, how often should you re-check the cargo during a trip?",
       "choices": [
         "Every 500 miles or once a day, whichever comes first",
-        "Once a day",
+        "Only when you stop for fuel",
         "Only at weigh stations",
         "Every 3 hours or 150 miles, and after every break"
       ],
@@ -1639,7 +1639,7 @@
       "choices": [
         "It makes steering lighter",
         "It wears the rear tires out faster than normal",
-        "It lengthens the stopping distance",
+        "It improves traction on the drive wheels",
         "The vehicle is more likely to roll over"
       ],
       "answerIndex": 3,
@@ -1665,7 +1665,7 @@
       "topicId": "cargo",
       "prompt": "What happens if too little weight is carried on the front axle?",
       "choices": [
-        "The brakes on the rear axles overheat and fade quickly",
+        "The fuel gauge gives a false reading",
         "The engine uses more fuel",
         "The steering axle can be too light to steer safely",
         "The trailer lights stop working"
@@ -1680,7 +1680,7 @@
       "prompt": "What can happen if there is too much weight on the steering axle?",
       "choices": [
         "Hard steering, and damage to the steering axle and tires",
-        "The brakes on the trailer stop working",
+        "The engine overheats on long climbs",
         "The trailer brakes lock",
         "The vehicle becomes easier to steer at low speeds"
       ],
