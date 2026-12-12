@@ -12,6 +12,7 @@ import {
   completeSession,
   initialProgress,
   markPaywallSeen as domainMarkPaywallSeen,
+  consumeFreePracticeTest as domainConsumeFreePracticeTest,
   setReminder as domainSetReminder,
 } from '../domain/progress';
 import { normalizeTime, reminderCopy } from '../domain/reminder';
@@ -39,6 +40,8 @@ export interface AppStore {
     /** persists settings and (re)schedules or cancels the local notification; ok=false when permission denied or unsupported (web) */
     setReminder(reminder: ReminderSettings): Promise<{ ok: boolean; reason?: 'denied' | 'unsupported' }>;
     markPaywallSeen(): void;
+    /** free tier only: spends the one free practice test (call on the first answer of a practice test) */
+    consumeFreePracticeTest(): void;
     /** wipes local progress (settings screen) */
     resetAll(): Promise<void>;
   };
@@ -163,6 +166,11 @@ export function AppStoreProvider(props: {
           await persister.flush();
         }
         return result;
+      },
+      consumeFreePracticeTest() {
+        if (!guard('consumeFreePracticeTest')) return;
+        commit(domainConsumeFreePracticeTest(progressRef.current));
+        void persister.flush();
       },
       markPaywallSeen() {
         if (!guard('markPaywallSeen')) return;

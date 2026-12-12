@@ -573,6 +573,48 @@ async function mainFlow(browser, base, content) {
   return { answered, correct, missed: wrongIds.size };
 }
 
+// ---------- free practice test cannot be retaken by quitting or reloading ----------
+
+async function quitFlow(browser, base, content) {
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`); });
+  const h = makeHelpers(page, base, errors, 'main-quit-');
+  const seed = {
+    schemaVersion: 1, installId: 'install-e2e-quit', onboarded: true, paywallSeen: true,
+    profile: { licenceClass: 'C', endorsements: [], testDate: null, dailyGoal: 5 },
+    cards: {}, streak: { current: 0, longest: 0, lastActiveDay: null, lastFreezeWeek: null, frozenDays: [] },
+    dayLog: {}, tests: [], freePracticeTestsUsed: 0, reminder: { enabled: false, hour: 19, minute: 0 },
+  };
+  await context.addInitScript(([key, value]) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+  }, [PROGRESS_KEY, JSON.stringify(seed)]);
+
+  step('Free practice test is spent on its first answer (quit and deep link cannot retake it)');
+  await page.goto(base + '/session?mode=practice&packId=cdl-general-knowledge');
+  await h.waitVisible('question-prompt', 30000);
+  await answer(page, h, content, true);
+  await h.vis('session-quit').click();
+  await h.waitVisible('quit-confirm');
+  assert(/one free practice test/.test(await h.text('quit-confirm')), 'quit panel should say the free test is spent');
+  await h.shot('quit-free-practice');
+  await h.vis('quit-confirm-confirm').click();
+  await h.waitVisible('today-screen');
+  ok('quit after one answer: panel explains the free test is used');
+  await page.goto(base + '/session?mode=practice&packId=cdl-general-knowledge');
+  await h.expectPath(/^\/paywall\?from=practiceTest/);
+  ok('deep link to a second practice test after quitting -> paywall');
+  await h.vis('paywall-close').click();
+  await h.vis('tab-practice').click();
+  await h.waitVisible('practice-screen');
+  assert((await h.text('free-test-note')).includes('Free practice test used'), 'free test note should say used after quitting');
+  ok('Practice tab shows the free test as used');
+  h.checkErrors('end of quit flow');
+  await context.close();
+}
+
 // ---------- optional: AI explain against a stubbed proxy ----------
 
 async function proxyFlow(browser, base, content) {
@@ -684,6 +726,7 @@ async function proxyFlow(browser, base, content) {
       console.log(`[e2e] serving ${process.env.E2E_DIST || 'dist'} at ${main.url}`);
       const r = await mainFlow(browser, main.url, content);
       console.log(`[e2e] main flow totals: ${r.answered} answered, ${r.correct} correct, ${r.missed} distinct missed`);
+      await quitFlow(browser, main.url, content);
     }
     if (process.env.E2E_PROXY_DIST) {
       const px = await startServer(process.env.E2E_PROXY_DIST);

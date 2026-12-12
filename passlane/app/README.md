@@ -43,6 +43,9 @@ e2e/run.js              Playwright end-to-end run against the web export
 
 Free tier (enforced in `src/domain/gating.ts`, checked again inside `session.tsx` so deep
 links cannot bypass it): the General Knowledge daily session plus one full practice test.
+The free practice test is spent when its first question is answered (not at completion), so
+quitting, reloading or killing the app mid-test cannot be used to take it again. Entitlement
+is never persisted locally: it is read from the billing service on every start.
 Everything else opens `/paywall?from=<feature>`.
 
 ## Run
@@ -77,7 +80,7 @@ explanations) -> paywall honesty checks -> Today; a free daily session with righ
 answers and an explanation after each; result, share (clipboard on web); streak 1 and today's
 progress; reload persistence; paywall for the exam simulator, missed review, topic sessions,
 non-free packs, AI explain and deep links; one free practice test with the pass mark shown and
-the second one gated; mock purchase; exam simulator with a running timer and no feedback until
+the second one gated (also after quitting the first one early, via deep link); mock purchase; exam simulator with a running timer and no feedback until
 the end; missed-question review containing exactly the questions answered wrong; AI explain
 unavailable without a proxy; Progress totals; reminder toggle reporting "not supported" on web.
 `npm run e2e:proxy` also checks the AI explanation request body/headers against SPEC.md with a

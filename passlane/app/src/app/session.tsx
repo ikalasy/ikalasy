@@ -153,8 +153,11 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
   const record = useCallback((i: number, choice: number | null) => {
     if (choice === null || recorded.current.has(i)) return;
     recorded.current.add(i);
+    // The free tier's single practice test is spent on its first answer, so quitting or
+    // closing the app before the end cannot be used to take it again and again.
+    if (mode === 'practice' && !billing.isPlus && recorded.current.size === 1) app.actions.consumeFreePracticeTest();
     app.actions.answerQuestion(questions[i].id, choice === questions[i].answerIndex);
-  }, [app.actions, questions]);
+  }, [app.actions, questions, mode, billing.isPlus]);
 
   const finish = useCallback(() => {
     if (finished.current) return;
@@ -278,7 +281,9 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
           <ConfirmPanel
             testID="quit-confirm"
             title="Quit this session?"
-            body="Answers you already gave stay in your review schedule. This session will not be scored or count toward today's streak."
+            body={mode === 'practice' && !billing.isPlus && chosen.some((c) => c !== null)
+              ? "This is your one free practice test and it has started, so quitting will not bring it back. Answers you already gave stay in your review schedule; the test will not be scored."
+              : "Answers you already gave stay in your review schedule. This session will not be scored or count toward today's streak."}
             cancelLabel="Keep going"
             confirmLabel="Quit session"
             onCancel={() => setConfirmQuit(false)}

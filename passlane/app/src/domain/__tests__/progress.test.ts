@@ -1,6 +1,6 @@
 import type { ProgressState, SessionSummary } from '../types';
 import {
-  applyAnswer, completeOnboarding, completeSession, cumulativeStats, hydrateProgress, initialProgress, markPaywallSeen, setReminder,
+  applyAnswer, completeOnboarding, completeSession, consumeFreePracticeTest, cumulativeStats, hydrateProgress, initialProgress, markPaywallSeen, setReminder,
 } from '../progress';
 
 const T = '2026-12-12';
@@ -131,14 +131,21 @@ describe('completeSession', () => {
     ]);
     expect(s.dayLog[T].sessions).toBe(3);
   });
-  it('counts free practice tests only for practice mode while not Plus', () => {
+  it('never counts the free practice test at completion (it is spent when the test starts)', () => {
     const base = initialProgress('i');
-    expect(completeSession(base, summary({ mode: 'practice' }), false).freePracticeTestsUsed).toBe(1);
-    expect(completeSession(base, summary({ mode: 'practice' }), true).freePracticeTestsUsed).toBe(0);
-    expect(completeSession(base, summary({ mode: 'exam' }), false).freePracticeTestsUsed).toBe(0);
-    for (const mode of ['daily', 'review', 'topic'] as const) {
+    for (const mode of ['practice', 'exam', 'daily', 'review', 'topic'] as const) {
       expect(completeSession(base, summary({ mode }), false).freePracticeTestsUsed).toBe(0);
+      expect(completeSession(base, summary({ mode }), true).freePracticeTestsUsed).toBe(0);
     }
+  });
+  it('consumeFreePracticeTest spends one free test without touching anything else', () => {
+    const base = initialProgress('i');
+    const used = consumeFreePracticeTest(base);
+    expect(used.freePracticeTestsUsed).toBe(1);
+    expect({ ...used, freePracticeTestsUsed: 0 }).toEqual(base);
+    expect(base.freePracticeTestsUsed).toBe(0);
+    // an abandoned test is still spent: nothing but the counter is needed to gate the next one
+    expect(completeSession(used, summary({ mode: 'practice' }), false).freePracticeTestsUsed).toBe(1);
   });
   it('demo is a no-op', () => {
     const base = initialProgress('i');

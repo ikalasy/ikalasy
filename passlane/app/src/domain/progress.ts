@@ -161,8 +161,9 @@ export function applyAnswer(state: ProgressState, questionId: string, correct: b
 
 /**
  * Called once when a session ends: dayLog sessions+1, streak.recordActivity, and for
- * practice/exam appends a TestRecord; a completed practice test while !isPlus increments
- * freePracticeTestsUsed. Mode 'demo' changes nothing.
+ * practice/exam appends a TestRecord. Mode 'demo' changes nothing. The free practice test is
+ * counted by consumeFreePracticeTest when the test starts, not here (`isPlus` is kept for the
+ * contract and is unused).
  */
 export function completeSession(state: ProgressState, summary: SessionSummary, isPlus: boolean): ProgressState {
   if (summary.mode === 'demo') return state;
@@ -180,10 +181,16 @@ export function completeSession(state: ProgressState, summary: SessionSummary, i
     };
     next.tests = [...state.tests, record];
   }
-  if (summary.mode === 'practice' && !isPlus) {
-    next.freePracticeTestsUsed = state.freePracticeTestsUsed + 1;
-  }
   return next;
+}
+
+/**
+ * Spends one free practice test. Called when a free-tier user answers the first question of a
+ * practice test, not when the test is completed: otherwise quitting (or closing the app) just
+ * before the last question would hand out unlimited free tests.
+ */
+export function consumeFreePracticeTest(state: ProgressState): ProgressState {
+  return { ...state, freePracticeTestsUsed: state.freePracticeTestsUsed + 1 };
 }
 
 export function setReminder(state: ProgressState, reminder: ReminderSettings): ProgressState {
