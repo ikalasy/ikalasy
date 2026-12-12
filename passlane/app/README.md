@@ -128,7 +128,7 @@ npm run build:aab   # sync-packs, then eas build --platform android --profile pr
 
 - `eas.json` profile `production` builds an `app-bundle`; `preview` builds an installable APK.
   `app.json`: package `com.passlane.app`, `versionCode` 1 (bump it for every upload,
-  `appVersionSource` is `local`), compile/target SDK 36 via `expo-build-properties`.
+  `appVersionSource` is `local`), target SDK 36 via `expo-build-properties`; the compile SDK is left at the Expo SDK default (its libraries require 37 or later).
 - Signing: let EAS generate and keep the upload keystore (first `eas build` asks), and enrol in
   Play App Signing. Keep a backup of the upload key (`eas credentials`).
 - The app imports `../content/packs`, which is outside `passlane/app`. EAS uploads the whole git
@@ -176,7 +176,7 @@ Verified in this repository without a device: Jest unit/component tests, `tsc --
 `expo lint`, `expo export --platform web`, the Playwright run above against the web export
 (Chromium, 412x915), `npx expo config --type public` (package `com.passlane.app`) and an
 offline `npx expo prebuild --platform android --no-install` in a throwaway copy
-(`targetSdkVersion=36`, `compileSdkVersion=36`, manifest permissions as listed above).
+(`targetSdkVersion=36`, manifest permissions as listed above). `compileSdkVersion` was 36 in that run and has since been left at the Expo default, because Expo SDK 58 libraries require compiling against 37 or later.
 The web preview uses the mock billing service and has no notifications; RevenueCat, local
 notifications, native sharing, AsyncStorage on device and the real proxy were not exercised.
 `npx expo-doctor` could not complete its two online checks (Expo API and React Native
