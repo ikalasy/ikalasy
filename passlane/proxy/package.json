@@ -1,0 +1,29 @@
+{
+  "name": "passlane-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PassLane AI explanation proxy (Cloudflare Worker): POST /v1/explain",
+  "type": "module",
+  "scripts": {
+    "bundle-packs": "node scripts/bundle-packs.mjs",
+    "prebuild": "npm run bundle-packs",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "pretypecheck": "npm run bundle-packs",
+    "typecheck": "tsc --noEmit",
+    "pretest": "npm run bundle-packs",
+    "test": "vitest run",
+    "predev": "npm run bundle-packs",
+    "dev": "wrangler dev",
+    "predeploy": "npm run bundle-packs",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "typescript": "^5.9.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  }
+}

@@ -2,7 +2,7 @@
   "packId": "cdl-general-knowledge",
   "exam": "cdl",
   "title": "General Knowledge",
-  "description": "Core safe-driving, inspection and cargo knowledge every commercial driver is tested on, whatever class of licence or endorsement they are going for.",
+  "description": "Core safe-driving, inspection and cargo knowledge every commercial driver is tested on, whatever class of license or endorsement they are going for.",
   "version": 1,
   "free": true,
   "passMark": 0.8,
@@ -139,10 +139,10 @@
       "topicId": "vehicle-inspection",
       "prompt": "Which emergency equipment must your vehicle carry?",
       "choices": [
-        "A first-aid kit, a tow chain and a spare tire",
+        "A first-aid kit, a tow chain, a spare tire and a jack",
         "A jack, a wheel wrench and a flashlight",
         "Tire chains, a shovel and a tow strap",
-        "Fire extinguisher(s), spare electrical fuses unless the vehicle has circuit breakers, and warning devices for parked vehicles"
+        "A fire extinguisher, spare fuses and warning devices"
       ],
       "answerIndex": 3,
       "explanation": "The required emergency equipment is at least one fire extinguisher, spare electrical fuses (unless the vehicle uses circuit breakers), and warning devices for parked vehicles such as three reflective warning triangles.",
@@ -151,37 +151,23 @@
     {
       "id": "gk-0008",
       "topicId": "vehicle-inspection",
-      "prompt": "Why should you take the starter key with you while you do the walk-around part of the inspection?",
-      "choices": [
-        "So that nobody can move the vehicle while you are checking it",
-        "So that the battery does not run down",
-        "Because the lights will not work with the key in",
-        "Because the parking brake releases when the key is left in"
-      ],
-      "answerIndex": 0,
-      "explanation": "Putting the key in your pocket means someone else cannot start or move the vehicle while you are around or under it.",
-      "source": "CDL Manual section 2.1"
-    },
-    {
-      "id": "gk-0009",
-      "topicId": "vehicle-inspection",
       "prompt": "Why is a leaking exhaust system dangerous?",
       "choices": [
         "It makes the engine run cold",
         "It increases tire wear",
         "It can let poisonous fumes into the cab or sleeper berth",
-        "It drains the air tanks"
+        "It drains air from the brake system and lowers tank pressure"
       ],
       "answerIndex": 2,
       "explanation": "A broken or leaking exhaust system can let poisonous fumes into the cab or sleeper berth. Check for loose, broken or missing pipes, mufflers and mounting parts.",
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-0010",
+      "id": "gk-0009",
       "topicId": "vehicle-inspection",
       "prompt": "When you check hydraulic brakes, you pump the pedal three times, then press firmly and hold for five seconds. What should the pedal do?",
       "choices": [
-        "Sink slowly to the floor",
+        "Sink slowly toward the floor as you hold it",
         "Stay where it is, without moving",
         "Pulse against your foot",
         "Rise back toward you"
@@ -191,11 +177,11 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-0011",
+      "id": "gk-0010",
       "topicId": "vehicle-inspection",
       "prompt": "How do you test that the parking brake will hold the vehicle?",
       "choices": [
-        "Set it on a hill and step out to watch the vehicle",
+        "Set it on a steep hill, then step out and watch whether the vehicle moves",
         "Set it and rev the engine in neutral",
         "Release it and see whether the vehicle rolls",
         "Set it, then gently try to pull forward against it"
@@ -205,7 +191,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-0012",
+      "id": "gk-0011",
       "topicId": "vehicle-inspection",
       "prompt": "You test the service brakes by moving forward at about 5 mph and pressing the brake pedal firmly. What can it mean if the vehicle pulls to one side?",
       "choices": [
@@ -219,7 +205,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-0013",
+      "id": "gk-0012",
       "topicId": "vehicle-inspection",
       "prompt": "Besides watching your gauges, what should you check each time you stop during a trip?",
       "choices": [
@@ -233,7 +219,7 @@
       "source": "CDL Manual section 2.1"
     },
     {
-      "id": "gk-0014",
+      "id": "gk-0013",
       "topicId": "vehicle-inspection",
       "prompt": "What can happen if a federal or state inspector judges your vehicle to be unsafe?",
       "choices": [
@@ -247,6 +233,20 @@
       "source": "CDL Manual section 2.1"
     },
     {
+      "id": "gk-0014",
+      "topicId": "vehicle-inspection",
+      "prompt": "Which three kinds of vehicle inspection should a driver carry out?",
+      "choices": [
+        "Weekly, monthly and yearly",
+        "Engine, brakes and tires",
+        "Pre-trip, during the trip, and after the trip",
+        "Roadside, weigh-station and terminal inspections"
+      ],
+      "answerIndex": 2,
+      "explanation": "A pre-trip inspection finds problems before you set out, checks during the trip catch problems that develop on the road, and an after-trip inspection lets you report anything that needs repair.",
+      "source": "CDL Manual section 2.1"
+    },
+    {
       "id": "gk-0015",
       "topicId": "vehicle-control",
       "prompt": "What should you do to stop a manual-transmission vehicle from rolling back when you start on a hill?",
@@ -254,7 +254,7 @@
         "Rev the engine hard and release the clutch quickly",
         "Start in a high gear",
         "Partly engage the clutch before taking your right foot off the brake",
-        "Put the transmission in neutral and release the brake"
+        "Put the transmission in neutral, release the brake and let the vehicle settle back"
       ],
       "answerIndex": 2,
       "explanation": "Partly engaging the clutch before you take your foot off the brake keeps the vehicle from rolling back. Apply the parking brake when needed to hold the vehicle.",
@@ -281,7 +281,7 @@
       "choices": [
         "With one hand at the top of the wheel",
         "With one hand, keeping the other on the gear lever",
-        "With both hands close together at the bottom",
+        "With both hands close together at the bottom of the wheel",
         "Firmly with both hands, on opposite sides of the wheel"
       ],
       "answerIndex": 3,
@@ -293,9 +293,9 @@
       "topicId": "vehicle-control",
       "prompt": "Why should you back toward the driver's side whenever you can?",
       "choices": [
-        "You can see better, by watching the rear of the vehicle from the side window",
+        "You can see better out of the side window",
         "The vehicle turns more tightly to the left",
-        "It puts less strain on the steering",
+        "It puts less strain on the steering gear and tires",
         "It is quicker"
       ],
       "answerIndex": 0,
@@ -309,7 +309,7 @@
       "choices": [
         "Back quickly so that you block traffic for less time",
         "Rely on the right-hand mirror only",
-        "Use the lowest reverse gear, back slowly and use a helper if you can",
+        "Back slowly in the lowest reverse gear",
         "Lean out of the door and steer with one hand"
       ],
       "answerIndex": 2,
@@ -324,7 +324,7 @@
         "Always back rather than drive around the block",
         "Back whenever there is no traffic",
         "Back only at night, when lights make you easier to see",
-        "Avoid backing whenever you can, for example by parking so you can pull forward when you leave"
+        "Avoid backing whenever you can"
       ],
       "answerIndex": 3,
       "explanation": "Because you cannot see everything behind your vehicle, backing is always dangerous. Avoid it when you can, such as by choosing a parking spot you can pull forward out of.",
@@ -365,7 +365,7 @@
       "choices": [
         "It gives extra power for climbing hills",
         "It helps slow the vehicle, so you need the brakes less",
-        "It stops the wheels locking under hard braking",
+        "It stops the wheels locking up when you brake hard on a slippery road",
         "It adjusts the brakes automatically"
       ],
       "answerIndex": 1,
@@ -378,7 +378,7 @@
       "prompt": "When should you turn the retarder off?",
       "choices": [
         "On long downgrades",
-        "When the vehicle is fully loaded",
+        "When the vehicle is carrying a full load of cargo",
         "On dry highways",
         "When the road is wet, icy or snow covered"
       ],
@@ -407,7 +407,7 @@
       "choices": [
         "About one block",
         "About a quarter of a mile",
-        "About two miles",
+        "About one and a half miles",
         "About 100 feet"
       ],
       "answerIndex": 1,
@@ -431,15 +431,15 @@
     {
       "id": "gk-0028",
       "topicId": "seeing-communicating",
-      "prompt": "How should you use your mirrors while driving?",
+      "prompt": "How often should you check your mirrors while driving?",
       "choices": [
-        "Check them regularly with quick glances, then look back at the road ahead",
-        "Watch them steadily for several seconds at a time",
-        "Check them only when you are changing lanes",
-        "Use them only when backing"
+        "Only when you are about to change lanes or make a turn",
+        "Regularly, and more often in special situations",
+        "Only when you are backing",
+        "Once every few miles"
       ],
-      "answerIndex": 0,
-      "explanation": "Check your mirrors regularly to know what is beside and behind you, but do it quickly. Looking in a mirror for too long means you travel a long way without seeing the road ahead.",
+      "answerIndex": 1,
+      "explanation": "Check your mirrors regularly to know what is beside and behind you, and check them more often in special situations such as lane changes, turns, merges and tight maneuvers.",
       "source": "CDL Manual section 2.4"
     },
     {
@@ -449,11 +449,11 @@
       "choices": [
         "As you begin to turn the wheel",
         "Only if other vehicles are close",
-        "Well before the turn, and keep signalling until it is complete",
+        "Well before the turn, and until it is complete",
         "After you have started to slow down"
       ],
       "answerIndex": 2,
-      "explanation": "Signal early, well before you turn, signal continuously, and cancel the signal once the turn is finished. Early signalling is the best way to keep others from trying to pass you.",
+      "explanation": "Signal early, well before you turn, signal continuously, and cancel the signal once the turn is finished. Early signaling is the best way to keep others from trying to pass you.",
       "source": "CDL Manual section 2.5"
     },
     {
@@ -467,7 +467,7 @@
         "Switch on your four-way flashers"
       ],
       "answerIndex": 1,
-      "explanation": "Do not forget to turn the signal off after you have turned, if your vehicle does not have self-cancelling signals. A signal left on misleads other drivers.",
+      "explanation": "Do not forget to turn the signal off after you have turned, if your vehicle does not have self-canceling signals. A signal left on misleads other drivers.",
       "source": "CDL Manual section 2.5"
     },
     {
@@ -476,9 +476,9 @@
       "prompt": "You see a hazard ahead that will make you slow down. How can you warn drivers behind you?",
       "choices": [
         "Switch your headlights off and on",
-        "Wave out of the window",
-        "Move to the centre of the road",
-        "Lightly tap the brake pedal a few times to flash the brake lights"
+        "Wave your arm out of the window to slow them down",
+        "Move to the center of the road",
+        "Tap the brake pedal lightly a few times"
       ],
       "answerIndex": 3,
       "explanation": "A few light taps on the brake pedal, enough to flash the brake lights, warn following drivers that you are going to slow down. Use the four-way flashers when you are driving very slowly or are stopped.",
@@ -491,11 +491,11 @@
       "choices": [
         "No. You could cause a crash, so do not direct traffic",
         "Yes, with your left turn signal",
-        "Yes, by flashing your headlights",
+        "Yes, by flashing your headlights when the road ahead is clear",
         "Yes, by waving them past"
       ],
       "answerIndex": 0,
-      "explanation": "Some drivers try to help by signalling when it is safe to pass. You should not do this, because you could cause a crash and you could be blamed for it.",
+      "explanation": "Some drivers try to help by signaling when it is safe to pass. You should not do this, because you could cause a crash and you could be blamed for it.",
       "source": "CDL Manual section 2.5"
     },
     {
@@ -505,7 +505,7 @@
       "choices": [
         "That they have seen you",
         "That they will move over for you",
-        "That they do not see you and could move in front of you",
+        "That they do not see you",
         "That they will slow down"
       ],
       "answerIndex": 2,
@@ -533,8 +533,8 @@
       "choices": [
         "All three within 10 feet of the rear of the vehicle",
         "10, 100 and 200 feet behind the vehicle",
-        "One on the roof and two behind the vehicle",
-        "Within 10 feet of the vehicle on the traffic side, and about 100 feet behind and 100 feet ahead of it"
+        "One on the cab roof and two directly behind the vehicle",
+        "10 feet from a corner, 100 feet behind and 100 feet ahead"
       ],
       "answerIndex": 3,
       "explanation": "On a two-lane road with traffic in both directions, or an undivided highway, place devices within 10 feet of the front or rear corner to mark the vehicle, and 100 feet behind and ahead of it on the shoulder or in your lane.",
@@ -545,8 +545,8 @@
       "topicId": "seeing-communicating",
       "prompt": "You are stopped on a one-way or divided highway. Where do the warning devices go?",
       "choices": [
-        "10 feet, 100 feet and 200 feet behind the vehicle, toward approaching traffic",
-        "100 feet ahead of and 100 feet behind the vehicle",
+        "10, 100 and 200 feet behind, toward approaching traffic",
+        "One 100 feet ahead of the vehicle and two 100 feet behind it",
         "All three right beside the vehicle",
         "500 feet ahead of the vehicle"
       ],
@@ -561,11 +561,11 @@
       "choices": [
         "Following distance, braking distance and skid distance",
         "Perception distance, reaction distance and braking distance",
-        "Reaction distance, braking distance and vehicle length",
+        "Reaction distance, braking distance and the length of the vehicle",
         "Sight distance, perception distance and braking distance"
       ],
       "answerIndex": 1,
-      "explanation": "Total stopping distance is perception distance (seeing and recognising the hazard) plus reaction distance (moving your foot to the brake) plus braking distance.",
+      "explanation": "Total stopping distance is perception distance (seeing and recognizing the hazard) plus reaction distance (moving your foot to the brake) plus braking distance.",
       "source": "CDL Manual section 2.6"
     },
     {
@@ -593,7 +593,7 @@
         "About 420 feet"
       ],
       "answerIndex": 3,
-      "explanation": "At 55 mph, perception distance (about 142 feet), reaction distance (about 61 feet) and braking distance (about 216 feet) add up to roughly 419 feet, which is longer than a football field.",
+      "explanation": "At 55 mph, perception distance (about 142 feet), reaction distance (about 61 feet) and braking distance (about 216 feet) add up to roughly 419 feet, about the length of a football field.",
       "source": "CDL Manual section 2.6"
     },
     {
@@ -601,7 +601,7 @@
       "topicId": "speed-space",
       "prompt": "How does an empty truck compare with a loaded one for stopping?",
       "choices": [
-        "It can take longer to stop, because it has less traction",
+        "It can take longer to stop",
         "It always stops in a shorter distance",
         "It stops in exactly the same distance",
         "It cannot skid"
@@ -660,7 +660,7 @@
         "Brake firmly",
         "Accelerate to push through the water",
         "Release the accelerator and push in the clutch",
-        "Steer sharply to the shoulder"
+        "Steer sharply onto the shoulder to get out of the water"
       ],
       "answerIndex": 2,
       "explanation": "Do not use the brakes to slow down when hydroplaning. Releasing the accelerator and pushing in the clutch slows the vehicle and lets the wheels turn freely until they regain grip.",
@@ -671,7 +671,7 @@
       "topicId": "speed-space",
       "prompt": "How fast should you drive at night or in poor visibility?",
       "choices": [
-        "At a speed that lets you stop within the distance you can see ahead",
+        "Slow enough to stop within the distance you can see",
         "At the posted speed limit",
         "10 mph below the posted limit, whatever the conditions",
         "At the speed of the vehicle in front"
@@ -714,7 +714,7 @@
       "prompt": "Another driver is tailgating you. What is a safe way to deal with it?",
       "choices": [
         "Speed up to open a gap behind you",
-        "Increase the space in front of you and avoid quick changes",
+        "Increase the space in front of you",
         "Flash your brake lights repeatedly",
         "Brake sharply to warn them"
       ],
@@ -730,7 +730,7 @@
         "They are always accurate",
         "They only apply to loaded vehicles",
         "They are measured generously, so you can ignore them",
-        "They may be wrong, because repaving or packed snow can reduce the clearance"
+        "They may be wrong, for example after repaving"
       ],
       "answerIndex": 3,
       "explanation": "Do not assume the heights posted at bridges and overpasses are correct. Repaving or packed snow may have reduced the clearance since the sign was put up. If in doubt, go slowly or take another route.",
@@ -742,7 +742,7 @@
       "prompt": "You are turning right and your vehicle is too long to stay in one lane. What should you do?",
       "choices": [
         "Swing wide to the left before you start the turn",
-        "Keep the rear of the vehicle close to the curb and turn wide as you complete the turn",
+        "Turn wide as you complete the turn",
         "Back up partway through to gain room",
         "Signal left to warn the drivers behind you"
       ],
@@ -798,7 +798,7 @@
       "prompt": "How should you drive through a work zone?",
       "choices": [
         "At the normal speed limit, keeping close to the vehicle ahead",
-        "Slow down, and use your four-way flashers or brake lights to warn drivers behind you",
+        "Slowly, warning drivers behind you with your flashers",
         "In the middle of the road",
         "With your high beams on"
       ],
@@ -809,15 +809,15 @@
     {
       "id": "gk-0055",
       "topicId": "hazards-awareness",
-      "prompt": "Why is a parked delivery truck or an ice-cream truck a hazard?",
+      "prompt": "You see an ice-cream truck parked at the side of the road ahead. Why is it a hazard?",
       "choices": [
-        "It may pull away without signalling",
         "It makes the road slippery",
-        "People near it are often in a hurry or distracted and may step into the road",
-        "It reflects your headlights"
+        "It reflects your headlights",
+        "Children may be nearby and may run into the road",
+        "It is not a hazard, because only moving vehicles are hazards"
       ],
       "answerIndex": 2,
-      "explanation": "Delivery drivers may step out suddenly and their vehicle blocks their view. Children near an ice-cream truck may run into the road without looking.",
+      "explanation": "Someone selling ice cream is a sign that children may be nearby. Children tend to act quickly without checking traffic, so slow down and be ready to stop.",
       "source": "CDL Manual section 2.8"
     },
     {
@@ -825,10 +825,10 @@
       "topicId": "hazards-awareness",
       "prompt": "An aggressive driver is harassing you. What should you do?",
       "choices": [
-        "Brake hard to make them back off",
+        "Brake hard in front of them to make them back off",
         "Block the lane so they cannot pass",
         "Make eye contact and gesture at them",
-        "Stay out of their way, avoid eye contact and do not respond"
+        "Get out of their way and do not respond"
       ],
       "answerIndex": 3,
       "explanation": "Make every attempt to get out of an aggressive driver's way and do not challenge them. Avoid eye contact, ignore gestures, and report them to the authorities when you can do so safely.",
@@ -855,8 +855,8 @@
       "choices": [
         "One with gates and flashing lights",
         "One that is no longer used by trains",
-        "One with no traffic control device, where you must decide whether it is safe to cross",
-        "One where a flagger is always on duty"
+        "One with no gates, lights or other control device",
+        "One where a flagger is on duty whenever a train is due"
       ],
       "answerIndex": 2,
       "explanation": "A passive crossing has no control device such as gates or flashing lights. The decision to stop or proceed is entirely yours, so look and listen for a train.",
@@ -879,15 +879,15 @@
     {
       "id": "gk-0060",
       "topicId": "hazards-awareness",
-      "prompt": "Why should you not change gear while crossing railroad tracks?",
+      "prompt": "What is the rule about shifting gears while you cross railroad tracks?",
       "choices": [
-        "It damages the rails",
-        "It is noisy",
-        "It makes the warning lights flash",
-        "You could miss a gear or stall and be stuck on the tracks"
+        "Shift up while crossing so you clear the tracks quickly",
+        "Shift into neutral and coast across",
+        "Do not shift gears while crossing the tracks",
+        "Shift down on the tracks for extra power"
       ],
-      "answerIndex": 3,
-      "explanation": "Never shift gears while crossing the tracks, because the vehicle could stall or get stuck. Make sure you can drive all the way across before you start.",
+      "answerIndex": 2,
+      "explanation": "Never shift gears while crossing railroad tracks. Before you start across, make sure there is room for your whole vehicle on the other side so you can drive all the way across without stopping.",
       "source": "CDL Manual section 2.15"
     },
     {
@@ -896,12 +896,12 @@
       "prompt": "An oncoming vehicle has not dimmed its bright lights. What should you do?",
       "choices": [
         "Switch your own high beams on to remind the driver",
-        "Look slightly to the right, at the right lane or edge marking",
+        "Look toward the right side of the road",
         "Look straight at the lights",
         "Close one eye"
       ],
       "answerIndex": 1,
-      "explanation": "Do not look directly at bright oncoming lights. Look slightly to the right, at the right lane or edge marking if there is one, and do not \"get back\" at the other driver with your own high beams.",
+      "explanation": "Do not look directly at bright oncoming lights. Look toward the right side of the road and watch the sidelines, and do not \"get back\" at the other driver with your own high beams.",
       "source": "CDL Manual section 2.11"
     },
     {
@@ -965,7 +965,7 @@
       "topicId": "driving-conditions",
       "prompt": "Your brakes have got wet from driving through deep water. What can happen?",
       "choices": [
-        "They work better than normal",
+        "They work better than normal because they are cooled",
         "They overheat at once",
         "They may be weak, apply unevenly or grab",
         "Nothing changes"
@@ -980,9 +980,9 @@
       "prompt": "You have just driven out of deep water. How do you dry the brakes?",
       "choices": [
         "Stop and wait 30 minutes",
-        "Pump the brake pedal hard several times",
-        "Drive faster so the air dries them",
-        "Keep light pressure on the brakes for a short distance to heat them up"
+        "Pump the brake pedal hard several times while stopped",
+        "Drive faster so the moving air dries them out quickly",
+        "Keep light pressure on the brakes for a short distance"
       ],
       "answerIndex": 3,
       "explanation": "After leaving the water, keep light pressure on the brakes for a short distance to heat them up and dry them out. Then test them when it is safe, to make sure they work.",
@@ -993,10 +993,10 @@
       "topicId": "driving-conditions",
       "prompt": "Which of these should you check before driving in winter weather?",
       "choices": [
-        "Coolant and antifreeze, defrosters and heater, wipers and washers, tires and chains",
+        "Coolant, defrosters, heater, wipers, tires and chains",
         "The air conditioning only",
         "The radio and the horn only",
-        "Nothing beyond a normal inspection"
+        "The air conditioning, the radio and the cab lights"
       ],
       "answerIndex": 0,
       "explanation": "Winter checks include coolant level and antifreeze, the defrosting and heating equipment, wipers and washers, tire tread, tire chains, lights and reflectors, and the exhaust system.",
@@ -1005,9 +1005,9 @@
     {
       "id": "gk-0069",
       "topicId": "driving-conditions",
-      "prompt": "Where does ice tend to form first when the temperature drops?",
+      "prompt": "When the temperature is near freezing, which parts of the road are most likely to be icy?",
       "choices": [
-        "On gravel roads",
+        "On gravel roads with heavy traffic",
         "In tunnels",
         "On bridges and in shaded areas",
         "On the left lane of a freeway"
@@ -1024,7 +1024,7 @@
         "Once a day",
         "Every two hours or every 100 miles",
         "Every 500 miles",
-        "Only at the start of the trip"
+        "Only at the start and end of each day's driving"
       ],
       "answerIndex": 1,
       "explanation": "In very hot weather, check the tire mounting and air pressure every two hours or every 100 miles, because air pressure increases with temperature.",
@@ -1038,7 +1038,7 @@
         "Let air out until the pressure is back to normal",
         "Pour cold water on the tires and carry on",
         "Drive faster so the air flow cools them",
-        "Do not let air out; if a tire is too hot to touch, stay stopped until it cools"
+        "Leave the pressure alone; do not let air out"
       ],
       "answerIndex": 3,
       "explanation": "Never let air out of hot tires, because the pressure will be too low when they cool. If a tire is too hot to touch, remain stopped until it cools off, or it may blow out or catch fire.",
@@ -1052,10 +1052,10 @@
         "At once, to let the steam out",
         "While the engine is running",
         "Only after the system has cooled",
-        "As soon as you have stopped"
+        "As soon as you have stopped the vehicle"
       ],
       "answerIndex": 2,
-      "explanation": "Never remove the radiator cap or any part of the pressurised system until it has cooled. Steam and boiling water can spray out under pressure and cause severe burns.",
+      "explanation": "Never remove the radiator cap or any part of the pressurized system until it has cooled. Steam and boiling water can spray out under pressure and cause severe burns.",
       "source": "CDL Manual section 2.14"
     },
     {
@@ -1063,8 +1063,8 @@
       "topicId": "driving-conditions",
       "prompt": "What is the correct way to brake on a long, steep downgrade once you are in the proper low gear?",
       "choices": [
-        "Keep steady light pressure on the brake pedal all the way down",
-        "Brake firmly until you are about 5 mph below your safe speed, release, and repeat when you are back up to your safe speed",
+        "Keep steady light pressure on the brake pedal all the way to the bottom",
+        "Brake to about 5 mph below your safe speed, release, and repeat",
         "Pump the brakes as fast as you can",
         "Use only the parking brake"
       ],
@@ -1078,7 +1078,7 @@
       "prompt": "What is brake fade?",
       "choices": [
         "Paint wearing off the brake drums",
-        "Normal wear of the brake linings",
+        "Normal wear of the brake linings over many thousands of miles",
         "The brake lights becoming dim",
         "Loss of braking power when brakes overheat from too much use"
       ],
@@ -1105,7 +1105,7 @@
       "topicId": "emergencies",
       "prompt": "Why should you not brake while you are making a quick turn to avoid a hazard?",
       "choices": [
-        "It wears out the brake linings",
+        "It wears out the brake linings much faster than normal braking",
         "It wastes air",
         "The wheels could lock and you could skid out of control",
         "It makes the turn signal cancel"
@@ -1119,8 +1119,8 @@
       "topicId": "emergencies",
       "prompt": "What is countersteering?",
       "choices": [
-        "Steering in the opposite direction to a skid",
-        "Turning the wheel back the other way once you have passed the obstacle",
+        "Holding the wheel straight while you brake hard",
+        "Turning back the other way once you are past the obstacle",
         "Steering with one hand",
         "Turning the wheel as far as it will go"
       ],
@@ -1131,7 +1131,7 @@
     {
       "id": "gk-0078",
       "topicId": "emergencies",
-      "prompt": "An oncoming driver drifts into your lane and you are blocked on both sides. Which move is usually best?",
+      "prompt": "An oncoming driver drifts into your lane. Which way is usually best to steer?",
       "choices": [
         "Steer left into the oncoming lane",
         "Brake hard and stay in your lane",
@@ -1139,7 +1139,7 @@
         "Steer to the right"
       ],
       "answerIndex": 3,
-      "explanation": "If the oncoming driver realises what has happened, the natural response is to return to their own lane, so moving right is best. Moving right also means nobody is forced into the opposing lane.",
+      "explanation": "If the oncoming driver realizes what has happened, the natural response is to return to their own lane, so a move to your right is best.",
       "source": "CDL Manual section 2.17"
     },
     {
@@ -1147,9 +1147,9 @@
       "topicId": "emergencies",
       "prompt": "You have to leave the road to avoid a crash. How should you use the brakes?",
       "choices": [
-        "Brake as hard as you can at once",
+        "Brake as hard as you can as soon as the wheels leave the road",
         "Do not use the brakes at all",
-        "Stay off the brakes until your speed has dropped to about 20 mph, then brake very gently",
+        "Wait until you are down to about 20 mph, then brake gently",
         "Pump the brakes quickly"
       ],
       "answerIndex": 2,
@@ -1161,10 +1161,10 @@
       "topicId": "emergencies",
       "prompt": "What is controlled braking?",
       "choices": [
-        "Applying the brakes as hard as you can without locking the wheels",
+        "Braking as hard as you can without locking the wheels",
         "Pumping the pedal as fast as possible",
         "Using only the trailer brakes",
-        "Holding the wheels locked until the vehicle stops"
+        "Holding the wheels locked until the vehicle comes to a stop"
       ],
       "answerIndex": 0,
       "explanation": "With controlled braking you apply the brakes as hard as you can without locking the wheels, and keep steering movements very small. If the wheels lock, release the brakes and reapply as soon as you can.",
@@ -1175,10 +1175,10 @@
       "topicId": "emergencies",
       "prompt": "What is stab braking?",
       "choices": [
-        "A light tap on the pedal to flash the brake lights",
+        "A few light taps on the pedal to flash the brake lights at drivers behind",
         "Using the engine brake only",
         "Braking with the parking brake",
-        "Braking fully, releasing when the wheels lock, then braking fully again as soon as they start to roll"
+        "Brake fully, release when the wheels lock, brake fully again when they roll"
       ],
       "answerIndex": 3,
       "explanation": "In stab braking you apply the brakes all the way, release them when the wheels lock up, and put them on fully again as soon as the wheels start rolling.",
@@ -1190,8 +1190,8 @@
       "prompt": "A front tire fails while you are driving. What should you do first?",
       "choices": [
         "Brake hard",
-        "Hold the steering wheel firmly and stay off the brake until the vehicle has slowed",
-        "Steer onto the shoulder at once",
+        "Hold the wheel firmly and stay off the brake",
+        "Steer onto the shoulder at once and brake hard to stop",
         "Shift into neutral"
       ],
       "answerIndex": 1,
@@ -1218,7 +1218,7 @@
       "prompt": "What does an antilock braking system (ABS) do?",
       "choices": [
         "It keeps the wheels from locking up during hard braking",
-        "It always shortens your stopping distance",
+        "It always shortens your stopping distance on any surface",
         "It increases the vehicle's braking power",
         "It replaces the normal brakes"
       ],
@@ -1231,10 +1231,10 @@
       "topicId": "emergencies",
       "prompt": "The ABS malfunction lamp stays on while you are driving. What does this mean for you?",
       "choices": [
-        "You have no brakes at all and must stop where you are",
+        "You have no brakes at all and must stop exactly where you are",
         "Braking power has doubled",
         "The parking brake is on",
-        "You still have normal brakes, so drive and brake as usual and get the ABS serviced soon"
+        "You still have normal brakes; get the ABS serviced soon"
       ],
       "answerIndex": 3,
       "explanation": "Without ABS you still have your normal brake functions. Drive and brake as you always have, and have the system serviced soon.",
@@ -1245,7 +1245,7 @@
       "topicId": "emergencies",
       "prompt": "What causes most serious skids?",
       "choices": [
-        "Tires with too much tread",
+        "Tires with more tread than the legal minimum",
         "A warm road surface",
         "Driving too fast for the road conditions",
         "Carrying a light load"
@@ -1289,7 +1289,7 @@
       "choices": [
         "Protect the area, notify the authorities and care for the injured",
         "Move all the vehicles, call your employer and leave",
-        "Photograph the scene, exchange details and drive on",
+        "Photograph the scene, exchange details with the other driver and drive on",
         "Check the cargo, set the brakes and wait in the cab"
       ],
       "answerIndex": 0,
@@ -1299,10 +1299,24 @@
     {
       "id": "gk-0090",
       "topicId": "accidents-fires",
+      "prompt": "Your vehicle is involved in a crash. How do you help prevent another crash at the scene?",
+      "choices": [
+        "Leave your vehicle where it stopped, with all the lights switched off",
+        "Get off the road if you can, use flashers and set out triangles",
+        "Stand in the traffic lane and wave vehicles past",
+        "Turn on your high beams and wait in the cab"
+      ],
+      "answerIndex": 1,
+      "explanation": "If your vehicle is involved, try to get it off the road, turn on the four-way flashers, and set out reflective triangles to warn other traffic. If you stop to help at another crash, park away from it.",
+      "source": "CDL Manual section 2.20"
+    },
+    {
+      "id": "gk-0091",
+      "topicId": "accidents-fires",
       "prompt": "When should you move a badly injured person at a crash scene?",
       "choices": [
         "Always, to make them comfortable",
-        "Whenever they ask you to",
+        "Whenever they ask you to move them to somewhere more comfortable",
         "Only if fire or passing traffic makes it necessary",
         "Never, under any circumstances"
       ],
@@ -1311,39 +1325,53 @@
       "source": "CDL Manual section 2.20"
     },
     {
-      "id": "gk-0091",
+      "id": "gk-0092",
       "topicId": "accidents-fires",
       "prompt": "An injured person is bleeding heavily. What should you do while waiting for help?",
       "choices": [
         "Give them water to drink",
         "Apply direct pressure to the wound",
         "Leave the wound alone",
-        "Help them to walk around"
+        "Help them to walk around to keep warm"
       ],
       "answerIndex": 1,
       "explanation": "Stop heavy bleeding by applying direct pressure to the wound, and keep the injured person warm.",
       "source": "CDL Manual section 2.20"
     },
     {
-      "id": "gk-0092",
+      "id": "gk-0093",
       "topicId": "accidents-fires",
       "prompt": "Your vehicle is on fire. Where should you stop?",
       "choices": [
-        "At a service station, where there is help",
+        "At a service station, where there are people to help you",
         "Under a bridge, out of the wind",
         "In the nearest garage or building",
-        "In an open area, away from buildings, trees, brush and other vehicles"
+        "In an open area, away from anything that could burn"
       ],
       "answerIndex": 3,
       "explanation": "Pull off the road and park in an open area, away from anything else that could burn. Do not pull into a service station.",
       "source": "CDL Manual section 2.21"
     },
     {
-      "id": "gk-0093",
+      "id": "gk-0094",
+      "topicId": "accidents-fires",
+      "prompt": "Which of these is a common cause of vehicle fires?",
+      "choices": [
+        "Driving with the headlights on in daytime",
+        "Keeping every tire at the correct cold inflation pressure",
+        "Under-inflated tires and dual tires that touch each other",
+        "Using the cruise control"
+      ],
+      "answerIndex": 2,
+      "explanation": "Common causes of vehicle fires include spilled fuel after a crash, under-inflated tires and duals that touch, electrical short circuits, loose fuel connections, and flammable cargo that is poorly sealed or loaded.",
+      "source": "CDL Manual section 2.21"
+    },
+    {
+      "id": "gk-0095",
       "topicId": "accidents-fires",
       "prompt": "A B:C type fire extinguisher is designed for which fires?",
       "choices": [
-        "Burning wood and paper only",
+        "Burning wood, paper and cloth, but not liquids",
         "Burning tires only",
         "Electrical fires and burning liquids",
         "Any fire of any kind"
@@ -1353,12 +1381,12 @@
       "source": "CDL Manual section 2.21"
     },
     {
-      "id": "gk-0094",
+      "id": "gk-0096",
       "topicId": "accidents-fires",
       "prompt": "Which fires should you not use water on?",
       "choices": [
         "Electrical fires and gasoline fires",
-        "Burning wood",
+        "Burning wood from pallets or a cargo floor",
         "Burning paper",
         "Burning cloth"
       ],
@@ -1367,13 +1395,13 @@
       "source": "CDL Manual section 2.21"
     },
     {
-      "id": "gk-0095",
+      "id": "gk-0097",
       "topicId": "accidents-fires",
       "prompt": "When you use a fire extinguisher, where should you aim it?",
       "choices": [
         "At the top of the flames",
         "At the source or base of the fire",
-        "Into the smoke",
+        "Into the thickest part of the smoke",
         "At the ground in front of you"
       ],
       "answerIndex": 1,
@@ -1381,7 +1409,7 @@
       "source": "CDL Manual section 2.21"
     },
     {
-      "id": "gk-0096",
+      "id": "gk-0098",
       "topicId": "accidents-fires",
       "prompt": "There is a fire in your engine compartment. What should you do about the hood?",
       "choices": [
@@ -1395,7 +1423,7 @@
       "source": "CDL Manual section 2.21"
     },
     {
-      "id": "gk-0097",
+      "id": "gk-0099",
       "topicId": "driver-fitness",
       "prompt": "Which of these will sober you up after drinking?",
       "choices": [
@@ -1409,35 +1437,35 @@
       "source": "CDL Manual section 2.22"
     },
     {
-      "id": "gk-0098",
+      "id": "gk-0100",
       "topicId": "driver-fitness",
       "prompt": "Which of these contains about the same amount of alcohol as a 12-ounce glass of 5% beer?",
       "choices": [
         "A 12-ounce glass of 12% wine",
         "A 1.5-ounce shot of 80-proof liquor",
         "A 5-ounce glass of 80-proof liquor",
-        "None of them; beer is weaker than any other drink"
+        "A 24-ounce glass of 5% beer"
       ],
       "answerIndex": 1,
       "explanation": "A 12-ounce glass of 5% beer, a 5-ounce glass of 12% wine and a 1.5-ounce shot of 80-proof liquor all contain about the same amount of alcohol.",
       "source": "CDL Manual section 2.22"
     },
     {
-      "id": "gk-0099",
+      "id": "gk-0101",
       "topicId": "driver-fitness",
       "prompt": "What does alcohol affect first?",
       "choices": [
-        "Judgement and self-control",
+        "Judgment and self-control",
         "Hearing",
-        "Muscle strength",
+        "Muscle strength in the arms and legs",
         "Eyesight only"
       ],
       "answerIndex": 0,
-      "explanation": "Alcohol affects more and more of the brain as it builds up, and the first part affected controls judgement and self-control. This is why drinkers often do not realise how impaired they are.",
+      "explanation": "Alcohol affects more and more of the brain as it builds up, and the first part affected controls judgment and self-control. This is why drinkers often do not realize how impaired they are.",
       "source": "CDL Manual section 2.22"
     },
     {
-      "id": "gk-0100",
+      "id": "gk-0102",
       "topicId": "driver-fitness",
       "prompt": "What is the only real cure for fatigue?",
       "choices": [
@@ -1451,9 +1479,9 @@
       "source": "CDL Manual section 2.23"
     },
     {
-      "id": "gk-0101",
+      "id": "gk-0103",
       "topicId": "driver-fitness",
-      "prompt": "At what time of day are drivers most likely to become drowsy?",
+      "prompt": "Many heavy-truck crashes happen at a time when tired drivers can easily fall asleep. When is that?",
       "choices": [
         "Mid-morning",
         "Between midnight and 6 a.m.",
@@ -1461,15 +1489,15 @@
         "Just before noon"
       ],
       "answerIndex": 1,
-      "explanation": "The body naturally wants to sleep at night, and most drowsy-driving crashes happen between midnight and 6 a.m. Try to schedule your driving for the hours you are normally awake.",
+      "explanation": "Avoid driving during your body's down time. Many heavy-truck crashes happen between midnight and 6 a.m., when tired drivers can easily fall asleep, so schedule trips for the hours you are normally awake.",
       "source": "CDL Manual section 2.23"
     },
     {
-      "id": "gk-0102",
+      "id": "gk-0104",
       "topicId": "driver-fitness",
       "prompt": "You start to feel sleepy while driving. What should you do?",
       "choices": [
-        "Keep going and push through it",
+        "Keep going and push through it, because you are nearly there",
         "Drive faster to arrive sooner",
         "Stop driving at the nearest safe place and sleep",
         "Eat a heavy meal"
@@ -1479,27 +1507,27 @@
       "source": "CDL Manual section 2.23"
     },
     {
-      "id": "gk-0103",
+      "id": "gk-0105",
       "topicId": "driver-fitness",
       "prompt": "You are taking medicine prescribed by a doctor. What should you check before driving?",
       "choices": [
         "Nothing, because prescribed medicine is always safe to drive on",
         "Only that the medicine is in its original bottle",
         "That you take a double dose before a long trip",
-        "That the doctor says it will not affect your ability to drive safely"
+        "That the doctor says it will not affect safe driving"
       ],
       "answerIndex": 3,
       "explanation": "Medicines can make you drowsy or affect your driving in other ways. Use a prescribed drug while driving only if the doctor tells you it will not affect your ability to drive safely.",
       "source": "CDL Manual section 2.22"
     },
     {
-      "id": "gk-0104",
+      "id": "gk-0106",
       "topicId": "driver-fitness",
       "prompt": "What are hazardous materials placards used for?",
       "choices": [
         "To warn other people that the vehicle carries hazardous materials",
         "To show the name of the shipper",
-        "To show the weight of the load",
+        "To show the weight of the load at weigh stations",
         "To advertise the carrier"
       ],
       "answerIndex": 0,
@@ -1507,7 +1535,7 @@
       "source": "CDL Manual section 2.24"
     },
     {
-      "id": "gk-0105",
+      "id": "gk-0107",
       "topicId": "driver-fitness",
       "prompt": "How many placards must a placarded vehicle display, and where?",
       "choices": [
@@ -1521,35 +1549,35 @@
       "source": "CDL Manual section 2.24"
     },
     {
-      "id": "gk-0106",
+      "id": "gk-0108",
       "topicId": "driver-fitness",
       "prompt": "What do you need in order to drive a vehicle that carries hazardous materials requiring placards?",
       "choices": [
         "Only a CDL for that class of vehicle",
         "A CDL with a hazardous materials endorsement",
-        "Written permission from the shipper only",
+        "Written permission from the shipper for each trip",
         "Nothing extra if the trip is short"
       ],
       "answerIndex": 1,
-      "explanation": "You must have a commercial driver licence with the hazardous materials endorsement before you drive any size of vehicle carrying hazardous materials that require placards.",
+      "explanation": "You must have a commercial driver's license with the hazardous materials endorsement before you drive any size of vehicle carrying hazardous materials that require placards.",
       "source": "CDL Manual section 2.24"
     },
     {
-      "id": "gk-0107",
+      "id": "gk-0109",
       "topicId": "cargo",
       "prompt": "You did not load the cargo yourself. Are you still responsible for it?",
       "choices": [
-        "No, the loader is responsible",
+        "No, the person who loaded it is fully responsible for it",
         "Only if it is hazardous",
-        "Yes. You must inspect it and make sure it is not overloaded and is properly balanced and secured",
+        "Yes, you must inspect it and know it is properly secured",
         "Only if the shipper asks you to check it"
       ],
       "answerIndex": 2,
-      "explanation": "Whether or not you load and secure the cargo yourself, you are responsible for inspecting it, recognising overloads and poorly balanced weight, and knowing it is properly secured.",
+      "explanation": "Whether or not you load and secure the cargo yourself, you are responsible for inspecting it, recognizing overloads and poorly balanced weight, and knowing it is properly secured.",
       "source": "CDL Manual section 3"
     },
     {
-      "id": "gk-0108",
+      "id": "gk-0110",
       "topicId": "cargo",
       "prompt": "After you start a trip, when should you first re-check the cargo and its securing devices?",
       "choices": [
@@ -1563,27 +1591,27 @@
       "source": "CDL Manual section 3.1"
     },
     {
-      "id": "gk-0109",
+      "id": "gk-0111",
       "topicId": "cargo",
       "prompt": "After the first check, how often should you re-check the cargo during a trip?",
       "choices": [
-        "Every 500 miles",
+        "Every 500 miles or once a day, whichever comes first",
         "Once a day",
         "Only at weigh stations",
         "Every 3 hours or 150 miles, and after every break"
       ],
       "answerIndex": 3,
-      "explanation": "Re-check the cargo and securing devices as often as necessary to keep the load secure. A good habit is after every break and every 3 hours or 150 miles.",
+      "explanation": "Re-check the cargo and securing devices as often as needed to keep the load secure: after you have driven for 3 hours or 150 miles, and after every break you take.",
       "source": "CDL Manual section 3.1"
     },
     {
-      "id": "gk-0110",
+      "id": "gk-0112",
       "topicId": "cargo",
       "prompt": "What does Gross Vehicle Weight (GVW) mean?",
       "choices": [
         "The weight of the cargo only",
         "The total weight of a single vehicle plus its load",
-        "The most weight the manufacturer allows",
+        "The most weight the manufacturer allows for the vehicle",
         "The weight carried by one axle"
       ],
       "answerIndex": 1,
@@ -1591,13 +1619,13 @@
       "source": "CDL Manual section 3.2"
     },
     {
-      "id": "gk-0111",
+      "id": "gk-0113",
       "topicId": "cargo",
       "prompt": "What is the Gross Vehicle Weight Rating (GVWR)?",
       "choices": [
-        "The actual weight of the vehicle as loaded today",
+        "The actual weight of the vehicle as it is loaded today on the scale",
         "The weight of the empty vehicle",
-        "The maximum GVW specified by the manufacturer for a single vehicle plus its load",
+        "The manufacturer's maximum GVW for the vehicle and its load",
         "The legal limit for a bridge"
       ],
       "answerIndex": 2,
@@ -1605,27 +1633,27 @@
       "source": "CDL Manual section 3.2"
     },
     {
-      "id": "gk-0112",
+      "id": "gk-0114",
       "topicId": "cargo",
-      "prompt": "Why is a load with a high centre of gravity dangerous?",
+      "prompt": "Why is a load with a high center of gravity dangerous?",
       "choices": [
         "It makes steering lighter",
-        "It wears the rear tires faster",
+        "It wears the rear tires out faster than normal",
         "It lengthens the stopping distance",
         "The vehicle is more likely to roll over"
       ],
       "answerIndex": 3,
-      "explanation": "A high centre of gravity, from cargo piled up high or heavy cargo placed on top, means you are more likely to tip over, especially in curves or if you swerve.",
+      "explanation": "A high center of gravity, from cargo piled up high or heavy cargo placed on top, means you are more likely to tip over, especially in curves or if you swerve.",
       "source": "CDL Manual section 3.2"
     },
     {
-      "id": "gk-0113",
+      "id": "gk-0115",
       "topicId": "cargo",
       "prompt": "How should the weight of a load be placed?",
       "choices": [
-        "As low as possible, with the heaviest parts underneath the lightest",
+        "As low as possible, heaviest parts under the lightest",
         "As high as possible",
-        "As far to the rear as possible",
+        "As far to the rear as possible, to keep weight off the steering axle",
         "All on one side, to make unloading easier"
       ],
       "answerIndex": 0,
@@ -1633,11 +1661,11 @@
       "source": "CDL Manual section 3.2"
     },
     {
-      "id": "gk-0114",
+      "id": "gk-0116",
       "topicId": "cargo",
       "prompt": "What happens if too little weight is carried on the front axle?",
       "choices": [
-        "The brakes overheat",
+        "The brakes on the rear axles overheat and fade quickly",
         "The engine uses more fuel",
         "The steering axle can be too light to steer safely",
         "The trailer lights stop working"
@@ -1647,7 +1675,21 @@
       "source": "CDL Manual section 3.2"
     },
     {
-      "id": "gk-0115",
+      "id": "gk-0117",
+      "topicId": "cargo",
+      "prompt": "What can happen if there is too much weight on the steering axle?",
+      "choices": [
+        "Hard steering, and damage to the steering axle and tires",
+        "The brakes on the trailer stop working",
+        "The trailer brakes lock",
+        "The vehicle becomes easier to steer at low speeds"
+      ],
+      "answerIndex": 0,
+      "explanation": "Too much weight on the steering axle can cause hard steering and can damage the steering axle and tires.",
+      "source": "CDL Manual section 3.2"
+    },
+    {
+      "id": "gk-0118",
       "topicId": "cargo",
       "prompt": "What is the least number of tie-downs you may use on any piece of flatbed cargo, however small it is?",
       "choices": [
@@ -1661,35 +1703,21 @@
       "source": "CDL Manual section 3.3"
     },
     {
-      "id": "gk-0116",
-      "topicId": "cargo",
-      "prompt": "How many tie-downs does a 20-foot load on a flatbed need, at a minimum?",
-      "choices": [
-        "One",
-        "Four",
-        "Two",
-        "Six"
-      ],
-      "answerIndex": 2,
-      "explanation": "The rule is at least one tie-down for each 10 feet of cargo, so a 20-foot load needs at least two.",
-      "source": "CDL Manual section 3.3"
-    },
-    {
-      "id": "gk-0117",
+      "id": "gk-0119",
       "topicId": "cargo",
       "prompt": "What is blocking used for?",
       "choices": [
         "To stop cargo getting wet",
         "To keep the cargo doors shut",
         "To make the load look tidy",
-        "To stop cargo sliding, by fitting snugly against its front, back or sides"
+        "To keep cargo from sliding"
       ],
       "answerIndex": 3,
       "explanation": "Blocking is used at the front, back or sides of a piece of cargo to keep it from sliding. Bracing goes from the upper part of the cargo to the floor or walls of the cargo compartment.",
       "source": "CDL Manual section 3.3"
     },
     {
-      "id": "gk-0118",
+      "id": "gk-0120",
       "topicId": "cargo",
       "prompt": "What is a front-end header board (a \"headache rack\") for?",
       "choices": [
@@ -1703,28 +1731,28 @@
       "source": "CDL Manual section 3.3"
     },
     {
-      "id": "gk-0119",
+      "id": "gk-0121",
       "topicId": "cargo",
       "prompt": "What are the two basic reasons for covering cargo?",
       "choices": [
-        "To hide it and to reduce its weight",
-        "To keep it warm and to keep it dry",
-        "To protect people from spilled cargo and to protect the cargo from the weather",
-        "To reduce wind noise and to save fuel"
+        "To hide it from view and to reduce its weight",
+        "To make the load look tidy and to advertise the carrier",
+        "To protect people from spills and the cargo from weather",
+        "To reduce wind noise and to save fuel on the highway"
       ],
       "answerIndex": 2,
       "explanation": "Cargo is covered to protect people from spilled cargo and to protect the cargo from the weather. Check covers in your mirrors from time to time while driving, because a flapping cover can tear loose.",
       "source": "CDL Manual section 3.3"
     },
     {
-      "id": "gk-0120",
+      "id": "gk-0122",
       "topicId": "cargo",
       "prompt": "You are hauling a sealed container that you are not able to inspect. What must you still do?",
       "choices": [
         "Break the seal and check inside",
-        "Check that you do not exceed gross weight and axle weight limits",
+        "Check you do not exceed gross and axle weight limits",
         "Nothing at all",
-        "Drive 20 mph under the speed limit"
+        "Drive at least 20 mph under the speed limit all the way"
       ],
       "answerIndex": 1,
       "explanation": "You cannot inspect sealed loads, but you should check that you do not exceed gross weight and axle weight limits.",

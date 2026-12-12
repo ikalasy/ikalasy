@@ -1,0 +1,178 @@
+{
+  "packId": "cdl-air-brakes",
+  "exam": "cdl",
+  "title": "Air Brakes",
+  "description": "Fixture pack: how air brake systems work, how to inspect them and how to use them.",
+  "version": 1,
+  "free": false,
+  "passMark": 0.8,
+  "examQuestionCount": 6,
+  "topics": [
+    {
+      "id": "air-brake-parts",
+      "title": "Air brake system parts"
+    },
+    {
+      "id": "air-brake-inspection",
+      "title": "Inspecting air brakes"
+    },
+    {
+      "id": "using-air-brakes",
+      "title": "Using air brakes"
+    }
+  ],
+  "questions": [
+    {
+      "id": "ab-fx-0001",
+      "topicId": "air-brake-parts",
+      "prompt": "At about what pressure does the air compressor governor normally stop the compressor from pumping (cut-out)?",
+      "choices": [
+        "About 60 psi",
+        "About 20 psi",
+        "About 125 psi",
+        "About 200 psi"
+      ],
+      "answerIndex": 2,
+      "explanation": "The governor stops the compressor when tank pressure reaches the cut-out level, around 125 psi, and starts it again at cut-in, around 100 psi.",
+      "source": "CDL Manual section 5.1"
+    },
+    {
+      "id": "ab-fx-0002",
+      "topicId": "air-brake-parts",
+      "prompt": "Why should air tanks be drained?",
+      "choices": [
+        "To remove water and compressor oil that collect in them",
+        "To lower the pressure before every stop",
+        "To test the low pressure warning",
+        "To cool the brake drums"
+      ],
+      "answerIndex": 0,
+      "explanation": "Water and oil in the air tanks can freeze in cold weather and cause brake failure. Drain them fully, at least at the end of each day unless they drain automatically.",
+      "source": "CDL Manual section 5.1"
+    },
+    {
+      "id": "ab-fx-0003",
+      "topicId": "air-brake-parts",
+      "prompt": "The safety relief valve protects the air tank from too much pressure. At about what pressure is it usually set to open?",
+      "choices": [
+        "60 psi",
+        "100 psi",
+        "300 psi",
+        "150 psi"
+      ],
+      "answerIndex": 3,
+      "explanation": "The safety valve is usually set to open at 150 psi. If it releases air, something is wrong and should be fixed by a mechanic.",
+      "source": "CDL Manual section 5.1"
+    },
+    {
+      "id": "ab-fx-0004",
+      "topicId": "air-brake-parts",
+      "prompt": "What is a dual air brake system?",
+      "choices": [
+        "A system that uses both air and hydraulic fluid",
+        "Two separate air brake systems that share one set of brake controls",
+        "A system with two compressors that run at the same time"
+      ],
+      "answerIndex": 1,
+      "explanation": "A dual system has two separate air systems, usually a primary and a secondary, each with its own tanks and hoses. If one fails, the other can still brake some wheels.",
+      "source": "CDL Manual section 5.2"
+    },
+    {
+      "id": "ab-fx-0005",
+      "topicId": "air-brake-inspection",
+      "prompt": "The low air pressure warning must come on before tank pressure falls below:",
+      "choices": [
+        "100 psi",
+        "60 psi",
+        "20 psi",
+        "120 psi"
+      ],
+      "answerIndex": 1,
+      "explanation": "A low air pressure warning signal must turn on before pressure in the tanks falls below 60 psi (or half the governor cut-out pressure on older vehicles).",
+      "source": "CDL Manual section 5.3"
+    },
+    {
+      "id": "ab-fx-0006",
+      "topicId": "air-brake-inspection",
+      "prompt": "On a tractor-trailer or single vehicle, the spring brakes should come on automatically when air pressure falls to:",
+      "choices": [
+        "Between 90 and 100 psi",
+        "Exactly 0 psi",
+        "Between 60 and 80 psi",
+        "Between 20 and 45 psi"
+      ],
+      "answerIndex": 3,
+      "explanation": "As air pressure drops, the parking brake knob should pop out and the spring brakes should apply somewhere between 20 and 45 psi.",
+      "source": "CDL Manual section 5.3"
+    },
+    {
+      "id": "ab-fx-0007",
+      "topicId": "air-brake-inspection",
+      "prompt": "With the engine off and the brakes released, what is the most air pressure a single vehicle should lose in one minute?",
+      "choices": [
+        "Less than 2 psi",
+        "Less than 10 psi",
+        "Less than 5 psi",
+        "Any amount, as long as the warning light stays off"
+      ],
+      "answerIndex": 0,
+      "explanation": "After the initial drop, a single vehicle should lose less than 2 psi per minute with brakes released; a combination vehicle less than 3 psi.",
+      "source": "CDL Manual section 5.3"
+    },
+    {
+      "id": "ab-fx-0008",
+      "topicId": "air-brake-inspection",
+      "prompt": "With the engine at operating rpm, how quickly should a dual air system build pressure from 85 to 100 psi?",
+      "choices": [
+        "Within 5 minutes",
+        "Within 2 seconds",
+        "Within 45 seconds"
+      ],
+      "answerIndex": 2,
+      "explanation": "A dual air system should build from 85 to 100 psi within 45 seconds. Slow build-up can point to a compressor or leak problem.",
+      "source": "CDL Manual section 5.3"
+    },
+    {
+      "id": "ab-fx-0009",
+      "topicId": "air-brake-inspection",
+      "prompt": "With the engine off and the parking brakes released, you pull hard on each slack adjuster you can reach. What is a sign the brake needs adjustment?",
+      "choices": [
+        "It does not move at all",
+        "It feels cold to the touch",
+        "It moves more than about one inch where the push rod attaches",
+        "It squeaks slightly"
+      ],
+      "answerIndex": 2,
+      "explanation": "A slack adjuster that moves more than about one inch by hand probably needs adjustment. Out-of-adjustment brakes are a common inspection problem.",
+      "source": "CDL Manual section 5.3"
+    },
+    {
+      "id": "ab-fx-0010",
+      "topicId": "using-air-brakes",
+      "prompt": "Why does it take longer to stop a vehicle with air brakes than one with hydraulic brakes?",
+      "choices": [
+        "Air takes time to flow through the lines to the brakes after you press the pedal",
+        "Air brakes are weaker than hydraulic brakes",
+        "Air brakes only work on the rear wheels",
+        "The driver must pump the pedal first"
+      ],
+      "answerIndex": 0,
+      "explanation": "Brake lag of about half a second adds distance to your stop. At 55 mph that can add about 32 feet.",
+      "source": "CDL Manual section 5.4"
+    },
+    {
+      "id": "ab-fx-0011",
+      "topicId": "using-air-brakes",
+      "prompt": "When should you avoid setting the parking brakes?",
+      "choices": [
+        "Whenever the engine is off",
+        "On any level surface",
+        "After every trip",
+        "When the brakes are very hot, or when they are wet in freezing temperatures"
+      ],
+      "answerIndex": 3,
+      "explanation": "Hot brakes can be damaged by the parking brakes, and wet brakes can freeze in cold weather. Use wheel chocks to hold the vehicle instead.",
+      "source": "CDL Manual section 5.4"
+    }
+  ]
+}

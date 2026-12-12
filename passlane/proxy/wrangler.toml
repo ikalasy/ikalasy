@@ -1,0 +1,16 @@
+# PassLane AI explanation proxy. No secrets in this file.
+# Secrets are set with:  wrangler secret put ANTHROPIC_API_KEY
+#                        wrangler secret put REVENUECAT_SECRET_KEY
+name = "passlane-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+DAILY_QUOTA = "20"
+CLAUDE_MODEL = "claude-haiku-5-5"
+# ALLOWED_ORIGIN = "https://preview.example.com"   # optional; defaults to "*" (credentials never allowed)
+
+[[kv_namespaces]]
+binding = "PASSLANE_KV"
+# PLACEHOLDER: replace with the id printed by `wrangler kv namespace create PASSLANE_KV`
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
