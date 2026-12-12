@@ -33,5 +33,19 @@
     "description": "Safe bus driving for passenger carriers: inspections, loading, hazardous materials limits, railroad crossings and drawbridges, and practices to avoid.",
     "free": false,
     "questionCount": 42
+  },
+  {
+    "packId": "cdl-tanker-vehicles",
+    "title": "Tanker Vehicles",
+    "description": "Inspecting and driving tank vehicles that carry liquids or gases, including surge, baffles and bulkheads, outage and rollover risk.",
+    "free": false,
+    "questionCount": 41
+  },
+  {
+    "packId": "cdl-doubles-triples",
+    "title": "Doubles and Triples",
+    "description": "Pulling, coupling, uncoupling and inspecting double and triple trailers, including converter dollies and the air brake check.",
+    "free": false,
+    "questionCount": 41
   }
 ]

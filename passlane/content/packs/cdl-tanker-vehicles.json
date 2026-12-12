@@ -1,0 +1,604 @@
+{
+  "packId": "cdl-tanker-vehicles",
+  "exam": "cdl",
+  "title": "Tanker Vehicles",
+  "description": "Inspecting and driving tank vehicles that carry liquids or gases, including surge, baffles and bulkheads, outage and rollover risk.",
+  "version": 1,
+  "free": false,
+  "passMark": 0.8,
+  "examQuestionCount": 20,
+  "topics": [
+    {
+      "id": "tank-inspection",
+      "title": "Inspecting tank vehicles"
+    },
+    {
+      "id": "tank-handling",
+      "title": "How tank vehicles handle"
+    },
+    {
+      "id": "loading-outage",
+      "title": "Outage and how much to load"
+    },
+    {
+      "id": "tank-driving",
+      "title": "Safe driving rules for tankers"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tv-0001",
+      "topicId": "tank-inspection",
+      "prompt": "You need the tank vehicle endorsement to drive a vehicle that carries liquids or gases in tanks with what total rated capacity?",
+      "choices": [
+        "100 gallons or more",
+        "500 gallons or more",
+        "1,000 gallons or more",
+        "5,000 gallons or more"
+      ],
+      "answerIndex": 2,
+      "explanation": "The tank vehicle endorsement is needed for vehicles that haul liquids or gases in tanks with an aggregate rated capacity of 1,000 gallons or more, where each tank holds more than 119 gallons.",
+      "source": "CDL Manual section 8"
+    },
+    {
+      "id": "tv-0002",
+      "topicId": "tank-inspection",
+      "prompt": "For the tank vehicle endorsement, does the tank have to be permanently attached to the vehicle?",
+      "choices": [
+        "Yes, portable tanks never count",
+        "Only if the tank carries hazardous materials",
+        "No, it applies whether the tank is permanently or temporarily attached",
+        "Only if the tank is over 5,000 gallons"
+      ],
+      "answerIndex": 2,
+      "explanation": "The endorsement covers vehicles designed to carry liquid or gaseous materials in a tank that is either permanently or temporarily attached to the vehicle or chassis.",
+      "source": "CDL Manual section 8"
+    },
+    {
+      "id": "tv-0003",
+      "topicId": "tank-inspection",
+      "prompt": "What is the most important thing to check for when you inspect a tank vehicle?",
+      "choices": [
+        "Leaks",
+        "The colour of the tank",
+        "The brand of the tires",
+        "The height of the tank"
+      ],
+      "answerIndex": 0,
+      "explanation": "Leaks are the most important item to check. Look under and around the vehicle for signs of any leaking.",
+      "source": "CDL Manual section 8.1"
+    },
+    {
+      "id": "tv-0004",
+      "topicId": "tank-inspection",
+      "prompt": "You find that a tank is leaking slightly. May you carry liquid in it?",
+      "choices": [
+        "Yes, if you drive slowly",
+        "No, do not carry liquids or gases in a leaking tank",
+        "Yes, if the leak is at the top of the tank",
+        "Yes, if you top it up at each stop"
+      ],
+      "answerIndex": 1,
+      "explanation": "Do not carry liquids or gases in a leaking tank. Check the tank body or shell for dents or leaks before every trip.",
+      "source": "CDL Manual section 8.1"
+    },
+    {
+      "id": "tv-0005",
+      "topicId": "tank-inspection",
+      "prompt": "What should you check about the intake, discharge and cut-off valves?",
+      "choices": [
+        "Only that they are not rusty",
+        "That they are all open at all times",
+        "That they are painted the right colour",
+        "That they are in the correct position before loading, unloading or moving the vehicle"
+      ],
+      "answerIndex": 3,
+      "explanation": "Make sure the intake, discharge and cut-off valves are in the correct position before you load, unload or move the vehicle.",
+      "source": "CDL Manual section 8.1"
+    },
+    {
+      "id": "tv-0006",
+      "topicId": "tank-inspection",
+      "prompt": "What should you check on the manhole covers of a tank?",
+      "choices": [
+        "That they are unlocked so the tank can breathe",
+        "That they are open while driving",
+        "That they have gaskets and close correctly",
+        "That they are removed when the tank is empty"
+      ],
+      "answerIndex": 2,
+      "explanation": "Make sure the manhole covers have gaskets and close correctly.",
+      "source": "CDL Manual section 8.1"
+    },
+    {
+      "id": "tv-0007",
+      "topicId": "tank-inspection",
+      "prompt": "What should you check on the tank vents?",
+      "choices": [
+        "That they are sealed shut",
+        "That they are clear, so they work correctly",
+        "That they are pointed toward the cab",
+        "That they are covered with tape"
+      ],
+      "answerIndex": 1,
+      "explanation": "Keep the vents clear so they work correctly.",
+      "source": "CDL Manual section 8.1"
+    },
+    {
+      "id": "tv-0008",
+      "topicId": "tank-inspection",
+      "prompt": "Where should you look most carefully for leaks on the pipes, connections and hoses of a tank vehicle?",
+      "choices": [
+        "At the middle of each hose",
+        "On the tank roof only",
+        "Inside the cab",
+        "Around the joints"
+      ],
+      "answerIndex": 3,
+      "explanation": "Check the pipes, connections and hoses for leaks, especially around the joints.",
+      "source": "CDL Manual section 8.1"
+    },
+    {
+      "id": "tv-0009",
+      "topicId": "tank-inspection",
+      "prompt": "Which of these is special-purpose equipment you should check if a tank vehicle has it?",
+      "choices": [
+        "A radio aerial",
+        "The sleeper berth curtains",
+        "The cab air freshener",
+        "Grounding and bonding cables, vapor recovery kits and emergency shut-off systems"
+      ],
+      "answerIndex": 3,
+      "explanation": "If the vehicle has special-purpose equipment such as vapor recovery kits, grounding and bonding cables, emergency shut-off systems or a built-in fire extinguisher, make sure it works.",
+      "source": "CDL Manual section 8.1"
+    },
+    {
+      "id": "tv-0010",
+      "topicId": "tank-inspection",
+      "prompt": "May you drive a tank vehicle with a valve or manhole cover open?",
+      "choices": [
+        "No, never",
+        "Yes, if the tank is empty",
+        "Yes, for short distances",
+        "Yes, if you drive slowly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Never drive a tank vehicle with open valves or manhole covers.",
+      "source": "CDL Manual section 8.1"
+    },
+    {
+      "id": "tv-0011",
+      "topicId": "tank-handling",
+      "prompt": "Why do tank vehicles roll over easily?",
+      "choices": [
+        "Their tires are narrower than other trucks'",
+        "They have weaker brakes",
+        "They are always shorter than other trucks",
+        "They have a high centre of gravity, because much of the load's weight is carried high off the road"
+      ],
+      "answerIndex": 3,
+      "explanation": "Much of the load in a tank vehicle is carried high up off the road, which makes the vehicle top-heavy and easy to roll over. Liquid tankers are especially easy to roll over.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0012",
+      "topicId": "tank-handling",
+      "prompt": "Which of these vehicles is especially easy to roll over?",
+      "choices": [
+        "A liquid tanker",
+        "A lowboy carrying a low, heavy machine",
+        "A flatbed loaded with a single layer of steel plates",
+        "A van loaded with light boxes on the floor only"
+      ],
+      "answerIndex": 0,
+      "explanation": "Tank vehicles are top-heavy because their load is carried high off the road, and liquid tankers are especially easy to roll over.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0013",
+      "topicId": "tank-handling",
+      "prompt": "What have tests shown about tankers and posted speeds for curves?",
+      "choices": [
+        "Tankers can turn over at the speed limits posted for curves",
+        "Tankers can safely take curves 10 mph above the posted speed",
+        "Posted curve speeds are set for tankers",
+        "Curve speeds do not matter for tankers"
+      ],
+      "answerIndex": 0,
+      "explanation": "Tests have shown that tankers can turn over at the speed limits posted for curves. Take highway curves and ramp curves well below the posted speed.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0014",
+      "topicId": "tank-handling",
+      "prompt": "What is liquid surge?",
+      "choices": [
+        "Liquid boiling in a hot tank",
+        "Liquid leaking out of the vents",
+        "Movement of the liquid in a partly filled tank",
+        "Pressure building up in a full tank"
+      ],
+      "answerIndex": 2,
+      "explanation": "Liquid surge is the movement of the liquid in a partly filled tank. It can have bad effects on how the vehicle handles.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0015",
+      "topicId": "tank-handling",
+      "prompt": "When you come to a stop in a partly filled tanker, what does the surge of liquid do?",
+      "choices": [
+        "It has no effect on the vehicle",
+        "The wave hits the end of the tank and pushes the truck in the direction the wave is moving",
+        "It pulls the truck backward",
+        "It lifts the front wheels off the road"
+      ],
+      "answerIndex": 1,
+      "explanation": "When stopping, the liquid surges back and forth. When the wave hits the end of the tank it tends to push the truck in the direction the wave is moving.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0016",
+      "topicId": "tank-handling",
+      "prompt": "You have stopped a partly loaded tanker on ice at an intersection. What can liquid surge do?",
+      "choices": [
+        "Nothing, once the truck has stopped",
+        "Shove the stopped truck out into the intersection",
+        "Make the tank leak",
+        "Lock the brakes"
+      ],
+      "answerIndex": 1,
+      "explanation": "On a slippery surface such as ice, the wave of liquid can shove a stopped truck out into an intersection.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0017",
+      "topicId": "tank-handling",
+      "prompt": "What are bulkheads in a liquid tank?",
+      "choices": [
+        "Walls that divide the tank into several smaller tanks",
+        "Vents on the top of the tank",
+        "Ladders to the manhole covers",
+        "Valves for loading and unloading"
+      ],
+      "answerIndex": 0,
+      "explanation": "Some liquid tanks are divided into several smaller tanks by bulkheads.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0018",
+      "topicId": "tank-handling",
+      "prompt": "When loading and unloading a tank divided by bulkheads, what must you pay attention to?",
+      "choices": [
+        "Weight distribution, so there is not too much weight on the front or rear of the vehicle",
+        "The colour of each compartment",
+        "Filling the rear compartment first every time",
+        "Keeping every compartment completely full"
+      ],
+      "answerIndex": 0,
+      "explanation": "When loading and unloading the smaller tanks, pay attention to weight distribution. Do not put too much weight on the front or rear of the vehicle.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0019",
+      "topicId": "tank-handling",
+      "prompt": "What are baffles in a liquid tank?",
+      "choices": [
+        "Solid walls with no openings",
+        "Floating covers on the liquid",
+        "Heating coils",
+        "Bulkheads with holes in them that let the liquid flow through"
+      ],
+      "answerIndex": 3,
+      "explanation": "Baffled tanks have bulkheads in them with holes that let the liquid flow through. The baffles help control forward and backward surge.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0020",
+      "topicId": "tank-handling",
+      "prompt": "Which movement of the liquid do baffles help to control?",
+      "choices": [
+        "Leaks through the vents",
+        "Side-to-side surge only",
+        "Expansion of the liquid as it warms",
+        "Forward and backward surge"
+      ],
+      "answerIndex": 3,
+      "explanation": "The holes in the baffles slow the liquid as it moves, which helps control forward and backward surge. Side-to-side surge can still occur.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0021",
+      "topicId": "tank-handling",
+      "prompt": "Which kind of surge can still happen in a baffled tank?",
+      "choices": [
+        "Forward surge only",
+        "Backward surge only",
+        "Side-to-side surge, which can cause a rollover",
+        "None at all"
+      ],
+      "answerIndex": 2,
+      "explanation": "Baffles help control forward and backward surge, but side-to-side surge can still occur, and it can cause a rollover.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0022",
+      "topicId": "tank-handling",
+      "prompt": "What is a \"smooth bore\" tank?",
+      "choices": [
+        "A tank with extra baffles",
+        "A tank with a polished outside",
+        "A tank with nothing inside it to slow the flow of the liquid",
+        "A tank with no manhole covers"
+      ],
+      "answerIndex": 2,
+      "explanation": "A smooth bore, or unbaffled, tank has nothing inside to slow down the flow of the liquid, so forward-and-back surge is very strong.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0023",
+      "topicId": "tank-handling",
+      "prompt": "Which products are usually carried in unbaffled tanks?",
+      "choices": [
+        "Gasoline",
+        "Food products such as milk",
+        "Acids",
+        "Compressed gases"
+      ],
+      "answerIndex": 1,
+      "explanation": "Unbaffled tanks are usually those that carry food products such as milk.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0024",
+      "topicId": "tank-handling",
+      "prompt": "Why do tanks that carry food products usually have no baffles?",
+      "choices": [
+        "Baffles would make the tank too heavy",
+        "Food products do not surge",
+        "Sanitation rules forbid them because baffles make the tank hard to clean",
+        "Baffles would change the taste of the food"
+      ],
+      "answerIndex": 2,
+      "explanation": "Sanitation regulations forbid baffles in these tanks because of the difficulty of cleaning the inside of the tank.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0025",
+      "topicId": "tank-handling",
+      "prompt": "How should you drive a smooth bore tank?",
+      "choices": [
+        "The same as any other truck",
+        "Slowly and carefully, especially when starting and stopping",
+        "Quickly, to keep the liquid moving in one direction",
+        "With the tank as close to empty as possible"
+      ],
+      "answerIndex": 1,
+      "explanation": "Forward-and-back surge is very strong in a smooth bore tank. Be extremely cautious, slow and careful, especially when starting and stopping.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0026",
+      "topicId": "loading-outage",
+      "prompt": "What is \"outage\"?",
+      "choices": [
+        "The room left in a tank for the liquid to expand",
+        "The time a tank is out of service for repair",
+        "The amount of liquid lost through the vents",
+        "The weight of an empty tank"
+      ],
+      "answerIndex": 0,
+      "explanation": "Never load a cargo tank totally full. Liquids expand as they warm, and the room you must leave for this is called outage.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0027",
+      "topicId": "loading-outage",
+      "prompt": "Why do different loads need different amounts of outage?",
+      "choices": [
+        "Because tanks come in different colours",
+        "Because some drivers prefer fuller tanks",
+        "Because outage depends only on the length of the trip",
+        "Because different liquids expand by different amounts"
+      ],
+      "answerIndex": 3,
+      "explanation": "Different liquids expand by different amounts as they warm, so they need different amounts of outage. You must know the outage requirement when hauling bulk liquids.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0028",
+      "topicId": "loading-outage",
+      "prompt": "Why might you only partly fill a tank with a dense liquid, such as some acids?",
+      "choices": [
+        "Because a full tank of dense liquid may be over the legal weight limits",
+        "To save loading time",
+        "Because dense liquids expand more",
+        "To reduce surge"
+      ],
+      "answerIndex": 0,
+      "explanation": "A full tank of a dense liquid may exceed legal weight limits, so you may often only partly fill tanks with heavy liquids.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0029",
+      "topicId": "loading-outage",
+      "prompt": "Which three things decide how much liquid you can load into a tank?",
+      "choices": [
+        "The price of the liquid, the size of the tires and the trailer length",
+        "The colour of the liquid, the time of day and the route",
+        "The tank's age, the driver's experience and the weather",
+        "How much the liquid will expand in transit, the weight of the liquid, and legal weight limits"
+      ],
+      "answerIndex": 3,
+      "explanation": "The amount of liquid to load depends on how much it will expand in transit, its weight, and the legal weight limits.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0030",
+      "topicId": "loading-outage",
+      "prompt": "Should a cargo tank ever be loaded completely full?",
+      "choices": [
+        "Yes, it reduces surge",
+        "No, room must always be left for the liquid to expand",
+        "Yes, if the liquid is cold",
+        "Yes, on short trips"
+      ],
+      "answerIndex": 1,
+      "explanation": "Never load a cargo tank totally full. Liquids expand as they warm, and you must leave room for the expanding liquid.",
+      "source": "CDL Manual section 8.2"
+    },
+    {
+      "id": "tv-0031",
+      "topicId": "tank-driving",
+      "prompt": "Because of their high centre of gravity and liquid surge, how should tank vehicles be driven?",
+      "choices": [
+        "Smoothly: start, slow down and stop very smoothly, and make smooth turns and lane changes",
+        "With quick, firm movements so the liquid cannot build up",
+        "Always in the left lane",
+        "At the posted speed in all conditions"
+      ],
+      "answerIndex": 0,
+      "explanation": "Because of the high centre of gravity and the surge of liquid, start, slow down and stop very smoothly, and make smooth turns and lane changes.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0032",
+      "topicId": "tank-driving",
+      "prompt": "How should you use the brakes to control surge when you stop a tanker?",
+      "choices": [
+        "Pump the brakes quickly",
+        "Release the brakes just before the vehicle stops",
+        "Brake hard at the last moment",
+        "Keep a steady pressure on the brakes and do not release them too soon"
+      ],
+      "answerIndex": 3,
+      "explanation": "To control surge, keep a steady pressure on the brakes. Do not release them too soon when coming to a stop.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0033",
+      "topicId": "tank-driving",
+      "prompt": "What should you do about braking distance and following distance in a tanker?",
+      "choices": [
+        "Brake later and follow more closely",
+        "Use only the trailer brakes",
+        "Brake far ahead of a stop and increase your following distance",
+        "Keep the same following distance as in a car"
+      ],
+      "answerIndex": 2,
+      "explanation": "Brake far ahead of a stop and increase your following distance, so you can stop smoothly and control surge.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0034",
+      "topicId": "tank-driving",
+      "prompt": "You must stop a tanker quickly to avoid a crash. How should you brake?",
+      "choices": [
+        "Lock the wheels and hold them locked",
+        "Use the parking brake",
+        "Use controlled braking or stab braking",
+        "Pump the brakes lightly while steering hard"
+      ],
+      "answerIndex": 2,
+      "explanation": "If you must make a quick stop to avoid a crash, use controlled or stab braking. Remember that steering quickly while braking may roll the vehicle over.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0035",
+      "topicId": "tank-driving",
+      "prompt": "What can happen if you steer quickly while braking in a tank vehicle?",
+      "choices": [
+        "The liquid will settle",
+        "The vehicle may roll over",
+        "The tank vents will close",
+        "The brakes will release"
+      ],
+      "answerIndex": 1,
+      "explanation": "Steering quickly while braking can roll a tank vehicle over because of its high centre of gravity and the surge of liquid.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0036",
+      "topicId": "tank-driving",
+      "prompt": "How should you drive a tank vehicle through a curve?",
+      "choices": [
+        "Speed up before the curve so you can coast through it",
+        "Brake firmly in the middle of the curve",
+        "Enter at the posted speed and coast through",
+        "Slow down before the curve, then accelerate slightly through it"
+      ],
+      "answerIndex": 3,
+      "explanation": "Slow down before curves, then accelerate slightly through the curve. The posted speed for a curve may be too fast for a tank vehicle.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0037",
+      "topicId": "tank-driving",
+      "prompt": "How do wet roads affect the stopping distance of a tank vehicle?",
+      "choices": [
+        "They make no difference",
+        "They add about 10 percent",
+        "They can double the normal stopping distance",
+        "They shorten it, because the tires cool down"
+      ],
+      "answerIndex": 2,
+      "explanation": "Keep in mind how much space you need to stop. Wet roads double the normal stopping distance.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0038",
+      "topicId": "tank-driving",
+      "prompt": "How does an empty tank vehicle compare with a full one for stopping?",
+      "choices": [
+        "It may take longer to stop",
+        "It always stops in half the distance",
+        "It stops in exactly the same distance",
+        "It cannot skid"
+      ],
+      "answerIndex": 0,
+      "explanation": "Empty tank vehicles may take longer to stop than full ones.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0039",
+      "topicId": "tank-driving",
+      "prompt": "What can happen on a tank trailer if the drive wheels or trailer wheels begin to skid?",
+      "choices": [
+        "The tank will leak",
+        "The vehicle may jackknife",
+        "The surge will stop",
+        "Nothing, as long as you keep braking"
+      ],
+      "answerIndex": 1,
+      "explanation": "Do not over-steer, over-accelerate or over-brake, or the vehicle may skid. On tank trailers, if the drive wheels or trailer wheels begin to skid, the vehicle may jackknife.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0040",
+      "topicId": "tank-driving",
+      "prompt": "Which three driving errors can cause a tank vehicle to skid?",
+      "choices": [
+        "Over-steering, over-accelerating and over-braking",
+        "Signaling, checking mirrors and using low beams",
+        "Using the retarder, the horn and the clutch",
+        "Driving slowly, braking early and steering smoothly"
+      ],
+      "answerIndex": 0,
+      "explanation": "Do not over-steer, over-accelerate or over-brake. Any of these can cause a skid, and with a tank trailer a skid can lead to a jackknife.",
+      "source": "CDL Manual section 8.3"
+    },
+    {
+      "id": "tv-0041",
+      "topicId": "tank-driving",
+      "prompt": "Your tank vehicle starts to skid. What must you do?",
+      "choices": [
+        "Brake harder to stop the slide",
+        "Steer as far as you can in one direction",
+        "Take action to restore the tires' grip on the road",
+        "Accelerate hard"
+      ],
+      "answerIndex": 2,
+      "explanation": "When any vehicle starts to skid, you must take action to restore the tires' grip on the road, for example by releasing the brake or the accelerator.",
+      "source": "CDL Manual section 8.3"
+    }
+  ]
+}

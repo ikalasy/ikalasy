@@ -67,7 +67,7 @@ export const ResultCard = forwardRef<HostInstance, ResultCardProps>(function Res
         </View>
         <View style={styles.bottomRow}>
           <Text variant="heading" color={colors.onDark}>{APP_NAME}</Text>
-          <Text variant="small" color={colors.onDark} style={{ flex: 1, textAlign: 'right' }} numberOfLines={1}>{displayLink(APP_LINK)}</Text>
+          <Text variant="small" color={colors.onDark}>{displayLink(APP_LINK)}</Text>
         </View>
       </View>
     </View>
@@ -84,5 +84,5 @@ const styles = StyleSheet.create({
   mile: { backgroundColor: colors.onDark, borderRadius: radius.sm, paddingHorizontal: space.md, paddingVertical: space.xs, alignItems: 'center' },
   dashes: { flexDirection: 'row', gap: 8 },
   dash: { flex: 1, height: 4, backgroundColor: colors.lane },
-  bottomRow: { flexDirection: 'row', alignItems: 'center', gap: space.md },
+  bottomRow: { gap: 2 },
 });

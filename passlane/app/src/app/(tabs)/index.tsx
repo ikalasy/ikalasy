@@ -78,7 +78,7 @@ export default function TodayScreen() {
         <Text variant="small" color={colors.muted}>
           {goalMet
             ? 'Goal met for today. Another session is extra practice.'
-            : `About ${Math.max(1, Math.round(data.goal * 0.25))} minutes with an explanation after every answer.`}
+            : `About ${plural(Math.max(1, Math.round(data.goal * 0.25)), 'minute', 'minutes')} with an explanation after every answer.`}
           {data.due > 0 ? ` ${plural(data.due, 'review is', 'reviews are')} due today.` : ''}
         </Text>
         <Button label="Start today's session" icon="arrow" testID="start-daily" onPress={() => router.push(sessionHref('daily'))} />

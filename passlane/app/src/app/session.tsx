@@ -62,7 +62,7 @@ function buildPlan(a: {
     case 'review': {
       const study = studyPacks({ packs, selectedPackIds: packs.map((p) => p.packId), isPlus });
       const questions = buildReviewSession({ packs: study, cards: progress.cards, size: REVIEW_SIZE });
-      return { kind: 'ok', questions, pack: freePack, title: 'Missed questions', timeLimit: null };
+      return { kind: 'ok', questions, pack: freePack, title: modeTitle('review'), timeLimit: null };
     }
     case 'topic': {
       const topic = pack!.topics.find((t) => t.id === a.topicId);
@@ -245,7 +245,7 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
           <Button label="Quit" variant="ghost" onDark compact testID="session-quit" accessibilityLabel="Quit session" onPress={() => setConfirmQuit(true)} />
           <View style={{ flex: 1, alignItems: 'center' }}>
             <Text variant="label" color={colors.onDarkMuted} numberOfLines={1}>{modeTitle(mode)}</Text>
-            <Text variant="small" color={colors.onDark} numberOfLines={1}>{plan.title}</Text>
+            {plan.title !== modeTitle(mode) ? <Text variant="small" color={colors.onDark} numberOfLines={1}>{plan.title}</Text> : null}
           </View>
           <View style={styles.counter} accessible accessibilityLabel={`Question ${index + 1} of ${questions.length}`}>
             <Text variant="label" color={colors.lane} style={{ letterSpacing: 0.5 }}>{`${index + 1}/${questions.length}`}</Text>

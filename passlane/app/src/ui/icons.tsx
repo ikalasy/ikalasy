@@ -15,8 +15,8 @@ export function Icon(props: { name: IconName; size?: number; color?: string; str
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false} importantForAccessibility="no-hide-descendants" aria-hidden>
       {name === 'road' ? (<>
-        <Path d="M7 21 L10 3" {...p} /><Path d="M17 21 L14 3" {...p} />
-        <Line x1="12" y1="5" x2="12" y2="8" {...p} /><Line x1="12" y1="11" x2="12" y2="14" {...p} /><Line x1="12" y1="17" x2="12" y2="20" {...p} />
+        <Path d="M4 21 L9 3" {...p} /><Path d="M20 21 L15 3" {...p} />
+        <Line x1="12" y1="4" x2="12" y2="7" {...p} /><Line x1="12" y1="10.5" x2="12" y2="13.5" {...p} /><Line x1="12" y1="17" x2="12" y2="21" {...p} />
       </>) : null}
       {name === 'test' ? (<>
         <Rect x="5" y="3" width="14" height="18" rx="1.5" {...p} />
