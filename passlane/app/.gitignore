@@ -39,3 +39,10 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# build output and test artifacts
+build/
+*.aab
+*.apk
+coverage/
+e2e/artifacts/

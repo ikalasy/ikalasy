@@ -1,7 +1,7 @@
 {
-  "name": "app",
+  "name": "passlane-app",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
     "@expo-google-fonts/ibm-plex-mono": "^0.4.2",
@@ -37,10 +37,29 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "sync-packs": "node scripts/sync-packs.js",
+    "prestart": "node scripts/sync-packs.js",
     "start": "expo start",
     "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "preweb": "node scripts/sync-packs.js",
+    "web": "expo start --web",
+    "pretest": "node scripts/sync-packs.js",
+    "test": "jest",
+    "typecheck": "tsc --noEmit",
+    "lint": "expo lint",
+    "preexport:web": "node scripts/sync-packs.js",
+    "export:web": "expo export --platform web",
+    "e2e": "node e2e/run.js",
+    "build:aab": "node scripts/sync-packs.js && npx eas-cli@latest build --platform android --profile production"
   },
-  "private": true
+  "private": true,
+  "jest": {
+    "preset": "jest-expo",
+    "testMatch": [
+      "**/__tests__/**/*.test.ts?(x)"
+    ],
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    }
+  }
 }
