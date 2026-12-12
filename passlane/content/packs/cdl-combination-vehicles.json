@@ -41,7 +41,7 @@
         "About twenty times as likely"
       ],
       "answerIndex": 2,
-      "explanation": "Fully loaded rigs are about ten times more likely to roll over in a crash than empty rigs, because the load raises the centre of gravity.",
+      "explanation": "Fully loaded rigs are about ten times more likely to roll over in a crash than empty rigs, because the load raises the center of gravity.",
       "source": "CDL Manual section 6.1"
     },
     {
@@ -55,7 +55,7 @@
         "Loading the heaviest cargo on top of the load and braking hard in the middle of every curve"
       ],
       "answerIndex": 0,
-      "explanation": "Keeping the load low lowers the centre of gravity, and rollovers happen when you turn too fast. Drive slowly around corners and on on-ramps and off-ramps, and avoid quick lane changes when loaded.",
+      "explanation": "Keeping the load low lowers the center of gravity, and rollovers happen when you turn too fast. Drive slowly around corners and on on-ramps and off-ramps, and avoid quick lane changes when loaded.",
       "source": "CDL Manual section 6.1"
     },
     {
@@ -173,7 +173,7 @@
     {
       "id": "cv-0011",
       "topicId": "driving-combinations",
-      "prompt": "What is the earliest and best way to recognise a trailer skid?",
+      "prompt": "What is the earliest and best way to recognize a trailer skid?",
       "choices": [
         "By seeing it in your mirrors",
         "By a warning light on the dash",
@@ -181,7 +181,7 @@
         "By feeling the steering go light"
       ],
       "answerIndex": 0,
-      "explanation": "The earliest and best way to recognise that the trailer has started to skid is to see it in your mirrors. Check your mirrors whenever you brake hard.",
+      "explanation": "The earliest and best way to recognize that the trailer has started to skid is to see it in your mirrors. Check your mirrors whenever you brake hard.",
       "source": "CDL Manual section 6.1"
     },
     {
@@ -383,7 +383,7 @@
     {
       "id": "cv-0026",
       "topicId": "trailer-air-brakes",
-      "prompt": "What colours are often used to tell the trailer air lines apart?",
+      "prompt": "What colors are often used to tell the trailer air lines apart?",
       "choices": [
         "Red for the emergency (supply) line and blue for the service line",
         "Blue for the emergency line and red for the service line",
@@ -611,7 +611,7 @@
       "choices": [
         "Drive forward and watch the trailer in the mirror",
         "Shut the engine off, then apply and release the trailer brakes and listen for them working",
-        "Look at the colour of the lines only",
+        "Look at the color of the lines only",
         "Pull the landing gear crank"
       ],
       "answerIndex": 1,

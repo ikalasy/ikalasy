@@ -60,7 +60,7 @@
       "prompt": "What is the most important thing to check for when you inspect a tank vehicle?",
       "choices": [
         "Leaks",
-        "The colour of the tank",
+        "The color of the tank",
         "The brand of the tires",
         "The height of the tank"
       ],
@@ -89,7 +89,7 @@
       "choices": [
         "Only that they are not rusty",
         "That they are all open at all times",
-        "That they are painted the right colour",
+        "That they are painted the right color",
         "That they are in the correct position before loading, unloading or moving the vehicle"
       ],
       "answerIndex": 3,
@@ -143,7 +143,7 @@
       "topicId": "tank-inspection",
       "prompt": "Which of these is special-purpose equipment you should check if a tank vehicle has it?",
       "choices": [
-        "A radio aerial",
+        "A radio antenna",
         "The sleeper berth curtains",
         "The cab air freshener",
         "Grounding and bonding cables, vapor recovery kits and emergency shut-off systems"
@@ -270,7 +270,7 @@
       "prompt": "When loading and unloading a tank divided by bulkheads, what must you pay attention to?",
       "choices": [
         "Weight distribution, so there is not too much weight on the front or rear of the vehicle",
-        "The colour of each compartment",
+        "The color of each compartment",
         "Filling the rear compartment first every time",
         "Keeping every compartment completely full"
       ],
@@ -395,7 +395,7 @@
       "topicId": "loading-outage",
       "prompt": "Why do different loads need different amounts of outage?",
       "choices": [
-        "Because tanks come in different colours",
+        "Because tanks come in different colors",
         "Because some drivers prefer fuller tanks",
         "Because outage depends only on the length of the trip",
         "Because different liquids expand by different amounts"
@@ -424,7 +424,7 @@
       "prompt": "Which three things decide how much liquid you can load into a tank?",
       "choices": [
         "The price of the liquid, the size of the tires and the trailer length",
-        "The colour of the liquid, the time of day and the route",
+        "The color of the liquid, the time of day and the route",
         "The tank's age, the driver's experience and the weather",
         "How much the liquid will expand in transit, the weight of the liquid, and legal weight limits"
       ],
@@ -449,7 +449,7 @@
     {
       "id": "tv-0031",
       "topicId": "tank-driving",
-      "prompt": "Because of their high centre of gravity and liquid surge, how should tank vehicles be driven?",
+      "prompt": "Because of their high center of gravity and liquid surge, how should tank vehicles be driven?",
       "choices": [
         "Smoothly: start, slow down and stop very smoothly, and make smooth turns and lane changes",
         "With quick, firm movements so the liquid cannot build up",
@@ -457,7 +457,7 @@
         "At the posted speed in all conditions"
       ],
       "answerIndex": 0,
-      "explanation": "Because of the high centre of gravity and the surge of liquid, start, slow down and stop very smoothly, and make smooth turns and lane changes.",
+      "explanation": "Because of the high center of gravity and the surge of liquid, start, slow down and stop very smoothly, and make smooth turns and lane changes.",
       "source": "CDL Manual section 8.3"
     },
     {
@@ -513,7 +513,7 @@
         "The brakes will release"
       ],
       "answerIndex": 1,
-      "explanation": "Steering quickly while braking can roll a tank vehicle over because of its high centre of gravity and the surge of liquid.",
+      "explanation": "Steering quickly while braking can roll a tank vehicle over because of its high center of gravity and the surge of liquid.",
       "source": "CDL Manual section 8.3"
     },
     {

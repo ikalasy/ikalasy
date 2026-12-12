@@ -341,7 +341,7 @@ Q By about how much should you reduce your speed on a wet road?
 - By about 5 mph
 * By about one-third
 - By about three-quarters
-E Wet roads can double stopping distance. Reduce speed by about one-third on a wet road, for example from 55 mph to about 35 mph.
+E Wet roads can double stopping distance. Reduce your speed by about one-third on a wet road.
 S 2.6
 
 Q By how much should you reduce your speed on packed snow?

@@ -109,11 +109,11 @@ E The basic description gives the identification number, then the proper shippin
 S 9.3
 
 Q How can you tell which items on a shipping paper are hazardous materials when other cargo is listed too?
-* They are listed first, highlighted in a contrasting colour, or marked with an "X" or "RQ" in the hazardous materials column
+* They are listed first, highlighted in a contrasting color, or marked with an "X" or "RQ" in the hazardous materials column
 - They are written in pencil
 - They are listed on the back of the paper
 - They are listed at the bottom of the paper
-E Hazardous materials must stand out on a shipping paper: they are entered first, highlighted in a contrasting colour, or marked with an "X" (or "RQ") in the column headed "HM".
+E Hazardous materials must stand out on a shipping paper: they are entered first, highlighted in a contrasting color, or marked with an "X" (or "RQ") in the column headed "HM".
 S 9.3
 
 Q What do the letters "RQ" on a shipping paper or package mean?
@@ -332,8 +332,8 @@ Q What is a "safe haven"?
 - Any truck stop that has security lights and a guard on duty through the night
 - The shipper's loading dock
 * An approved place to leave vehicles loaded with explosives unattended
-- A police station car park
-E A safe haven is an area approved for parking unattended vehicles loaded with explosives. Safe havens are usually designated by local authorities.
+- A police station parking lot
+E A safe haven is an area approved for parking unattended vehicles loaded with explosives. Safe havens are approved by government authorities.
 S 9.6
 
 Q You break down while hauling a tank of flammable liquid. What should you use to warn traffic?
@@ -373,7 +373,7 @@ Q How close to a placarded vehicle carrying explosives, oxidizers or flammable m
 - Not within 10 feet
 - Not within 5 feet
 - Smoking is allowed if the doors are closed
-E Do not smoke, or carry a lit cigarette, cigar or pipe, within 25 feet of a placarded vehicle containing Class 1 explosives, Class 5 oxidizers or flammable materials in Classes 2, 3 or 4.
+E Do not smoke, or carry a lit cigarette, cigar or pipe, within 25 feet of a vehicle containing Class 1 explosives, Class 5 oxidizers, Class 3 flammable liquids, Division 2.1 flammable gas or Class 4 flammable solids.
 S 9.6
 
 Q What is the rule for refueling a placarded vehicle?
@@ -485,7 +485,7 @@ S 9.7
 Q What is CHEMTREC?
 - A government agency that issues placards
 - A private company that drivers must hire to clean up every spill they have
-- A database of driver licences
+- A database of driver licenses
 * A 24-hour center giving emergency crews information on chemical products
 E The Chemical Transportation Emergency Center (CHEMTREC) has a 24-hour toll-free line and gives emergency personnel technical information about the physical properties of hazardous products.
 S 9.7

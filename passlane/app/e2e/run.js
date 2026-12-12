@@ -1,0 +1,703 @@
+#!/usr/bin/env node
+/*
+ * End-to-end run of the web export with Playwright (Chromium, mobile viewport 412x915).
+ *
+ *   npm run export:web && npm run e2e
+ *   npm run e2e:proxy   (optional second phase: AI explain against a stubbed proxy)
+ *
+ * Drives the real flow with assertions and exits non-zero on the first failed assertion or on
+ * any uncaught page error / console error. Screenshots go to e2e/artifacts/ (git-ignored).
+ *
+ * Env:
+ *   E2E_DIST        web export to serve (default: dist)
+ *   E2E_PROXY_DIST  export built with EXPO_PUBLIC_PROXY_URL=https://proxy.e2e.test; when set,
+ *                   the proxy phase runs against it (npm run e2e:proxy sets it)
+ *   E2E_ONLY_PROXY  "1": skip the main flow and run only the proxy phase
+ *   E2E_HEADED      "1": show the browser
+ *
+ * Playwright is not an app dependency: it is resolved from the app, then from global installs.
+ */
+/* global __dirname */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const { startServer } = require('./serve');
+
+function loadPlaywright() {
+  const paths = [
+    __dirname,
+    ...(process.env.NODE_PATH || '').split(path.delimiter).filter(Boolean),
+    '/usr/lib/node_modules',
+    '/usr/local/lib/node_modules',
+    '/opt/node22/lib/node_modules',
+  ];
+  for (const p of paths) {
+    try {
+      return require(require.resolve('playwright', { paths: [p] }));
+    } catch {
+      // try the next location
+    }
+  }
+  throw new Error('playwright not found. Run with NODE_PATH pointing at a global install that has it.');
+}
+
+const APP = path.resolve(__dirname, '..');
+const ART = path.join(__dirname, 'artifacts');
+const PROXY_ORIGIN = 'https://proxy.e2e.test';
+const SUPPORT_EMAIL = 'support@passlane.app';
+const PROGRESS_KEY = 'passlane/progress/v1';
+
+// ---------- content (same source as the bundle: src/content/generated.ts) ----------
+
+function loadQuestions() {
+  const gen = fs.readFileSync(path.join(APP, 'src/content/generated.ts'), 'utf8');
+  const files = [...gen.matchAll(/from '([^']+\.json)'/g)].map((m) => path.resolve(APP, 'src/content', m[1]));
+  if (files.length === 0) throw new Error('no packs referenced by src/content/generated.ts');
+  const byPrompt = new Map();
+  const packs = new Map();
+  for (const f of files) {
+    const pack = JSON.parse(fs.readFileSync(f, 'utf8'));
+    packs.set(pack.packId, pack);
+    for (const q of pack.questions) {
+      const list = byPrompt.get(q.prompt.trim()) || [];
+      list.push({ ...q, packId: pack.packId });
+      byPrompt.set(q.prompt.trim(), list);
+    }
+  }
+  const source = /CONTENT_SOURCE[^=]*= '(\w+)'/.exec(gen);
+  return { byPrompt, packs, source: source ? source[1] : '?', files: files.map((f) => path.basename(f)) };
+}
+
+// ---------- tiny assertion / reporting layer ----------
+
+class AssertionError extends Error {}
+function assert(cond, msg) {
+  if (!cond) throw new AssertionError(msg);
+}
+let stepNo = 0;
+const passed = [];
+function step(name) {
+  stepNo += 1;
+  console.log(`\n[${stepNo}] ${name}`);
+}
+function ok(msg) {
+  passed.push(msg);
+  console.log(`  ok  ${msg}`);
+}
+
+// ---------- page helpers ----------
+
+function makeHelpers(page, base, errors, prefix) {
+  const vis = (id) => page.locator(`[data-testid="${id}"]:visible`).first();
+  const isVisible = (id) => vis(id).isVisible().catch(() => false);
+  const text = async (id) => (await vis(id).innerText()).replace(/\s+/g, ' ').trim();
+  const waitVisible = (id, timeout = 15000) => vis(id).waitFor({ state: 'visible', timeout });
+  const label = (l) => page.locator(`[aria-label="${l}"]:visible`).first();
+
+  function checkErrors(where) {
+    assert(errors.length === 0, `page/console errors at ${where}:\n  ${errors.join('\n  ')}`);
+  }
+
+  /** Every visible control has an accessible name and a box of at least 44x44 CSS px. */
+  async function a11ySweep(where) {
+    const problems = await page.evaluate(() => {
+      const sel = '[role="button"],[role="radio"],[role="checkbox"],[role="tab"],[role="switch"],[role="link"],button,a[href],input:not([type="hidden"])';
+      const out = [];
+      for (const el of document.querySelectorAll(sel)) {
+        const visible = typeof el.checkVisibility === 'function'
+          ? el.checkVisibility({ checkOpacity: false, checkVisibilityCSS: true })
+          : el.getClientRects().length > 0;
+        if (!visible) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;
+        // Skip controls inside an ancestor that is itself an interactive control of the same kind
+        // (react-native-web renders Switch as a div[role=switch]? wrapper + input): check the outer one.
+        let labelledBy = '';
+        const ids = el.getAttribute('aria-labelledby');
+        if (ids) labelledBy = ids.split(/\s+/).map((id) => document.getElementById(id)?.textContent || '').join(' ');
+        const name = (el.getAttribute('aria-label') || labelledBy || el.getAttribute('title') || el.textContent || '').trim();
+        const id = el.getAttribute('data-testid') || el.getAttribute('role') || el.tagName.toLowerCase();
+        if (!name) out.push(`${id}: no accessible name`);
+        // A native input inside a larger labelled control (RN-web Switch) uses the control's box.
+        let box = r;
+        if (el.tagName === 'INPUT' && el.parentElement) {
+          const pr = el.parentElement.getBoundingClientRect();
+          if (pr.width >= r.width && pr.height >= r.height) box = pr;
+        }
+        if (box.width < 44 - 0.5 || box.height < 44 - 0.5) {
+          out.push(`${id} "${name.slice(0, 40)}": ${Math.round(box.width)}x${Math.round(box.height)} < 44x44`);
+        }
+      }
+      return [...new Set(out)];
+    });
+    assert(problems.length === 0, `accessibility problems on ${where}:\n  ${problems.join('\n  ')}`);
+  }
+
+  let shotNo = 0;
+  async function shot(name, opts = {}) {
+    await page.waitForTimeout(250);
+    shotNo += 1;
+    const file = path.join(ART, `${prefix}${String(shotNo).padStart(2, '0')}-${name}.png`);
+    await page.screenshot({ path: file, fullPage: opts.fullPage !== false });
+    if (opts.a11y !== false) await a11ySweep(name);
+    checkErrors(name);
+  }
+
+  async function expectPath(re, timeout = 15000) {
+    await page.waitForURL((u) => re.test(u.pathname + u.search), { timeout });
+    ok(`at ${new URL(page.url()).pathname}${new URL(page.url()).search}`);
+  }
+
+  return { vis, isVisible, text, waitVisible, label, a11ySweep, shot, expectPath, checkErrors, base };
+}
+
+/** Reads the visible question and finds it in the bundled content. */
+async function currentQuestion(page, h, content) {
+  const prompt = (await h.vis('question-prompt').innerText()).trim();
+  const list = content.byPrompt.get(prompt);
+  assert(list && list.length > 0, `question not found in bundled content: "${prompt.slice(0, 80)}"`);
+  if (list.length === 1) return list[0];
+  const first = (await h.vis('choice-0').innerText()).trim();
+  return list.find((q) => first.includes(q.choices[0])) || list[0];
+}
+
+/** Picks the right answer (want=true) or a wrong one. Returns the question. */
+async function answer(page, h, content, want) {
+  const q = await currentQuestion(page, h, content);
+  const idx = want ? q.answerIndex : (q.answerIndex + 1) % q.choices.length;
+  await h.vis(`choice-${idx}`).click();
+  return q;
+}
+
+async function assertPaywallHonest(page, h, where) {
+  await h.waitVisible('paywall-screen');
+  // Close button present in the first rendered frame of the paywall (no delay, no timer).
+  assert(await h.isVisible('paywall-close'), `${where}: close button not visible immediately`);
+  const close = await h.vis('paywall-close').boundingBox();
+  assert(close && close.width >= 44 && close.height >= 44, `${where}: close button too small`);
+  assert((await h.vis('plan-annual').getAttribute('aria-checked')) === 'true', `${where}: annual plan not pre-selected`);
+  assert((await h.vis('plan-monthly').getAttribute('aria-checked')) === 'false', `${where}: monthly should not be selected`);
+  const annual = await h.text('plan-annual');
+  assert(/\$39\.99/.test(annual) && /\$3\.33\/month/.test(annual) && /7-day free trial/.test(annual), `${where}: annual row lacks price/per-month/trial: ${annual}`);
+  const monthly = await h.text('plan-monthly');
+  assert(/\$7\.99/.test(monthly) && /No free trial/i.test(monthly), `${where}: monthly row wrong: ${monthly}`);
+  const disclosure = await h.text('paywall-disclosure');
+  assert(disclosure.includes('$39.99'), `${where}: disclosure lacks the price: ${disclosure}`);
+  assert(/7 days free, then \$39\.99 per year/.test(disclosure), `${where}: disclosure lacks price after trial: ${disclosure}`);
+  assert(/Renews every year/.test(disclosure), `${where}: disclosure lacks renewal period: ${disclosure}`);
+  assert(disclosure.includes('Cancel anytime in Google Play'), `${where}: disclosure lacks "Cancel anytime in Google Play"`);
+  const sizes = await page.evaluate(() => {
+    const px = (id) => {
+      const el = [...document.querySelectorAll(`[data-testid="${id}"]`)].find((e) => e.offsetParent !== null);
+      return el ? parseFloat(getComputedStyle(el).fontSize) : 0;
+    };
+    return { disclosure: px('paywall-disclosure'), body: px('paywall-free') };
+  });
+  assert(sizes.disclosure >= 16 && sizes.disclosure >= sizes.body, `${where}: disclosure is not body-size text (${sizes.disclosure}px vs body ${sizes.body}px)`);
+  const all = await h.text('paywall-screen');
+  assert(!/weekly|per week|\/week|% off|save \d|discount|limited time|guarantee/i.test(all), `${where}: paywall contains banned wording`);
+  assert(!/\b\d{1,2}:\d{2}\b/.test(all), `${where}: paywall shows something that looks like a countdown`);
+  assert(await page.locator('[role="timer"]:visible').count() === 0, `${where}: paywall has a timer element`);
+  // Selecting monthly switches the disclosure, then back to annual.
+  await h.vis('plan-monthly').click();
+  const md = await h.text('paywall-disclosure');
+  assert(/\$7\.99 per month/.test(md) && /Renews every month/.test(md) && md.includes('Cancel anytime in Google Play'), `${where}: monthly disclosure wrong: ${md}`);
+  assert((await h.vis('paywall-cta').innerText()).includes('$7.99'), `${where}: monthly CTA should show the price`);
+  await h.vis('plan-annual').click();
+  assert((await h.vis('paywall-cta').innerText()).includes('Start 7-day free trial'), `${where}: annual CTA wrong`);
+  ok(`${where}: paywall honest (close visible at once, annual pre-selected with $3.33/month, body-size disclosure with price after trial, renewal, Cancel anytime in Google Play; no timers/discounts/weekly)`);
+}
+
+/** Runs a reveal-as-you-go session (daily/practice/topic/review). wrongAt(i) decides the wrong answers. */
+async function runInstantSession(page, h, content, opts) {
+  await h.waitVisible('session-screen');
+  await h.waitVisible('question-prompt');
+  const counter = await page.locator('[aria-label^="Question 1 of "]:visible').first().getAttribute('aria-label');
+  const total = Number(/of (\d+)/.exec(counter)[1]);
+  if (opts.expectTotal !== undefined) assert(total === opts.expectTotal, `${opts.name}: expected ${opts.expectTotal} questions, got ${total}`);
+  const results = [];
+  for (let i = 0; i < total; i++) {
+    await h.waitVisible('question-prompt');
+    const label = await page.locator(`[aria-label="Question ${i + 1} of ${total}"]:visible`).count();
+    assert(label === 1, `${opts.name}: counter should read question ${i + 1} of ${total}`);
+    assert(await h.vis('session-next').isDisabled(), `${opts.name}: Next must be disabled before answering`);
+    const want = !opts.wrongAt(i);
+    const q = await answer(page, h, content, want);
+    if (opts.onEach) await opts.onEach(q, i);
+    await h.waitVisible('explanation', 5000);
+    const ex = await h.text('explanation');
+    assert(new RegExp(want ? '^correct' : '^not quite', 'i').test(ex), `${opts.name} q${i + 1}: feedback should start with ${want ? 'Correct' : 'Not quite'}: ${ex.slice(0, 60)}`);
+    assert(ex.includes(q.explanation.trim().slice(0, 40)), `${opts.name} q${i + 1}: explanation text missing`);
+    assert(ex.includes(`Source: ${q.source}`), `${opts.name} q${i + 1}: source missing`);
+    if (opts.afterReveal) await opts.afterReveal(q, i);
+    results.push({ id: q.id, correct: want, prompt: q.prompt });
+    const btn = await h.vis('session-next').innerText();
+    assert(i === total - 1 ? /See results/.test(btn) : /Next question/.test(btn), `${opts.name}: next button label "${btn}"`);
+    await h.vis('session-next').click();
+  }
+  await h.expectPath(/^\/result/);
+  await h.waitVisible('result-screen');
+  return { total, results };
+}
+
+// ---------- main flow ----------
+
+async function mainFlow(browser, base, content) {
+  const context = await browser.newContext({
+    viewport: { width: 412, height: 915 },
+    deviceScaleFactor: 1,
+    isMobile: true,
+    hasTouch: true,
+    permissions: ['clipboard-read', 'clipboard-write'],
+  });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`); });
+  const h = makeHelpers(page, base, errors, 'main-');
+  const wrongIds = new Set();
+  let answered = 0;
+  let correct = 0;
+  const tally = (results) => {
+    for (const r of results) {
+      answered += 1;
+      if (r.correct) correct += 1; else wrongIds.add(r.id);
+    }
+  };
+
+  step('Fresh profile opens onboarding');
+  await page.goto(base + '/');
+  await h.expectPath(/^\/onboarding/, 30000);
+  await h.waitVisible('onboarding-screen');
+  assert(await h.vis('onboarding-next').isDisabled(), 'Continue must be disabled until a class is picked');
+  await h.shot('onboarding-class');
+  await h.vis('class-A').click();
+  assert((await h.vis('class-A').getAttribute('aria-checked')) === 'true', 'class A should be selected');
+  await h.vis('onboarding-next').click();
+  await h.waitVisible('endorsement-H');
+  await h.vis('endorsement-H').click();
+  assert((await h.vis('endorsement-H').getAttribute('aria-checked')) === 'true', 'H should be checked');
+  await h.shot('onboarding-endorsements');
+  await h.vis('onboarding-next').click();
+  await h.waitVisible('date-1m');
+  await h.vis('date-1m').click();
+  await h.shot('onboarding-date');
+  await h.vis('onboarding-next').click();
+  await h.waitVisible('goal-10');
+  await h.vis('goal-10').click();
+  await h.shot('onboarding-goal');
+  assert(/See my plan/.test(await h.vis('onboarding-next').innerText()), 'last onboarding step should say See my plan');
+  await h.vis('onboarding-next').click();
+  ok('onboarding quiz: class A, endorsement H, test in about 1 month, 10 a day');
+
+  step('Demo: 3 questions with explanations');
+  await h.expectPath(/^\/demo/);
+  for (let i = 0; i < 3; i++) {
+    await h.waitVisible('question-prompt');
+    assert(await h.vis('demo-next').isDisabled(), 'demo Next disabled before answering');
+    const want = i !== 1;
+    await answer(page, h, content, want);
+    await h.waitVisible('explanation');
+    const ex = await h.text('explanation');
+    assert(new RegExp(want ? '^correct' : '^not quite', 'i').test(ex), `demo q${i + 1} feedback: ${ex.slice(0, 40)}`);
+    await h.shot(`demo-q${i + 1}`);
+    await h.vis('demo-next').click();
+  }
+  await h.waitVisible('demo-continue');
+  const plan = await h.text('demo-screen');
+  assert(plan.includes('You got 2 of 3 warm-up questions right'), 'demo summary should count 2 of 3');
+  assert(/General Knowledge \(free\)/.test(plan) && /Air Brakes \(Plus\)/.test(plan) && /Combination Vehicles \(Plus\)/.test(plan) && /Hazardous Materials \(Plus\)/.test(plan),
+    'plan should list GK (free) and Air Brakes, Combination, Hazmat (Plus) for class A + H');
+  await h.shot('demo-plan');
+  await h.vis('demo-continue').click();
+  ok('demo answered (2 right, 1 wrong), explanations shown, plan summary correct');
+
+  step('Paywall after onboarding');
+  await h.expectPath(/^\/paywall\?from=onboarding/);
+  await assertPaywallHonest(page, h, 'onboarding paywall');
+  await h.shot('paywall-onboarding');
+  await h.vis('paywall-close').click();
+  await h.waitVisible('today-screen');
+  ok('closed paywall -> Today');
+  assert((await h.text('streak-badge')).includes('0'), 'streak starts at 0');
+  await h.shot('today-fresh');
+
+  step('Free daily session: 10 questions, 3 wrong, explanation after each answer');
+  await h.vis('start-daily').click();
+  await h.expectPath(/^\/session\?mode=daily/);
+  const daily = await runInstantSession(page, h, content, {
+    name: 'daily', expectTotal: 10, wrongAt: (i) => i === 1 || i === 4 || i === 7,
+    afterReveal: async (q, i) => {
+      if (i !== 0) return;
+      // Free user: AI explain is a Plus feature that opens the paywall; closing returns to the same question.
+      await h.shot('session-daily-revealed');
+      await h.vis('ai-explain').click();
+      await h.expectPath(/^\/paywall\?from=aiExplain/);
+      await h.waitVisible('paywall-close');
+      await h.vis('paywall-close').click();
+      await h.waitVisible('explanation');
+      assert((await h.vis('question-prompt').innerText()).trim() === q.prompt.trim(), 'returning from the paywall should keep the session question');
+      ok('free AI explain -> paywall -> back to the same revealed question');
+    },
+  });
+  tally(daily.results);
+  for (const r of daily.results) assert(content.packs.get('cdl-general-knowledge').questions.some((q) => q.id === r.id), 'free daily session must only use General Knowledge');
+  assert((await h.text('result-headline')) === '7 of 10 correct', `result headline: ${await h.text('result-headline')}`);
+  ok('daily session scored 7 of 10; all questions from the free General Knowledge pack');
+  await h.shot('result-daily');
+  for (let i = 0; i < 3; i++) await h.waitVisible(`wrong-${i}`);
+  assert(!(await h.isVisible('wrong-3')), 'exactly 3 missed questions listed');
+
+  step('Share result');
+  await h.vis('share-result').click();
+  await h.waitVisible('share-note', 5000);
+  const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(() => '');
+  const note = await h.text('share-note');
+  assert(clip.includes('PassLane') && clip.includes('7/10') && clip.includes('play.google.com'), `share message should carry score, app name and link: "${clip}" (${note})`);
+  ok(`share works on web: "${note}" / clipboard "${clip}"`);
+  await h.shot('result-shared');
+  await h.vis('result-done').click();
+
+  step('Today after the session: streak 1, today progress 10');
+  await h.waitVisible('today-screen');
+  const badge = await h.text('streak-badge');
+  assert(/\b1\b/.test(badge), `streak badge should show 1: "${badge}"`);
+  let todayText = await h.text('today-screen');
+  assert(/10 of 10 questions answered/.test(todayText), `today goal should show 10 of 10: ${todayText.slice(0, 300)}`);
+  assert(todayText.includes('3 missed questions waiting'), 'Today should show 3 missed questions');
+  await h.shot('today-after-daily');
+  ok('streak 1, 10 of 10 answered today, 3 missed waiting');
+
+  step('Reload: progress persisted');
+  await page.reload();
+  await h.waitVisible('today-screen', 30000);
+  assert(!/onboarding/.test(page.url()), 'reload must not return to onboarding');
+  assert(/\b1\b/.test(await h.text('streak-badge')), 'streak still 1 after reload');
+  todayText = await h.text('today-screen');
+  assert(/10 of 10 questions answered/.test(todayText), 'today progress persisted');
+  ok('after reload: still onboarded, streak 1, 10 answered');
+
+  step('Gating for a free user');
+  await h.vis('start-review').click();
+  await h.expectPath(/^\/paywall\?from=missedReview/);
+  await h.shot('paywall-missed-review', { fullPage: false });
+  await h.vis('paywall-close').click();
+  await h.waitVisible('today-screen');
+  ok('missed-question review -> paywall');
+
+  await h.vis('tab-practice').click();
+  await h.waitVisible('practice-screen');
+  assert((await h.text('free-test-note')).includes('1 free practice test remaining'), 'free test note should say 1 remaining');
+  await h.shot('practice-free');
+  const gated = [
+    ['exam-cdl-general-knowledge', /from=examSimulator/, 'exam simulator'],
+    ['topic-cdl-general-knowledge-vehicle-inspection', /from=topicPractice/, 'topic session'],
+    ['practice-cdl-air-brakes', /from=practiceTest/, 'practice test on a non-free pack (Air Brakes)'],
+    ['exam-cdl-hazardous-materials', /from=examSimulator/, 'exam on a non-free pack (Hazmat)'],
+    ['topic-cdl-combination-vehicles-coupling', /from=topicPractice/, 'topic in a non-free pack (Combination)'],
+  ];
+  for (const [id, re, what] of gated) {
+    await h.vis(id).scrollIntoViewIfNeeded();
+    await h.vis(id).click();
+    await h.expectPath(new RegExp(`^/paywall\\?${re.source}`));
+    await h.waitVisible('paywall-close');
+    await h.vis('paywall-close').click();
+    await h.waitVisible('practice-screen');
+    ok(`${what} -> paywall`);
+  }
+  // Defence in depth: a deep link straight into a gated session redirects too.
+  await page.goto(base + '/session?mode=exam&packId=cdl-general-knowledge');
+  await h.expectPath(/^\/paywall\?from=examSimulator/, 30000);
+  await h.vis('paywall-close').click();
+  await h.waitVisible('today-screen');
+  await page.goto(base + '/session?mode=topic&packId=cdl-air-brakes&topicId=parts');
+  await h.expectPath(/^\/paywall\?from=topicPractice/, 30000);
+  await h.vis('paywall-close').click();
+  await h.waitVisible('today-screen');
+  ok('deep links into gated sessions redirect to the paywall');
+
+  step('First (free) practice test: 50 General Knowledge questions');
+  await h.vis('tab-practice').click();
+  await h.waitVisible('practice-screen');
+  await h.vis('practice-cdl-general-knowledge').click();
+  await h.expectPath(/^\/session\?mode=practice&packId=cdl-general-knowledge/);
+  const gkPack = content.packs.get('cdl-general-knowledge');
+  const practice = await runInstantSession(page, h, content, {
+    name: 'practice', expectTotal: Math.min(gkPack.examQuestionCount, gkPack.questions.length), wrongAt: (i) => i % 10 === 3,
+  });
+  tally(practice.results);
+  const pTotal = practice.total;
+  const pCorrect = practice.results.filter((r) => r.correct).length;
+  const pNeed = Math.ceil(gkPack.passMark * pTotal - 1e-9);
+  assert((await h.text('result-headline')) === `${pCorrect} of ${pTotal} correct`, 'practice result headline');
+  const pVerdict = await h.text('result-verdict');
+  assert(pVerdict.toLowerCase().includes(pCorrect >= pNeed ? 'pass mark met' : 'below pass mark'), `practice verdict: ${pVerdict}`);
+  assert((await h.text('result-detail')).includes(`You needed ${pNeed} of ${pTotal}`), `practice result should show the pass mark (${pNeed} of ${pTotal})`);
+  await h.shot('result-practice');
+  ok(`practice test ${pCorrect}/${pTotal}, pass mark ${pNeed} of ${pTotal} shown, verdict "${pCorrect >= pNeed ? 'Pass mark met' : 'Below pass mark'}"`);
+  await h.vis('result-done').click();
+  await h.waitVisible('today-screen');
+
+  step('Second practice test is gated');
+  await h.vis('tab-practice').click();
+  await h.waitVisible('practice-screen');
+  assert((await h.text('free-test-note')).includes('Free practice test used'), 'free test note should say used');
+  await h.vis('practice-cdl-general-knowledge').click();
+  await h.expectPath(/^\/paywall\?from=practiceTest/);
+  await assertPaywallHonest(page, h, 'practice-test paywall');
+  await h.shot('paywall-second-practice');
+  ok('second practice test -> paywall');
+
+  step('Purchase Plus with the mock (annual)');
+  await h.vis('paywall-cta').click();
+  await h.waitVisible('practice-screen');
+  assert(!(await h.isVisible('free-test-note')), 'Plus user should not see the free test note');
+  const practiceText = await h.text('practice-screen');
+  assert(!/Locked\. Included with PassLane Plus/.test(practiceText), 'no pack should be locked for Plus');
+  await h.shot('practice-plus');
+  ok('mock purchase -> back to Practice, every pack unlocked');
+
+  step('Plus: exam simulator (Air Brakes) with timer and no feedback until the end');
+  const abPack = content.packs.get('cdl-air-brakes');
+  await h.vis('exam-cdl-air-brakes').click();
+  await h.expectPath(/^\/session\?mode=exam&packId=cdl-air-brakes/);
+  await h.waitVisible('exam-timer');
+  const eTotal = Math.min(abPack.examQuestionCount, abPack.questions.length);
+  const t0 = await h.text('exam-timer');
+  assert(/^\d+:\d\d$/.test(t0), `timer format ${t0}`);
+  const toSec = (t) => { const [m, s] = t.split(':').map(Number); return m * 60 + s; };
+  assert(toSec(t0) <= eTotal * 72 && toSec(t0) >= eTotal * 72 - 5, `timer should start near ${eTotal * 72}s: ${t0}`);
+  await page.waitForTimeout(2200);
+  const t1 = await h.text('exam-timer');
+  assert(toSec(t1) < toSec(t0), `timer should count down (${t0} -> ${t1})`);
+  ok(`timer counts down (${t0} -> ${t1})`);
+  const examResults = [];
+  for (let i = 0; i < eTotal; i++) {
+    await h.waitVisible('question-prompt');
+    assert(await page.locator(`[aria-label="Question ${i + 1} of ${eTotal}"]:visible`).count() === 1, `exam counter q${i + 1}`);
+    const want = i % 3 !== 0;
+    const q = await answer(page, h, content, want);
+    await page.waitForTimeout(30);
+    assert(!(await h.isVisible('explanation')), `exam q${i + 1}: no explanation before the end`);
+    const body = await h.text('session-screen');
+    assert(!/Your answer · correct|Correct answer|Not quite/.test(body), `exam q${i + 1}: no right/wrong feedback before the end`);
+    if (i === 0) await h.shot('session-exam');
+    examResults.push({ id: q.id, correct: want, prompt: q.prompt });
+    const btn = await h.vis('session-next').innerText();
+    assert(i === eTotal - 1 ? /Finish exam/.test(btn) : /Next question/.test(btn), `exam next label "${btn}"`);
+    await h.vis('session-next').click();
+  }
+  await h.expectPath(/^\/result/);
+  await h.waitVisible('result-screen');
+  tally(examResults);
+  const eCorrect = examResults.filter((r) => r.correct).length;
+  const eNeed = Math.ceil(abPack.passMark * eTotal - 1e-9);
+  assert((await h.text('result-headline')) === `${eCorrect} of ${eTotal} correct`, 'exam headline');
+  const eVerdict = await h.text('result-verdict');
+  assert(eVerdict.toLowerCase().includes(eCorrect >= eNeed ? 'pass mark met' : 'below pass mark'), `exam verdict: ${eVerdict}`);
+  assert((await h.text('result-detail')).includes(`You needed ${eNeed} of ${eTotal}`), 'exam result should show the pass mark');
+  await h.shot('result-exam');
+  ok(`exam ${eCorrect}/${eTotal} -> "${eCorrect >= eNeed ? 'Pass mark met' : 'Below pass mark'}" against ${eNeed} of ${eTotal}`);
+  await h.vis('result-done').click();
+  await h.waitVisible('today-screen');
+
+  step('Plus: missed-question review shows the questions answered wrong earlier');
+  const expectedMissed = wrongIds.size;
+  todayText = await h.text('today-screen');
+  assert(todayText.includes(`${expectedMissed} missed questions waiting`), `Today should show ${expectedMissed} missed questions`);
+  await h.vis('start-review').click();
+  await h.expectPath(/^\/session\?mode=review/);
+  const reviewSeen = [];
+  const review = await runInstantSession(page, h, content, {
+    name: 'review', expectTotal: Math.min(20, expectedMissed), wrongAt: () => false,
+    onEach: async (q) => { reviewSeen.push(q.id); },
+    afterReveal: async (q, i) => {
+      assert(wrongIds.has(q.id), `review question ${q.id} was not answered wrong earlier`);
+      if (i !== 0) return;
+      await h.waitVisible('ai-explain');
+      assert(await h.vis('ai-explain').isDisabled(), 'AI explain should be disabled without a proxy');
+      const msg = await h.text('ai-explain-message');
+      assert(/not available in this build/.test(msg), `AI explain unavailable copy: ${msg}`);
+      await h.shot('session-review-ai-unavailable');
+      ok(`"Explain this differently" without a proxy: "${msg}"`);
+    },
+  });
+  tally(review.results);
+  assert(new Set(reviewSeen).size === review.total, 'review questions are distinct');
+  ok(`review had ${review.total} questions, all from the ${expectedMissed} answered wrong before`);
+  await h.shot('result-review');
+  await h.vis('result-done').click();
+  await h.waitVisible('today-screen');
+
+  step('Progress tab numbers match what was answered');
+  await h.vis('tab-progress').click();
+  await h.waitVisible('progress-screen');
+  const expectStat = async (name, value) => {
+    const n = await h.label(`${name}: ${value}`).count();
+    const all = await page.locator('[aria-label*=": "]:visible').evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
+    assert(n === 1, `Progress "${name}" should be ${value}; labels: ${all.join(' | ')}`);
+  };
+  await expectStat('Answered', answered);
+  await expectStat('Accuracy', `${Math.round((correct / answered) * 100)}%`);
+  await expectStat('Sessions', 4);
+  await expectStat('Active days', 1);
+  await expectStat('Tests passed', `${(pCorrect >= pNeed ? 1 : 0) + (eCorrect >= eNeed ? 1 : 0)}/2`);
+  await h.shot('progress');
+  ok(`progress: ${answered} answered, ${Math.round((correct / answered) * 100)}% accuracy, 4 sessions, 1 active day, tests passed shown`);
+
+  step('Settings: reminder off by default; web reports unsupported in words');
+  await h.vis('tab-settings').click();
+  await h.waitVisible('settings-screen');
+  const toggle = page.locator('[data-testid="reminder-toggle"]:visible [role="switch"], [data-testid="reminder-toggle"]:visible input, [data-testid="reminder-toggle"][role="switch"]:visible').first();
+  const checkedBefore = await toggle.evaluate((el) => (el.checked !== undefined ? el.checked : el.getAttribute('aria-checked') === 'true'));
+  assert(checkedBefore === false, 'reminder must be off by default');
+  await h.shot('settings');
+  await h.vis('reminder-toggle').click();
+  await h.waitVisible('reminder-note', 5000);
+  const rn = await h.text('reminder-note');
+  assert(/not supported/.test(rn), `reminder note should say unsupported: ${rn}`);
+  const checkedAfter = await toggle.evaluate((el) => (el.checked !== undefined ? el.checked : el.getAttribute('aria-checked') === 'true'));
+  assert(checkedAfter === false, 'reminder must stay off when unsupported');
+  const st = await h.text('settings-screen');
+  assert(!/guarantee(?!s? that)/i.test(st.replace('does not guarantee', '')), 'settings must not make guarantee claims');
+  await h.shot('settings-reminder-unsupported');
+  ok(`reminder toggle on web: "${rn}"`);
+
+  step('Tabs all render without errors');
+  await h.vis('tab-today').click();
+  await h.waitVisible('today-screen');
+  await h.shot('today-plus');
+  h.checkErrors('end of main flow');
+  await context.close();
+  return { answered, correct, missed: wrongIds.size };
+}
+
+// ---------- optional: AI explain against a stubbed proxy ----------
+
+async function proxyFlow(browser, base, content) {
+  const context = await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return;
+    // The browser logs every non-2xx response; the stubbed 429 below is deliberate.
+    const from = (m.location() && m.location().url) || '';
+    if (/^Failed to load resource/.test(m.text()) && from.startsWith(PROXY_ORIGIN)) return;
+    errors.push(`console.error: ${m.text()}`);
+  });
+  const h = makeHelpers(page, base, errors, 'proxy-');
+
+  const seed = {
+    schemaVersion: 1, installId: 'install-e2e', onboarded: true, paywallSeen: true,
+    profile: { licenceClass: 'C', endorsements: [], testDate: null, dailyGoal: 5 },
+    cards: {}, streak: { current: 0, longest: 0, lastActiveDay: null, lastFreezeWeek: null, frozenDays: [] },
+    dayLog: {}, tests: [], freePracticeTestsUsed: 0, reminder: { enabled: false, hour: 19, minute: 0 },
+  };
+  await context.addInitScript(([key, value]) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+    window.__opened = [];
+    window.open = (url) => { window.__opened.push(String(url)); return null; };
+  }, [PROGRESS_KEY, JSON.stringify(seed)]);
+
+  const calls = [];
+  const cors = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization, Accept',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  };
+  await context.route(`${PROXY_ORIGIN}/**`, async (route) => {
+    const req = route.request();
+    if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    const body = JSON.parse(req.postData() || '{}');
+    calls.push({ url: req.url(), auth: req.headers().authorization, body });
+    if (calls.length === 1) {
+      return route.fulfill({ status: 200, headers: { ...cors, 'Content-Type': 'application/json' }, body: JSON.stringify({ explanation: `Stub AI explanation for ${body.questionId}.`, remainingToday: 4 }) });
+    }
+    return route.fulfill({ status: 429, headers: { ...cors, 'Content-Type': 'application/json' }, body: JSON.stringify({ error: 'quota' }) });
+  });
+
+  step('Proxy build: buy Plus from Settings');
+  await page.goto(base + '/');
+  await h.waitVisible('today-screen', 30000);
+  await h.vis('tab-settings').click();
+  await h.waitVisible('settings-upgrade');
+  await h.vis('settings-upgrade').click();
+  await h.expectPath(/^\/paywall\?from=settings/);
+  await h.vis('paywall-cta').click();
+  await h.waitVisible('settings-screen');
+  ok('Plus via mock purchase');
+
+  step('Proxy build: "Explain this differently" shows the AI text, labelled, with a report link');
+  await h.vis('tab-today').click();
+  await h.waitVisible('start-daily');
+  await h.vis('start-daily').click();
+  await h.waitVisible('question-prompt');
+  const q = await answer(page, h, content, false);
+  await h.waitVisible('ai-explain');
+  await h.vis('ai-explain').click();
+  await h.waitVisible('ai-explain-result', 10000);
+  const res = await h.text('ai-explain-result');
+  assert(res.includes(`Stub AI explanation for ${q.id}.`) && /ai-generated/i.test(res) && res.includes('4 left today'), `AI result: ${res}`);
+  assert(calls.length === 1 && calls[0].url === `${PROXY_ORIGIN}/v1/explain`, 'one POST to /v1/explain');
+  assert(calls[0].auth === 'Bearer mock-user', `Authorization header: ${calls[0].auth}`);
+  assert(calls[0].body.questionId === q.id && calls[0].body.chosenIndex === (q.answerIndex + 1) % q.choices.length && calls[0].body.installId === 'install-e2e',
+    `request body per SPEC: ${JSON.stringify(calls[0].body)}`);
+  assert(Object.keys(calls[0].body).sort().join(',') === 'chosenIndex,installId,questionId', 'client sends no free-form prompt text');
+  await h.shot('session-ai-explain-result');
+  await h.vis('ai-explain-report').click();
+  const opened = await page.evaluate(() => window.__opened);
+  assert(opened.length === 1 && opened[0].startsWith(`mailto:${SUPPORT_EMAIL}?`), `report should open a mailto to support: ${opened}`);
+  const decoded = decodeURIComponent(opened[0]);
+  assert(decoded.includes(`Question: ${q.id}`) && decoded.includes(`Stub AI explanation for ${q.id}.`), 'report mail is prefilled with question and AI text');
+  ok(`AI explanation shown with "AI-generated" label; "Report this explanation" opens ${opened[0].slice(0, 60)}...`);
+
+  step('Proxy build: quota reached shows calm copy');
+  await h.vis('session-next').click();
+  await answer(page, h, content, true);
+  await h.vis('ai-explain').click();
+  await h.waitVisible('ai-explain-message', 10000);
+  const qm = await h.text('ai-explain-message');
+  assert(/reset tomorrow/.test(qm), `quota copy: ${qm}`);
+  assert(!(await h.isVisible('ai-explain-report')), 'no report link when there is no AI text');
+  await h.shot('session-ai-explain-quota');
+  ok(`429 -> "${qm}"`);
+  h.checkErrors('end of proxy flow');
+  await context.close();
+}
+
+(async () => {
+  const content = loadQuestions();
+  fs.mkdirSync(ART, { recursive: true });
+  const prefixes = [process.env.E2E_ONLY_PROXY === '1' ? null : 'main-', process.env.E2E_PROXY_DIST ? 'proxy-' : null].filter(Boolean);
+  for (const f of fs.readdirSync(ART)) if (f.endsWith('.png') && prefixes.some((p) => f.startsWith(p))) fs.unlinkSync(path.join(ART, f));
+  console.log(`[e2e] content: ${content.source} (${content.files.join(', ')})`);
+  const { chromium } = loadPlaywright();
+  const browser = await chromium.launch({ headless: process.env.E2E_HEADED !== '1' });
+  const servers = [];
+  let exitCode = 0;
+  try {
+    if (process.env.E2E_ONLY_PROXY !== '1') {
+      const main = await startServer(process.env.E2E_DIST || path.join(APP, 'dist'));
+      servers.push(main.server);
+      console.log(`[e2e] serving ${process.env.E2E_DIST || 'dist'} at ${main.url}`);
+      const r = await mainFlow(browser, main.url, content);
+      console.log(`[e2e] main flow totals: ${r.answered} answered, ${r.correct} correct, ${r.missed} distinct missed`);
+    }
+    if (process.env.E2E_PROXY_DIST) {
+      const px = await startServer(process.env.E2E_PROXY_DIST);
+      servers.push(px.server);
+      console.log(`[e2e] serving ${process.env.E2E_PROXY_DIST} at ${px.url}`);
+      await proxyFlow(browser, px.url, content);
+    }
+    console.log(`\n[e2e] PASS: ${passed.length} checks passed. Screenshots in ${path.relative(APP, ART)}/`);
+  } catch (e) {
+    exitCode = 1;
+    console.error(`\n[e2e] FAIL at step ${stepNo}: ${e instanceof AssertionError ? e.message : (e && e.stack) || e}`);
+  } finally {
+    await browser.close().catch(() => undefined);
+    for (const s of servers) s.close();
+  }
+  process.exit(exitCode);
+})();

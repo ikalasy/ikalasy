@@ -3,7 +3,7 @@
  * mile-marker streak badge, readiness lanes, tags, notes, steppers. Re-exported from ./index.
  */
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Switch, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { Readiness, ReadinessBand } from '../domain/types';
 import { Icon, type IconName } from './icons';
 import { Text } from './Text';
@@ -245,27 +245,36 @@ export function Stepper(props: {
 }
 
 /** Labelled switch row (>= 48dp, the whole row is the switch's label). */
+/**
+ * On/off row. The whole row is one switch control (role switch, labelled by `label`, >= 48dp),
+ * so it has a large touch target and one accessible name on every platform. The track is drawn
+ * here rather than with RN Switch, whose web version is a 40x20 control with a second, unlabelled
+ * switch role. State is shown by the On/Off word and the thumb position, not by colour alone.
+ */
 export function ToggleRow(props: { label: string; detail?: string; value: boolean; onValueChange: (v: boolean) => void; testID?: string; disabled?: boolean }) {
+  const { value, disabled } = props;
   return (
-    <View style={styles.toggleRow}>
+    <Pressable
+      testID={props.testID}
+      accessibilityRole="switch"
+      accessibilityLabel={props.label}
+      accessibilityHint={props.detail}
+      accessibilityState={{ checked: value, disabled: !!disabled }}
+      aria-checked={value}
+      aria-disabled={!!disabled}
+      disabled={disabled}
+      onPress={() => props.onValueChange(!value)}
+      style={({ pressed }) => [styles.toggleRow, disabled && { opacity: 0.5 }, pressed && { opacity: 0.85 }]}
+    >
       <View style={{ flex: 1, gap: 2 }}>
         <Text variant="bodyStrong">{props.label}</Text>
         {props.detail ? <Text variant="small" color={colors.muted}>{props.detail}</Text> : null}
       </View>
-      <Text variant="label" color={colors.asphalt} accessible={false}>{props.value ? 'On' : 'Off'}</Text>
-      <Switch
-        testID={props.testID}
-        value={props.value}
-        onValueChange={props.onValueChange}
-        disabled={props.disabled}
-        accessibilityRole="switch"
-        accessibilityLabel={props.label}
-        aria-checked={props.value}
-        trackColor={{ false: colors.edge, true: colors.asphalt }}
-        thumbColor={props.value ? colors.lane : colors.surface}
-        {...({ activeThumbColor: colors.lane } as object)}
-      />
-    </View>
+      <Text variant="label" color={colors.asphalt}>{value ? 'On' : 'Off'}</Text>
+      <View style={[styles.switchTrack, { backgroundColor: value ? colors.asphalt : colors.edge }]}>
+        <View style={[styles.switchThumb, value ? { alignSelf: 'flex-end', backgroundColor: colors.lane } : { alignSelf: 'flex-start', backgroundColor: colors.surface }]} />
+      </View>
+    </Pressable>
   );
 }
 
@@ -286,4 +295,6 @@ const styles = StyleSheet.create({
   stepBtn: { width: TOUCH, height: TOUCH, borderRadius: radius.md, borderWidth: 2, borderColor: colors.asphalt, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
   stepValue: { minWidth: 120, minHeight: TOUCH, paddingHorizontal: space.sm, alignItems: 'center', justifyContent: 'center', borderBottomWidth: 3, borderBottomColor: colors.lane },
   toggleRow: { minHeight: TOUCH + 8, flexDirection: 'row', alignItems: 'center', gap: space.md },
+  switchTrack: { width: 52, height: 32, borderRadius: 16, padding: 3, justifyContent: 'center', borderWidth: 1, borderColor: colors.asphalt },
+  switchThumb: { width: 24, height: 24, borderRadius: 12, borderWidth: 1, borderColor: colors.asphalt },
 });

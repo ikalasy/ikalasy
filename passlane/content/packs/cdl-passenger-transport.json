@@ -49,7 +49,7 @@
       "topicId": "bus-inspection",
       "prompt": "Which of these does the inside of a bus need to be checked for before a trip?",
       "choices": [
-        "The colour of the seat covers",
+        "The color of the seat covers",
         "Secure handholds and railings, safe floor covering, working signaling devices and emergency exit handles",
         "The volume of the radio",
         "The temperature setting of the heater"
@@ -273,7 +273,7 @@
       "topicId": "loading-trip-start",
       "prompt": "What does the standee line mark?",
       "choices": [
-        "Where passengers queue to board",
+        "Where passengers line up to board",
         "Where wheelchairs must be secured",
         "The edge of the step-down between the seats and the aisle",
         "The point forward of which no rider may stand"
@@ -400,7 +400,7 @@
       "prompt": "What can happen if you take a curve too fast in a bus?",
       "choices": [
         "With good traction it may roll over, and with poor traction it may slide off the curve",
-        "Nothing, because buses have a low centre of gravity",
+        "Nothing, because buses have a low center of gravity",
         "Only the passengers feel uncomfortable",
         "The brakes lock automatically"
       ],

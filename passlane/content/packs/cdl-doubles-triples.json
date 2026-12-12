@@ -243,7 +243,7 @@
       "choices": [
         "That the rear trailer's brakes are locked and/or its wheels are chocked",
         "That the rear trailer's landing gear is fully raised",
-        "That the shut-off valves at the rear of the first trailer are already fully closed",
+        "That the dolly's safety chains are already hooked to the rear trailer",
         "That the dolly's pintle hook is unlocked"
       ],
       "answerIndex": 0,
@@ -256,12 +256,12 @@
       "prompt": "How high should the rear trailer be before you back the converter dolly under it?",
       "choices": [
         "Exactly level with the top of the dolly's fifth wheel",
-        "Slightly lower than the centre of the dolly's fifth wheel, so the trailer is raised slightly as the dolly goes under",
+        "Slightly lower than the center of the dolly's fifth wheel, so the trailer is raised slightly as the dolly goes under",
         "Well above the dolly's fifth wheel",
         "Resting on its nose on the ground"
       ],
       "answerIndex": 1,
-      "explanation": "The trailer height must be slightly lower than the centre of the fifth wheel, so the trailer is raised slightly when the dolly is pushed under it.",
+      "explanation": "The trailer height must be slightly lower than the center of the fifth wheel, so the trailer is raised slightly when the dolly is pushed under it.",
       "source": "CDL Manual section 7.2"
     },
     {
@@ -524,7 +524,7 @@
         "The sleeper berth",
         "The cargo door seals only",
         "That the air lines are supported and the glad hands are properly connected",
-        "The radio aerial"
+        "The radio antenna"
       ],
       "answerIndex": 2,
       "explanation": "On doubles and triples there are more parts to check, including the shut-off valves, the dolly air tank drain, the air lines and glad hands, the pintle hook, safety chains and light cords.",

@@ -19,7 +19,7 @@ E Buses must not have recapped or regrooved tires on the front wheels. Check the
 S 4.1
 
 Q Which of these does the inside of a bus need to be checked for before a trip?
-- The colour of the seat covers
+- The color of the seat covers
 * Secure handholds and railings, safe floor covering, working signaling devices and emergency exit handles
 - The volume of the radio
 - The temperature setting of the heater
@@ -149,7 +149,7 @@ E Buses must never carry explosives in the space occupied by people, except smal
 S 4.2
 
 Q What does the standee line mark?
-- Where passengers queue to board
+- Where passengers line up to board
 - Where wheelchairs must be secured
 - The edge of the step-down between the seats and the aisle
 * The point forward of which no rider may stand
@@ -224,7 +224,7 @@ S 4.3
 
 Q What can happen if you take a curve too fast in a bus?
 * With good traction it may roll over, and with poor traction it may slide off the curve
-- Nothing, because buses have a low centre of gravity
+- Nothing, because buses have a low center of gravity
 - Only the passengers feel uncomfortable
 - The brakes lock automatically
 E Crashes on curves that kill people often come from too much speed. With good traction the bus may roll over; with poor traction it may slide off the curve. Reduce speed for curves.

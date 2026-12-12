@@ -135,17 +135,17 @@ S 7.2
 Q Before you back the converter dolly under the rear trailer, what should you make sure of?
 * That the rear trailer's brakes are locked and/or its wheels are chocked
 - That the rear trailer's landing gear is fully raised
-- That the shut-off valves at the rear of the first trailer are already fully closed
+- That the dolly's safety chains are already hooked to the rear trailer
 - That the dolly's pintle hook is unlocked
 E Make sure the trailer brakes are locked and/or the wheels chocked, and that the trailer height is correct, before backing the converter dolly under the rear trailer.
 S 7.2
 
 Q How high should the rear trailer be before you back the converter dolly under it?
 - Exactly level with the top of the dolly's fifth wheel
-* Slightly lower than the centre of the dolly's fifth wheel, so the trailer is raised slightly as the dolly goes under
+* Slightly lower than the center of the dolly's fifth wheel, so the trailer is raised slightly as the dolly goes under
 - Well above the dolly's fifth wheel
 - Resting on its nose on the ground
-E The trailer height must be slightly lower than the centre of the fifth wheel, so the trailer is raised slightly when the dolly is pushed under it.
+E The trailer height must be slightly lower than the center of the fifth wheel, so the trailer is raised slightly when the dolly is pushed under it.
 S 7.2
 
 Q After backing the converter dolly under the rear trailer, why do you raise the landing gear slightly off the ground before testing the coupling?
@@ -298,7 +298,7 @@ Q Besides the usual coupling checks, which of these must you also check on doubl
 - The sleeper berth
 - The cargo door seals only
 * That the air lines are supported and the glad hands are properly connected
-- The radio aerial
+- The radio antenna
 E On doubles and triples there are more parts to check, including the shut-off valves, the dolly air tank drain, the air lines and glad hands, the pintle hook, safety chains and light cords.
 S 7.3
 

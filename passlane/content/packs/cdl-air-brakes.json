@@ -471,7 +471,7 @@
         "Stop and park safely, and have the system repaired before going on"
       ],
       "answerIndex": 3,
-      "explanation": "A dual system has enough air to stop the vehicle safely if one half fails, but you should stop, park safely and have the system repaired.",
+      "explanation": "If one system is very low on pressure, either the front or the rear brakes will not be working fully, so it will take you longer to stop. Bring the vehicle to a safe stop and have the air brake system fixed.",
       "source": "CDL Manual section 5.2"
     },
     {
@@ -480,7 +480,7 @@
       "prompt": "During the engine compartment check, what should you check on a belt-driven air compressor?",
       "choices": [
         "The condition and tightness of the drive belt",
-        "The colour of the compressor oil",
+        "The color of the compressor oil",
         "That the compressor turns freely by hand with the belt removed",
         "The governor cut-out pressure"
       ],
@@ -808,7 +808,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Drain the air tanks at the end of each working day to remove moisture and oil, unless the vehicle has automatic drains.",
-      "source": "CDL Manual section 5.4"
+      "source": "CDL Manual section 5.1"
     },
     {
       "id": "ab-0057",

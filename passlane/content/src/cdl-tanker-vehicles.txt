@@ -28,7 +28,7 @@ S 8
 
 Q What is the most important thing to check for when you inspect a tank vehicle?
 * Leaks
-- The colour of the tank
+- The color of the tank
 - The brand of the tires
 - The height of the tank
 E Leaks are the most important item to check. Look under and around the vehicle for signs of any leaking.
@@ -45,7 +45,7 @@ S 8.1
 Q What should you check about the intake, discharge and cut-off valves?
 - Only that they are not rusty
 - That they are all open at all times
-- That they are painted the right colour
+- That they are painted the right color
 * That they are in the correct position before loading, unloading or moving the vehicle
 E Make sure the intake, discharge and cut-off valves are in the correct position before you load, unload or move the vehicle.
 S 8.1
@@ -75,7 +75,7 @@ E Check the pipes, connections and hoses for leaks, especially around the joints
 S 8.1
 
 Q Which of these is special-purpose equipment you should check if a tank vehicle has it?
-- A radio aerial
+- A radio antenna
 - The sleeper berth curtains
 - The cab air freshener
 * Grounding and bonding cables, vapor recovery kits and emergency shut-off systems
@@ -150,7 +150,7 @@ S 8.2
 
 Q When loading and unloading a tank divided by bulkheads, what must you pay attention to?
 * Weight distribution, so there is not too much weight on the front or rear of the vehicle
-- The colour of each compartment
+- The color of each compartment
 - Filling the rear compartment first every time
 - Keeping every compartment completely full
 E When loading and unloading the smaller tanks, pay attention to weight distribution. Do not put too much weight on the front or rear of the vehicle.
@@ -223,7 +223,7 @@ E Never load a cargo tank totally full. Liquids expand as they warm, and the roo
 S 8.2
 
 Q Why do different loads need different amounts of outage?
-- Because tanks come in different colours
+- Because tanks come in different colors
 - Because some drivers prefer fuller tanks
 - Because outage depends only on the length of the trip
 * Because different liquids expand by different amounts
@@ -240,7 +240,7 @@ S 8.2
 
 Q Which three things decide how much liquid you can load into a tank?
 - The price of the liquid, the size of the tires and the trailer length
-- The colour of the liquid, the time of day and the route
+- The color of the liquid, the time of day and the route
 - The tank's age, the driver's experience and the weather
 * How much the liquid will expand in transit, the weight of the liquid, and legal weight limits
 E The amount of liquid to load depends on how much it will expand in transit, its weight, and the legal weight limits.
@@ -256,12 +256,12 @@ S 8.2
 
 ## tank-driving | Safe driving rules for tankers
 
-Q Because of their high centre of gravity and liquid surge, how should tank vehicles be driven?
+Q Because of their high center of gravity and liquid surge, how should tank vehicles be driven?
 * Smoothly: start, slow down and stop very smoothly, and make smooth turns and lane changes
 - With quick, firm movements so the liquid cannot build up
 - Always in the left lane
 - At the posted speed in all conditions
-E Because of the high centre of gravity and the surge of liquid, start, slow down and stop very smoothly, and make smooth turns and lane changes.
+E Because of the high center of gravity and the surge of liquid, start, slow down and stop very smoothly, and make smooth turns and lane changes.
 S 8.3
 
 Q How should you use the brakes to control surge when you stop a tanker?
@@ -293,7 +293,7 @@ Q What can happen if you steer quickly while braking in a tank vehicle?
 * The vehicle may roll over
 - The tank vents will close
 - The brakes will release
-E Steering quickly while braking can roll a tank vehicle over because of its high centre of gravity and the surge of liquid.
+E Steering quickly while braking can roll a tank vehicle over because of its high center of gravity and the surge of liquid.
 S 8.3
 
 Q How should you drive a tank vehicle through a curve?

@@ -267,7 +267,7 @@ Q Why are students led toward the direction of oncoming traffic when they leave 
 * So they will not be hit by debris if another vehicle collides with the bus
 - Because traffic is lighter there
 - So they can see the driver
-E If another vehicle hits the bus, debris is thrown forward. Leading students off the road toward the oncoming traffic keeps them out of its path.
+E Leading students at least 100 feet off the road in the direction of oncoming traffic keeps them from being hit by debris if another vehicle collides with the bus.
 S 10.3
 
 Q The bus is on fire. Which way should you lead the students?
