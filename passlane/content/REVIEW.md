@@ -1,5 +1,12 @@
 # Content accuracy review (second reviewer)
 
+## Manual-text verification attempt (2026-12-12): NOT DONE, manual text not obtained
+
+- Manual edition used: **none**. The intended source was the FMCSA copy of the 2005 model CDL manual ("2005 CDL Driver Manual", July 2014 revision), https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/2005%20CDL%20Driver%20Manual%20-July%202014%20-%20FINAL.pdf. State reprints were also located (Maine https://www1.maine.gov/sos/licenses/cdlmanual.pdf, Rhode Island, Iowa, New Jersey, Utah, Massachusetts).
+- Why it failed: the session's network did not allow these hosts. After www.fmcsa.dot.gov was added to the session's allowed hosts, the FMCSA server returned "Access Denied" to the plain download, and the web-fetch tool still could not resolve the host.
+- Result: **0 of 471 questions were checked against manual text.** No question, key, explanation or section number was changed in this pass, because the rules forbid changing facts from memory. Everything below (the memory-only review and its "Needs human verification" list) is still **unverified**, and all 471 questions remain unchecked against the manual.
+- To finish: obtain the manual PDF by hand (any of the URLs above), then check the "Needs human verification" list first, then each pack in full.
+
 - Date: 2026-12-12
 - Scope: all eight v1 packs in `content/src/*.txt` (471 questions): every answer key, every distractor, every explanation and every `S` section number.
 - Reviewer: Team B worker 3, an AI model working independently of the two authors.
