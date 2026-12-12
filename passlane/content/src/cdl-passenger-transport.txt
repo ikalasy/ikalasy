@@ -77,17 +77,17 @@ E Secure baggage and freight so the driver can move freely, passengers can leave
 S 4.2
 
 Q Which hazardous materials may a bus carry?
-* Small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs
+* Small-arms ammunition, emergency hospital supplies and drugs
 - Liquid Class 6 poison in sealed bottles
 - Small amounts of tear gas
 - Any explosives, if they are in the baggage compartment
-E Buses may carry small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.
+E Buses may carry small-arms ammunition (the model manual describes it as labeled ORM-D, an older package marking), emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.
 S 4.2
 
 Q Which of these must a bus never carry?
 - Emergency hospital supplies
 - Prescription drugs
-- Small-arms ammunition labeled ORM-D
+- Small-arms ammunition in its consumer packaging
 * Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material
 E Buses must never carry Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material.
 S 4.2
@@ -124,7 +124,7 @@ Q How can you spot baggage that may contain hazardous materials?
 E Watch for cargo or baggage containing hazardous materials, and look for the diamond-shaped hazard labels. Most hazardous materials cannot be carried on a bus.
 S 4.2
 
-Q When may a bus carry small amounts of hazardous materials other than ORM-D small-arms ammunition, emergency hospital supplies and drugs?
+Q When may a bus carry small amounts of hazardous materials other than small-arms ammunition, emergency hospital supplies and drugs?
 - Whenever the passenger has a receipt for them
 * Only if the shipper cannot send them any other way
 - Only on night trips

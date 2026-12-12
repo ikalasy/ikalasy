@@ -147,13 +147,13 @@
       "topicId": "loading-trip-start",
       "prompt": "Which hazardous materials may a bus carry?",
       "choices": [
-        "Small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs",
+        "Small-arms ammunition, emergency hospital supplies and drugs",
         "Liquid Class 6 poison in sealed bottles",
         "Small amounts of tear gas",
         "Any explosives, if they are in the baggage compartment"
       ],
       "answerIndex": 0,
-      "explanation": "Buses may carry small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.",
+      "explanation": "Buses may carry small-arms ammunition (the model manual describes it as labeled ORM-D, an older package marking), emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.",
       "source": "CDL Manual section 4.2"
     },
     {
@@ -163,7 +163,7 @@
       "choices": [
         "Emergency hospital supplies",
         "Prescription drugs",
-        "Small-arms ammunition labeled ORM-D",
+        "Small-arms ammunition in its consumer packaging",
         "Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material"
       ],
       "answerIndex": 3,
@@ -229,7 +229,7 @@
     {
       "id": "pt-0015",
       "topicId": "loading-trip-start",
-      "prompt": "When may a bus carry small amounts of hazardous materials other than ORM-D small-arms ammunition, emergency hospital supplies and drugs?",
+      "prompt": "When may a bus carry small amounts of hazardous materials other than small-arms ammunition, emergency hospital supplies and drugs?",
       "choices": [
         "Whenever the passenger has a receipt for them",
         "Only if the shipper cannot send them any other way",
