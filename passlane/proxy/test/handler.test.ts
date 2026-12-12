@@ -69,7 +69,9 @@ describe("Claude request", () => {
     const claude = up.claudeCalls();
     expect(claude).toHaveLength(1);
     expect(claude[0].url).toBe("https://api.anthropic.com/v1/messages");
-    expect(claude[0].headers.get("x-api-key")).toBe(DUMMY_ANTHROPIC_KEY);
+    // The SDK (v1.x) sends the key as "Authorization: Bearer"; older versions used x-api-key.
+    const sentKey = claude[0].headers.get("x-api-key") ?? claude[0].headers.get("authorization")?.replace(/^Bearer /, "");
+    expect(sentKey).toBe(DUMMY_ANTHROPIC_KEY);
     expect(claude[0].headers.get("anthropic-version")).toBeTruthy();
 
     const raw = claude[0].body!;

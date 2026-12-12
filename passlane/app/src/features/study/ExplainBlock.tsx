@@ -1,0 +1,99 @@
+/**
+ * "Explain this differently" under a revealed answer. Plus only; free users see it as a Plus
+ * feature that opens the paywall. Every proxy outcome has calm inline copy; when the proxy is
+ * not configured the feature is shown as unavailable instead of failing silently.
+ */
+import { router } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { ActivityIndicator, View } from 'react-native';
+import { explainDifferently, isExplainConfigured } from '../../ai/explainClient';
+import { Button, colors, InlineNote, space, Tag, Text } from '../../ui';
+import { explainView, paywallHref, type ExplainView } from './helpers';
+
+function safeConfigured(): boolean {
+  try { return isExplainConfigured(); } catch { return false; }
+}
+
+export function ExplainBlock(props: {
+  questionId: string; chosenIndex: number | null; isPlus: boolean; installId: string; appUserId: string;
+}) {
+  const [state, setState] = useState<{ phase: 'idle' } | { phase: 'loading' } | { phase: 'done'; view: ExplainView }>({ phase: 'idle' });
+  const alive = useRef(true);
+  useEffect(() => () => { alive.current = false; }, []);
+
+  if (!props.isPlus) {
+    return (
+      <View style={{ marginTop: space.md, gap: space.sm }}>
+        <Button
+          label="Explain this differently"
+          variant="secondary"
+          icon="lock"
+          compact
+          testID="ai-explain"
+          accessibilityLabel="Explain this differently. PassLane Plus feature."
+          accessibilityHint="Opens the upgrade screen"
+          onPress={() => router.push(paywallHref('aiExplain'))}
+        />
+        <Tag label="Plus feature" icon="lock" tone="lane" />
+      </View>
+    );
+  }
+
+  if (!safeConfigured()) {
+    return (
+      <View style={{ marginTop: space.md, gap: space.sm }}>
+        <Button label="Explain this differently" variant="secondary" icon="spark" compact disabled testID="ai-explain" onPress={() => undefined} />
+        <InlineNote tone="plain" testID="ai-explain-message">Alternative explanations are not available in this build. The explanation above still applies.</InlineNote>
+      </View>
+    );
+  }
+
+  const run = async () => {
+    setState({ phase: 'loading' });
+    let view: ExplainView;
+    try {
+      const r = await explainDifferently({
+        questionId: props.questionId,
+        chosenIndex: props.chosenIndex ?? -1,
+        installId: props.installId,
+        appUserId: props.appUserId,
+      });
+      view = explainView(r);
+    } catch {
+      view = explainView({ status: 'unavailable' });
+    }
+    if (alive.current) setState({ phase: 'done', view });
+  };
+
+  return (
+    <View style={{ marginTop: space.md, gap: space.sm }}>
+      {state.phase !== 'done' || state.view.kind === 'message' ? (
+        <Button
+          label={state.phase === 'loading' ? 'Asking for another explanation' : 'Explain this differently'}
+          variant="secondary"
+          icon="spark"
+          compact
+          loading={state.phase === 'loading'}
+          testID="ai-explain"
+          onPress={run}
+        />
+      ) : null}
+      {state.phase === 'loading' ? (
+        <View style={{ flexDirection: 'row', gap: space.sm, alignItems: 'center' }} accessibilityLiveRegion="polite">
+          <ActivityIndicator color={colors.asphalt} />
+          <Text variant="small" color={colors.muted}>Writing another explanation…</Text>
+        </View>
+      ) : null}
+      {state.phase === 'done' && state.view.kind === 'text' ? (
+        <View testID="ai-explain-result" style={{ gap: space.xs, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: space.md }}>
+          <Text variant="label" color={colors.info}>Another way to see it</Text>
+          <Text accessibilityLiveRegion="polite">{state.view.text}</Text>
+          <Text variant="small" color={colors.muted}>{state.view.remaining}</Text>
+        </View>
+      ) : null}
+      {state.phase === 'done' && state.view.kind === 'message' ? (
+        <InlineNote tone="plain" testID="ai-explain-message">{state.view.text}</InlineNote>
+      ) : null}
+    </View>
+  );
+}

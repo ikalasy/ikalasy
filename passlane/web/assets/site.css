@@ -65,6 +65,7 @@ p { margin: 0 0 1em; }
 .lede { font-size: 1.15rem; max-width: 40rem; }
 .small { font-size: .9rem; color: var(--muted); }
 main > section, main > header, main > .facts { margin-block: 2.5rem; }
+main > .crumbs + .page-head { margin-top: 1rem; }
 
 /* header */
 .site-header { background: var(--guide); color: var(--on-guide); border-bottom: 4px solid var(--amber); }
@@ -79,9 +80,10 @@ main > section, main > header, main > .facts { margin-block: 2.5rem; }
 @media (max-width: 30rem) { .top-nav a:not(.nav-play) { display: none; } }
 
 /* breadcrumbs */
-.crumbs ol { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: .25rem .5rem; font-size: .9rem; color: var(--muted); }
+.crumbs ol { list-style: none; padding: 0; margin: .75rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .5rem; font-size: .9rem; color: var(--muted); }
+.crumbs li { display: flex; align-items: center; min-height: 44px; }
 .crumbs li + li::before { content: "›"; margin-right: .5rem; }
-.crumbs a { display: inline-block; padding-block: .6rem; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .7rem 1.2rem; border-radius: 10px; font: 700 1.02rem/1.2 var(--body); text-decoration: none; cursor: pointer; border: 2px solid transparent; text-align: center; }
@@ -144,6 +146,7 @@ a.route:hover .route-title { text-decoration: underline; }
 .route .arrow { color: var(--guide); }
 .route-static { grid-template-columns: 1fr auto; border-left-color: var(--line); }
 .routes.compact { margin-bottom: 0; }
+.after h3 { margin-top: 2rem; }
 
 /* packs */
 .pack-grid { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .9rem; }
@@ -191,11 +194,11 @@ a.route:hover .route-title { text-decoration: underline; }
 
 /* interactive mode */
 .is-live .choices > li { padding: 0; display: block; }
-.choice { width: 100%; display: flex; gap: .75rem; align-items: center; text-align: left; min-height: 56px; padding: .65rem .8rem; background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: 10px; font: 500 1.02rem/1.35 var(--body); cursor: pointer; }
+.choice { width: 100%; display: grid; grid-template-columns: auto 1fr; column-gap: .75rem; row-gap: .4rem; align-items: center; text-align: left; min-height: 56px; padding: .65rem .8rem; background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: 10px; font: 500 1.02rem/1.35 var(--body); cursor: pointer; }
 .choice:hover:not([aria-disabled]) { border-color: var(--guide); background: var(--right-bg); }
 .choice[aria-disabled] { cursor: default; }
-.choice .choice-text { flex: 1; }
-.choice .tag { flex: none; font: 800 .7rem/1.1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: .3rem .45rem; border-radius: 5px; }
+.choice .choice-text { min-width: 0; }
+.choice .tag { grid-column: 2; justify-self: start; font: 800 .7rem/1.1 var(--mono); text-transform: uppercase; letter-spacing: .06em; padding: .3rem .45rem; border-radius: 5px; }
 .choice.is-right { border-color: var(--right); background: var(--right-bg); border-width: 3px; }
 .choice.is-right .letter { background: var(--right); border-color: var(--right); color: var(--surface); }
 .choice.is-right .tag { background: var(--right); color: var(--surface); }
@@ -209,6 +212,8 @@ a.route:hover .route-title { text-decoration: underline; }
 .btn-next { background: var(--ink); color: var(--paper); margin-top: 1rem; width: 100%; }
 @media (min-width: 44rem) { .btn-next { width: auto; } }
 
+.is-live .q-count { display: none; }
+.is-live .q, .summary, .quiz { scroll-margin-top: 5.5rem; }
 .quiz-bar { position: sticky; top: 0; z-index: 2; background: var(--paper); padding: .6rem 0 .7rem; margin-bottom: .5rem; border-bottom: 2px solid var(--line); }
 .quiz-progress { display: flex; gap: .5rem; flex-wrap: wrap; font: 700 .9rem/1.2 var(--mono); margin: 0 0 .5rem; }
 .lanes { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
@@ -238,3 +243,4 @@ a.route:hover .route-title { text-decoration: underline; }
   .site-header, .site-footer, .quiz-bar, .btn { display: none !important; }
   .answer[open] .answer-body { display: block; }
 }
+.feedback .answer-body { border-left: 0; padding-left: 0; }

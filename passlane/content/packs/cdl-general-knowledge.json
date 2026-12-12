@@ -1021,7 +1021,7 @@
       "topicId": "driving-conditions",
       "prompt": "In very hot weather, how often should you inspect your tires?",
       "choices": [
-        "Only when you stop for fuel",
+        "Once a day",
         "Every two hours or every 100 miles",
         "Every 500 miles",
         "Only at the start and end of each day's driving"

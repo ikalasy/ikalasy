@@ -12,5 +12,12 @@
     "description": "How air brake systems work, how to inspect them and how to use them safely, for drivers of any vehicle with air brakes.",
     "free": false,
     "questionCount": 57
+  },
+  {
+    "packId": "cdl-combination-vehicles",
+    "title": "Combination Vehicles",
+    "description": "Driving, coupling, uncoupling and inspecting tractor-trailers and other combination vehicles, including their trailer air brakes.",
+    "free": false,
+    "questionCount": 55
   }
 ]
