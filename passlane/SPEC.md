@@ -12,16 +12,35 @@ It is an exam-prep engine driven by content packs, so other exams can be added l
 - Retention: forgiving streak (one automatic freeze per week, never sold), a readiness
   score per topic, visible cumulative progress. Notifications are opt-in, capped at one a
   day, at a time the user picks, with informative copy and no guilt.
-- Monetisation: free tier = General Knowledge daily session plus one full practice test.
-  PassLane Plus unlocks all topics, unlimited practice tests, exam simulator, missed-question
-  review and AI "explain this differently". Plans: annual $39.99 with 7-day free trial
-  (pre-selected, shown with its per-month equivalent) and monthly $7.99 with no trial.
+- Monetisation, three tiers (owner's decision, 2026-12-13; replaces the earlier two-tier plan):
+  - **Free**: the General Knowledge pack; study mode (daily session, topic sessions) capped at
+    30 answered questions per local day; 10 practice tests in total (a test is spent on its
+    first answer); ads shown.
+  - **Full Unlock**, one-time purchase, $4.99 (product `passlane_full_unlock`, non-consumable,
+    entitlement `unlock`): all eight packs, unlimited practice tests, the exam simulator and
+    missed-question review. The daily study cap and ads still apply.
+  - **PassLane Pro**, subscription (entitlement `pro`; products `passlane_pro_annual` $39.99
+    with a 7-day free trial, pre-selected and shown with its per-month equivalent, and
+    `passlane_pro_monthly` $7.99 with no trial): everything in Full Unlock, plus no daily
+    study cap, no ads, and AI "explain this differently".
+- Limits are honest: the screen that stops the user says what the limit is, when it resets
+  (midnight local time) and what removes it; questions already answered stay reviewable.
+  Missed questions due for review still appear inside the cap; the cap never deletes progress.
+- Ads (free and Full Unlock users only): a banner on the Today, Practice and result screens
+  and at most one interstitial after a finished practice test or exam. Never during a
+  question, never on onboarding, the demo or the paywall, no rewarded ads, no ad that covers
+  controls. Google Mobile Ads with Google's consent (UMP) flow before the first request; ads
+  marked for a general, non-child audience. Test ad unit ids are used unless real ids are
+  supplied by environment variables. No ads on web.
 - Paywall honesty: shown after a 3-5 screen onboarding quiz and a first-value demo; visible
-  close button from the first frame; price after trial, renewal period and "cancel anytime
-  in Google Play" in body-size text; no countdown timers, no fake discounts, no weekly plan.
+  close button from the first frame; the one-time unlock and the Pro plans are shown side by
+  side with what each includes; for Pro, price after trial, renewal period and "cancel
+  anytime in Google Play" in body-size text; the one-time price is labelled "one-time
+  purchase, not a subscription"; no countdown timers, no fake discounts, no weekly plan.
 - Sharing: a result card (score, topic, streak) the user can share, carrying the app name
   and link.
-- No loot boxes, energy timers, ads, or paid randomness.
+- No loot boxes, paid randomness, rewarded ads, or timers that sell refills (the daily study cap
+  resets by itself and nothing consumable is sold to extend it).
 
 ## Layout
 
@@ -49,7 +68,7 @@ change state (no commit, push, checkout, stash); the lead session commits.
   "title": "General Knowledge",
   "description": "one sentence",
   "version": 1,
-  "free": true,                             // true only for cdl-general-knowledge
+  "free": true,                             // true only for cdl-general-knowledge (the free tier's pack)
   "passMark": 0.8,
   "examQuestionCount": 50,                  // length of a simulated test
   "topics": [ { "id": "vehicle-inspection", "title": "Vehicle inspection" } ],
@@ -80,7 +99,7 @@ products, and every one carries a `source` so a human can check it before releas
 
 `POST {PROXY_URL}/v1/explain`
 Request: `{ "questionId": string, "chosenIndex": number, "installId": string }`
-Header: `Authorization: Bearer <RevenueCat app user id>` (the proxy checks the Plus entitlement
+Header: `Authorization: Bearer <RevenueCat app user id>` (the proxy checks the `pro` entitlement
 server-side and enforces a daily per-user quota).
 Response 200: `{ "explanation": string, "remainingToday": number }`
 Errors: 401 not entitled, 429 quota reached, 400 unknown question; body `{ "error": string }`.
@@ -90,9 +109,11 @@ without the proxy (the feature just shows as unavailable).
 
 ## Billing contract
 
-The app talks to a `BillingService` interface with two implementations: RevenueCat
-(`react-native-purchases`) for device builds and an in-memory mock for tests and the web
-preview. Entitlement id `plus`; product ids `passlane_plus_annual`, `passlane_plus_monthly`.
+The app talks to a `BillingService` interface with implementations for RevenueCat
+(`react-native-purchases`) on device builds, an in-memory mock for tests and the web
+preview, and an "unavailable" service for builds without a key. Entitlements: `pro`
+(subscription) and `unlock` (one-time). Products: `passlane_pro_annual`,
+`passlane_pro_monthly`, `passlane_full_unlock`. Pro implies everything `unlock` grants.
 
 ## Verification
 
