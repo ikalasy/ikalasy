@@ -83,7 +83,7 @@
         "The rear trailer is twice as likely to turn over as the tractor"
       ],
       "answerIndex": 3,
-      "explanation": "Rearward amplification describes how strongly a quick steering movement is magnified toward the rear. A value of 2.0 means the rear trailer is twice as likely to turn over as the tractor.",
+      "explanation": "Rearward amplification causes the crack-the-whip effect in a quick lane change. In the manual's chart, a value of 2.0 means the rear trailer is twice as likely to turn over as the tractor; triples are rated 3.5.",
       "source": "CDL Manual section 6.1"
     },
     {
@@ -532,7 +532,7 @@
       ],
       "answerIndex": 3,
       "explanation": "With ABS on the tractor only you should keep steering control and are less likely to jackknife, but keep your eye on the trailer and let up on the brakes, if you safely can, if it starts to swing out.",
-      "source": "CDL Manual section 6.3"
+      "source": "CDL Manual section 5.4"
     },
     {
       "id": "cv-0037",
@@ -764,7 +764,7 @@
       "prompt": "How do you test the trailer service brakes?",
       "choices": [
         "Pull out the trailer air supply control at speed",
-        "Watch the trailer brakes from outside while a helper presses the pedal",
+        "Fan the brake pedal with the engine off until the trailer air supply control pops out",
         "Apply the tractor parking brake while moving",
         "Move forward slowly and apply the trailer brakes with the hand control; you should feel them come on"
       ],

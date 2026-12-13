@@ -16,7 +16,7 @@ Q What is the most important reason to inspect your vehicle before a trip?
 - To avoid being charged for damage by your employer
 - To reduce fuel use
 E A defect found during an inspection can be fixed before it causes a breakdown or a crash on the road. Safety is the most important reason for inspecting.
-S 2.1
+S 2.1.1
 
 Q What is the minimum tread depth required in every major groove of a front tire?
 - 1/32 inch
@@ -24,7 +24,7 @@ Q What is the minimum tread depth required in every major groove of a front tire
 * 4/32 inch
 - 6/32 inch
 E Front tires need at least 4/32 inch of tread in every major groove. Other tires need at least 2/32 inch.
-S 2.1
+S 2.1.3
 
 Q What is the minimum tread depth for tires that are not on the front (steering) axle?
 * 2/32 inch
@@ -32,7 +32,7 @@ Q What is the minimum tread depth for tires that are not on the front (steering)
 - 5/32 inch
 - 1/32 inch
 E Tires other than the front tires must have at least 2/32 inch of tread. No fabric should show through the tread or sidewall.
-S 2.1
+S 2.1.3
 
 Q During an inspection you see rust trails around some wheel nuts. What might this mean?
 - The wheel has recently been repainted
@@ -40,7 +40,7 @@ Q During an inspection you see rust trails around some wheel nuts. What might th
 - The brakes on that wheel are overheating
 * The wheel nuts may be loose
 E Rust around wheel nuts can be a sign that the nuts are loose, so check their tightness. After a tire change, stop a short while later and re-check the nuts.
-S 2.1
+S 2.1.3
 
 Q How much steering wheel play is too much?
 - More than 2 degrees
@@ -48,7 +48,7 @@ Q How much steering wheel play is too much?
 * More than 10 degrees
 - More than 30 degrees
 E Steering wheel play of more than 10 degrees (about 2 inches of movement at the rim of a 20-inch wheel) can make the vehicle hard to steer.
-S 2.1
+S 2.1.3
 
 Q Which of these is a tire problem you should look for?
 - Dual tires that do not touch each other
@@ -56,7 +56,7 @@ Q Which of these is a tire problem you should look for?
 - Valve stems that are fitted with caps
 - Tread deeper than the legal minimum
 E Radial and bias-ply tires should not be used together. Also look for mismatched sizes, cuts or other damage, tread separation, damaged valve stems, and dual tires that touch each other.
-S 2.1
+S 2.1.3
 
 Q Which emergency equipment must your vehicle carry?
 - A first-aid kit, a tow chain, a spare tire and a jack
@@ -64,7 +64,7 @@ Q Which emergency equipment must your vehicle carry?
 - Tire chains, a shovel and a tow strap
 * A fire extinguisher, spare fuses and warning devices
 E The required emergency equipment is at least one fire extinguisher, spare electrical fuses (unless the vehicle uses circuit breakers), and warning devices for parked vehicles such as three reflective warning triangles.
-S 2.1
+S 2.1.3
 
 Q Why is a leaking exhaust system dangerous?
 - It makes the engine run cold
@@ -72,7 +72,7 @@ Q Why is a leaking exhaust system dangerous?
 * It can let poisonous fumes into the cab or sleeper berth
 - It drains air from the brake system and lowers tank pressure
 E A broken or leaking exhaust system can let poisonous fumes into the cab or sleeper berth. Check for loose, broken or missing pipes, mufflers and mounting parts.
-S 2.1
+S 2.1.3
 
 Q When you check hydraulic brakes, you pump the pedal three times, then press firmly and hold for five seconds. What should the pedal do?
 - Sink slowly toward the floor as you hold it
@@ -80,7 +80,7 @@ Q When you check hydraulic brakes, you pump the pedal three times, then press fi
 - Pulse against your foot
 - Rise back toward you
 E With hydraulic brakes the pedal should not move while you hold firm pressure on it. If it does, there may be a leak or another problem that must be fixed before you drive.
-S 2.1
+S 2.1.5
 
 Q How do you test that the parking brake will hold the vehicle?
 - Set it on a steep hill, then step out and watch whether the vehicle moves
@@ -88,7 +88,7 @@ Q How do you test that the parking brake will hold the vehicle?
 - Release it and see whether the vehicle rolls
 * Set it, then gently try to pull forward against it
 E With your safety belt fastened, set the parking brake and gently pull against it in a low gear. The vehicle should not move.
-S 2.1
+S 2.1.5
 
 Q You test the service brakes by moving forward at about 5 mph and pressing the brake pedal firmly. What can it mean if the vehicle pulls to one side?
 * There may be a brake problem
@@ -96,7 +96,7 @@ Q You test the service brakes by moving forward at about 5 mph and pressing the 
 - The fuel tank is nearly empty
 - This is normal for a heavy vehicle
 E Pulling to one side or the other when you brake can mean brake trouble. An unusual pedal feel or a delayed stopping action can also point to a problem.
-S 2.1
+S 2.1.5
 
 Q Besides watching your gauges, what should you check each time you stop during a trip?
 - Only the fuel level
@@ -104,7 +104,7 @@ Q Besides watching your gauges, what should you check each time you stop during 
 * Tires, wheels, brakes, lights, trailer connections and cargo securement
 - Nothing, unless a warning light is on
 E Whenever you stop, check the critical items: tires, wheels and rims, brakes, lights and reflectors, brake and electrical connections to the trailer, coupling devices, and cargo securement devices.
-S 2.1
+S 2.1.2
 
 Q What can happen if a federal or state inspector judges your vehicle to be unsafe?
 - You are given a week to arrange repairs
@@ -112,7 +112,7 @@ Q What can happen if a federal or state inspector judges your vehicle to be unsa
 - You may continue as long as you drive under 45 mph
 - Nothing happens until your next scheduled inspection
 E Federal and state inspectors may inspect your vehicle, and if they judge it to be unsafe they will put it out of service until it is repaired.
-S 2.1
+S 2.1.1
 
 Q Which three kinds of vehicle inspection should a driver carry out?
 - Weekly, monthly and yearly
@@ -120,7 +120,7 @@ Q Which three kinds of vehicle inspection should a driver carry out?
 * Pre-trip, during the trip, and after the trip
 - Roadside, weigh-station and terminal inspections
 E A pre-trip inspection finds problems before you set out, checks during the trip catch problems that develop on the road, and an after-trip inspection lets you report anything that needs repair.
-S 2.1
+S 2.1.2
 
 ## vehicle-control | Basic control and shifting
 
@@ -130,7 +130,7 @@ Q What should you do to stop a manual-transmission vehicle from rolling back whe
 * Partly engage the clutch before taking your right foot off the brake
 - Put the transmission in neutral, release the brake and let the vehicle settle back
 E Partly engaging the clutch before you take your foot off the brake keeps the vehicle from rolling back. Apply the parking brake when needed to hold the vehicle.
-S 2.2
+S 2.2.1
 
 Q Your drive wheels start to spin as you pull away on a slippery surface. What should you do?
 - Press the accelerator further
@@ -138,7 +138,7 @@ Q Your drive wheels start to spin as you pull away on a slippery surface. What s
 - Brake hard
 - Shift to a higher gear and accelerate
 E If the drive wheels begin to spin, take your foot off the accelerator. Speeding up gently and gradually keeps traction when grip is poor.
-S 2.2
+S 2.2.1
 
 Q How should you hold the steering wheel?
 - With one hand at the top of the wheel
@@ -146,7 +146,7 @@ Q How should you hold the steering wheel?
 - With both hands close together at the bottom of the wheel
 * Firmly with both hands, on opposite sides of the wheel
 E Hold the wheel firmly with both hands on opposite sides. If you hit a curb or pothole, the wheel could pull out of your hands unless you have a firm hold.
-S 2.2
+S 2.2.2
 
 Q Why should you back toward the driver's side whenever you can?
 * You can see better out of the side window
@@ -154,7 +154,7 @@ Q Why should you back toward the driver's side whenever you can?
 - It puts less strain on the steering gear and tires
 - It is quicker
 E Backing toward the right side is dangerous because you cannot see as well. Backing toward the driver's side lets you watch the rear of your vehicle through the side window.
-S 2.2
+S 2.2.4
 
 Q Which is good practice when you have to back up?
 - Back quickly so that you block traffic for less time
@@ -162,7 +162,7 @@ Q Which is good practice when you have to back up?
 * Back slowly in the lowest reverse gear
 - Lean out of the door and steer with one hand
 E Back slowly in the lowest reverse gear so you can correct steering errors and stop quickly. Use the mirrors on both sides and a helper when possible, because there are blind spots you cannot see.
-S 2.2
+S 2.2.4
 
 Q What is the safest approach to backing?
 - Always back rather than drive around the block
@@ -170,7 +170,7 @@ Q What is the safest approach to backing?
 - Back only at night, when lights make you easier to see
 * Avoid backing whenever you can
 E Because you cannot see everything behind your vehicle, backing is always dangerous. Avoid it when you can, such as by choosing a parking spot you can pull forward out of.
-S 2.2
+S 2.2.4
 
 Q You are about to drive down a long, steep hill. When should you shift down?
 * Before you start down the hill
@@ -178,7 +178,7 @@ Q You are about to drive down a long, steep hill. When should you shift down?
 - Only if the brakes begin to fade
 - After you reach the bottom
 E Slow down and shift to a gear in which you can control your speed without using the brakes hard before starting down. Once speed has built up you may not be able to downshift.
-S 2.3
+S 2.3.1
 
 Q When should you downshift for a curve?
 - In the middle of the curve
@@ -186,7 +186,7 @@ Q When should you downshift for a curve?
 * Before you enter the curve
 - You should not change gear for curves
 E Slow to a safe speed and downshift to the right gear before entering a curve. This lets you use some power through the curve to keep the vehicle stable.
-S 2.3
+S 2.3.1
 
 Q What does a retarder do?
 - It gives extra power for climbing hills
@@ -194,7 +194,7 @@ Q What does a retarder do?
 - It stops the wheels locking up when you brake hard on a slippery road
 - It adjusts the brakes automatically
 E Retarders (exhaust, engine, hydraulic or electric) help slow the vehicle and reduce brake wear. They give another way to slow down without the service brakes.
-S 2.3
+S 2.3.4
 
 Q When should you turn the retarder off?
 - On long downgrades
@@ -202,7 +202,7 @@ Q When should you turn the retarder off?
 - On dry highways
 * When the road is wet, icy or snow covered
 E When the drive wheels have poor traction, a retarder may cause them to skid. Turn it off whenever the road is wet, icy or snow covered.
-S 2.3
+S 2.3.4
 
 ## seeing-communicating | Seeing and communicating
 
@@ -212,7 +212,7 @@ Q How far ahead should you look when driving?
 * 12 to 15 seconds
 - 30 to 40 seconds
 E Good drivers look 12 to 15 seconds ahead, which is the distance the vehicle will travel in that time. Looking that far gives you time to spot problems and react.
-S 2.4
+S 2.4.1
 
 Q At highway speeds, about how far is 12 to 15 seconds ahead?
 - About one block
@@ -220,7 +220,7 @@ Q At highway speeds, about how far is 12 to 15 seconds ahead?
 - About one and a half miles
 - About 100 feet
 E At lower speeds 12 to 15 seconds is about one block. At highway speeds it is about a quarter of a mile.
-S 2.4
+S 2.4.1
 
 Q How do objects appear in a convex (curved, "spot") mirror?
 - Larger and closer than they really are
@@ -228,7 +228,7 @@ Q How do objects appear in a convex (curved, "spot") mirror?
 - Upside down
 * Smaller and farther away than they really are
 E Convex mirrors show a wider area than flat mirrors, but everything in them looks smaller and farther away than it really is.
-S 2.4
+S 2.4.2
 
 Q How often should you check your mirrors while driving?
 - Only when you are about to change lanes or make a turn
@@ -236,7 +236,7 @@ Q How often should you check your mirrors while driving?
 - Only when you are backing
 - Once every few miles
 E Check your mirrors regularly to know what is beside and behind you, and check them more often in special situations such as lane changes, turns, merges and tight maneuvers.
-S 2.4
+S 2.4.2
 
 Q When should you signal for a turn?
 - As you begin to turn the wheel
@@ -244,7 +244,7 @@ Q When should you signal for a turn?
 * Well before the turn, and until it is complete
 - After you have started to slow down
 E Signal early, well before you turn, signal continuously, and cancel the signal once the turn is finished. Early signaling is the best way to keep others from trying to pass you.
-S 2.5
+S 2.5.1
 
 Q What should you do after you finish a turn?
 - Leave the signal on for the next turn
@@ -252,7 +252,7 @@ Q What should you do after you finish a turn?
 - Sound the horn
 - Switch on your four-way flashers
 E Do not forget to turn the signal off after you have turned, if your vehicle does not have self-canceling signals. A signal left on misleads other drivers.
-S 2.5
+S 2.5.1
 
 Q You see a hazard ahead that will make you slow down. How can you warn drivers behind you?
 - Switch your headlights off and on
@@ -260,7 +260,7 @@ Q You see a hazard ahead that will make you slow down. How can you warn drivers 
 - Move to the center of the road
 * Tap the brake pedal lightly a few times
 E A few light taps on the brake pedal, enough to flash the brake lights, warn following drivers that you are going to slow down. Use the four-way flashers when you are driving very slowly or are stopped.
-S 2.5
+S 2.5.1
 
 Q Should you signal other drivers to tell them it is safe to pass you?
 * No. You could cause a crash, so do not direct traffic
@@ -268,7 +268,7 @@ Q Should you signal other drivers to tell them it is safe to pass you?
 - Yes, by flashing your headlights when the road ahead is clear
 - Yes, by waving them past
 E Some drivers try to help by signaling when it is safe to pass. You should not do this, because you could cause a crash and you could be blamed for it.
-S 2.5
+S 2.5.1
 
 Q You are about to pass a vehicle, pedestrian or cyclist. What should you assume?
 - That they have seen you
@@ -276,7 +276,7 @@ Q You are about to pass a vehicle, pedestrian or cyclist. What should you assume
 * That they do not see you
 - That they will slow down
 E Whenever you pass, assume the other person does not see you and could suddenly move in front of you. When it is legal, tap the horn lightly or, at night, flash your lights from low to high beam and back.
-S 2.5
+S 2.5.2
 
 Q You have to stop on the shoulder of a road. Within how long must you put out your emergency warning devices?
 - 5 minutes
@@ -284,7 +284,7 @@ Q You have to stop on the shoulder of a road. Within how long must you put out y
 - 30 minutes
 - One hour
 E If you must stop on a road or the shoulder, turn on the four-way flashers and put out your emergency warning devices within ten minutes.
-S 2.5
+S 2.5.2
 
 Q You are stopped on a two-lane road that carries traffic in both directions. Where do the warning devices go?
 - All three within 10 feet of the rear of the vehicle
@@ -292,7 +292,7 @@ Q You are stopped on a two-lane road that carries traffic in both directions. Wh
 - One on the cab roof and two directly behind the vehicle
 * 10 feet from a corner, 100 feet behind and 100 feet ahead
 E On a two-lane road with traffic in both directions, or an undivided highway, place devices within 10 feet of the front or rear corner to mark the vehicle, and 100 feet behind and ahead of it on the shoulder or in your lane.
-S 2.5
+S 2.5.2
 
 Q You are stopped on a one-way or divided highway. Where do the warning devices go?
 * 10, 100 and 200 feet behind, toward approaching traffic
@@ -300,7 +300,7 @@ Q You are stopped on a one-way or divided highway. Where do the warning devices 
 - All three right beside the vehicle
 - 500 feet ahead of the vehicle
 E On a one-way or divided highway all the traffic comes from behind, so place the devices 10 feet, 100 feet and 200 feet toward the approaching traffic.
-S 2.5
+S 2.5.2
 
 ## speed-space | Speed and space management
 
@@ -310,7 +310,7 @@ Q Which three distances add up to your total stopping distance?
 - Reaction distance, braking distance and the length of the vehicle
 - Sight distance, perception distance and braking distance
 E Total stopping distance is perception distance (seeing and recognizing the hazard) plus reaction distance (moving your foot to the brake) plus braking distance.
-S 2.6
+S 2.6.1
 
 Q If you double your speed, about how much more distance do you need to stop?
 - About the same distance
@@ -318,7 +318,7 @@ Q If you double your speed, about how much more distance do you need to stop?
 * About four times the distance
 - About ten times the distance
 E Whenever you double your speed it takes about four times as much distance to stop, and the vehicle has about four times the destructive power in a crash.
-S 2.6
+S 2.6.1
 
 Q At 55 mph on dry pavement with good brakes, about how far does a heavy vehicle travel in total before it stops?
 - About 150 feet
@@ -326,7 +326,7 @@ Q At 55 mph on dry pavement with good brakes, about how far does a heavy vehicle
 - About 300 feet
 * About 420 feet
 E At 55 mph, perception distance (about 142 feet), reaction distance (about 61 feet) and braking distance (about 216 feet) add up to roughly 419 feet, about the length of a football field.
-S 2.6
+S 2.6.1
 
 Q How does an empty truck compare with a loaded one for stopping?
 * It can take longer to stop
@@ -334,7 +334,7 @@ Q How does an empty truck compare with a loaded one for stopping?
 - It stops in exactly the same distance
 - It cannot skid
 E The brakes, tires, springs and shock absorbers on heavy vehicles are designed to work best when the vehicle is fully loaded. An empty truck has less traction, so it can need a greater stopping distance.
-S 2.6
+S 2.6.1
 
 Q By about how much should you reduce your speed on a wet road?
 - Not at all
@@ -342,7 +342,7 @@ Q By about how much should you reduce your speed on a wet road?
 * By about one-third
 - By about three-quarters
 E Wet roads can double stopping distance. Reduce your speed by about one-third on a wet road.
-S 2.6
+S 2.6.2
 
 Q By how much should you reduce your speed on packed snow?
 - By about 5 mph
@@ -350,7 +350,7 @@ Q By how much should you reduce your speed on packed snow?
 - By one-tenth
 - No reduction is needed with good tires
 E On packed snow reduce speed by a half or more. If the surface is icy, reduce speed to a crawl and stop driving as soon as you can safely do so.
-S 2.6
+S 2.6.2
 
 Q When is the road likely to be most slippery during rain?
 - After it has rained for several hours
@@ -358,7 +358,7 @@ Q When is the road likely to be most slippery during rain?
 - Rain makes no difference to grip
 * Just after the rain begins
 E Right after rain begins, the water mixes with oil left on the road by vehicles and makes the surface very slippery. As the rain continues, the oil is washed away.
-S 2.6
+S 2.6.2
 
 Q Your vehicle starts to hydroplane. What should you do?
 - Brake firmly
@@ -366,7 +366,7 @@ Q Your vehicle starts to hydroplane. What should you do?
 * Release the accelerator and push in the clutch
 - Steer sharply onto the shoulder to get out of the water
 E Do not use the brakes to slow down when hydroplaning. Releasing the accelerator and pushing in the clutch slows the vehicle and lets the wheels turn freely until they regain grip.
-S 2.6
+S 2.6.2
 
 Q How fast should you drive at night or in poor visibility?
 * Slow enough to stop within the distance you can see
@@ -374,7 +374,7 @@ Q How fast should you drive at night or in poor visibility?
 - 10 mph below the posted limit, whatever the conditions
 - At the speed of the vehicle in front
 E You should always be able to stop within the distance you can see ahead. Fog, rain and darkness may require you to slow down so that you can.
-S 2.6
+S 2.6.4
 
 Q You are driving a 40-foot vehicle at 35 mph in good conditions. What is the least following distance you should keep?
 - 2 seconds
@@ -382,7 +382,7 @@ Q You are driving a 40-foot vehicle at 35 mph in good conditions. What is the le
 * 4 seconds
 - 6 seconds
 E Keep at least one second for each 10 feet of vehicle length at speeds below 40 mph. A 40-foot vehicle therefore needs at least 4 seconds.
-S 2.7
+S 2.7.1
 
 Q You are driving a 60-foot vehicle at 55 mph in good conditions. What is the least following distance you should keep?
 - 4 seconds
@@ -390,7 +390,7 @@ Q You are driving a 60-foot vehicle at 55 mph in good conditions. What is the le
 - 6 seconds
 * 7 seconds
 E Allow one second for each 10 feet of vehicle length, then add one more second at speeds above 40 mph. For a 60-foot vehicle that is 6 seconds plus 1.
-S 2.7
+S 2.7.1
 
 Q Another driver is tailgating you. What is a safe way to deal with it?
 - Speed up to open a gap behind you
@@ -398,7 +398,7 @@ Q Another driver is tailgating you. What is a safe way to deal with it?
 - Flash your brake lights repeatedly
 - Brake sharply to warn them
 E Opening up room in front of you helps you avoid sudden changes of speed or direction, and makes it easier for the tailgater to get around you. Speeding up and tricks with lights make things worse.
-S 2.7
+S 2.7.2
 
 Q What should you know about posted clearance heights at bridges and overpasses?
 - They are always accurate
@@ -406,7 +406,7 @@ Q What should you know about posted clearance heights at bridges and overpasses?
 - They are measured generously, so you can ignore them
 * They may be wrong, for example after repaving
 E Do not assume the heights posted at bridges and overpasses are correct. Repaving or packed snow may have reduced the clearance since the sign was put up. If in doubt, go slowly or take another route.
-S 2.7
+S 2.7.4
 
 Q You are turning right and your vehicle is too long to stay in one lane. What should you do?
 - Swing wide to the left before you start the turn
@@ -414,7 +414,7 @@ Q You are turning right and your vehicle is too long to stay in one lane. What s
 - Back up partway through to gain room
 - Signal left to warn the drivers behind you
 E Turn slowly and, if you must cross into another lane, do so as you complete the turn. Swinging left before the turn invites a following driver to try to pass you on the right.
-S 2.7
+S 2.7.6
 
 ## hazards-awareness | Hazards and railroad crossings
 
@@ -424,7 +424,7 @@ Q What is a hazard?
 * Any road condition or road user that could become a danger
 - A crash that has already happened
 E A hazard is any road condition or other road user (driver, cyclist or pedestrian) that is a possible danger. Seeing hazards early gives you time to plan a way out.
-S 2.8
+S 2.8.1
 
 Q You see a car ahead start to drift toward the freeway exit, then brake. What should you do?
 - Hold your speed, because you have the right of way
@@ -432,7 +432,7 @@ Q You see a car ahead start to drift toward the freeway exit, then brake. What s
 - Move up close so the driver notices you
 * Treat it as a hazard: slow down or change lanes if it is safe, in case the driver cuts in front of you
 E Clues like drifting or braking suggest a driver may do something sudden. Seeing the hazard and preparing for it turns a possible emergency into something you already have a plan for.
-S 2.8
+S 2.8.1
 
 Q Why are exit and entrance ramps a hazard for large vehicles?
 * The posted ramp speed may be safe for cars but too fast for a heavy vehicle
@@ -440,7 +440,7 @@ Q Why are exit and entrance ramps a hazard for large vehicles?
 - Trucks are not allowed to use ramps
 - The lanes on ramps are wider than normal
 E Freeway and turnpike ramps often have posted speeds that are safe for cars but may not be safe for larger or heavily loaded vehicles. Slow down well before the curve.
-S 2.8
+S 2.8.2
 
 Q How should you drive through a work zone?
 - At the normal speed limit, keeping close to the vehicle ahead
@@ -448,7 +448,7 @@ Q How should you drive through a work zone?
 - In the middle of the road
 - With your high beams on
 E Road work can mean narrow lanes, sharp turns, uneven surfaces and workers close to traffic. Slow down and warn the drivers behind you.
-S 2.8
+S 2.8.2
 
 Q You see an ice-cream truck parked at the side of the road ahead. Why is it a hazard?
 - It makes the road slippery
@@ -456,7 +456,7 @@ Q You see an ice-cream truck parked at the side of the road ahead. Why is it a h
 * Children may be nearby and may run into the road
 - It is not a hazard, because only moving vehicles are hazards
 E Someone selling ice cream is a sign that children may be nearby. Children tend to act quickly without checking traffic, so slow down and be ready to stop.
-S 2.8
+S 2.8.3
 
 Q An aggressive driver is harassing you. What should you do?
 - Brake hard in front of them to make them back off
@@ -464,7 +464,7 @@ Q An aggressive driver is harassing you. What should you do?
 - Make eye contact and gesture at them
 * Get out of their way and do not respond
 E Make every attempt to get out of an aggressive driver's way and do not challenge them. Avoid eye contact, ignore gestures, and report them to the authorities when you can do so safely.
-S 2.10
+S 2.10.3
 
 Q Which of these is a distraction that takes your attention away from driving?
 * Using a phone, eating, or adjusting the radio
@@ -480,7 +480,7 @@ Q What kind of railroad crossing is a "passive" crossing?
 * One with no gates, lights or other control device
 - One where a flagger is on duty whenever a train is due
 E A passive crossing has no control device such as gates or flashing lights. The decision to stop or proceed is entirely yours, so look and listen for a train.
-S 2.15
+S 2.15.1
 
 Q A train has just passed at a crossing with two tracks. What should you do before crossing?
 - Cross straight away, before the next train arrives
@@ -488,7 +488,7 @@ Q A train has just passed at a crossing with two tracks. What should you do befo
 - Sound your horn and go
 - Follow the vehicle ahead of you across
 E A train on one track may hide a train on the other. Wait until you can see clearly in both directions and are sure no other train is near.
-S 2.15
+S 2.15.3
 
 Q What is the rule about shifting gears while you cross railroad tracks?
 - Shift up while crossing so you clear the tracks quickly
@@ -496,7 +496,7 @@ Q What is the rule about shifting gears while you cross railroad tracks?
 * Do not shift gears while crossing the tracks
 - Shift down on the tracks for extra power
 E Never shift gears while crossing railroad tracks. Before you start across, make sure there is room for your whole vehicle on the other side so you can drive all the way across without stopping.
-S 2.15
+S 2.15.5
 
 ## driving-conditions | Night, weather and mountain driving
 
@@ -506,7 +506,7 @@ Q An oncoming vehicle has not dimmed its bright lights. What should you do?
 - Look straight at the lights
 - Close one eye
 E Do not look directly at bright oncoming lights. Look toward the right side of the road and watch the sidelines, and do not "get back" at the other driver with your own high beams.
-S 2.11
+S 2.11.5
 
 Q Within what distance of an oncoming vehicle should you dim your high beams?
 - 100 feet
@@ -514,7 +514,7 @@ Q Within what distance of an oncoming vehicle should you dim your high beams?
 * 500 feet
 - 1,000 feet
 E Dim your lights within 500 feet of an oncoming vehicle and when you are following another vehicle within 500 feet, so the glare does not blind the other driver.
-S 2.11
+S 2.11.5
 
 Q About how far can you see ahead with low-beam headlights?
 * About 250 feet
@@ -522,7 +522,7 @@ Q About how far can you see ahead with low-beam headlights?
 - About 750 feet
 - About 1,000 feet
 E Low beams let you see about 250 feet ahead and high beams about 350 to 500 feet. Adjust your speed so that you can stop within the distance you can see.
-S 2.11
+S 2.11.4
 
 Q What is the best advice for driving in fog?
 - Drive faster to get through it quickly
@@ -546,7 +546,7 @@ Q Your brakes got wet when you drove through deep water. What can happen?
 * They may be weak, apply unevenly or grab
 - Nothing changes
 E Water in the brakes can make them weak, apply unevenly or grab. This can cause loss of braking power, wheel lockups, pulling to one side and, with a trailer, a jackknife.
-S 2.13
+S 2.13.2
 
 Q You have just driven out of deep water. How do you dry the brakes?
 - Stop and wait 30 minutes
@@ -554,7 +554,7 @@ Q You have just driven out of deep water. How do you dry the brakes?
 - Drive faster so the moving air dries them out quickly
 * Keep light pressure on the brakes for a short distance
 E After leaving the water, keep light pressure on the brakes for a short distance to heat them up and dry them out. Then test them when it is safe, to make sure they work.
-S 2.13
+S 2.13.2
 
 Q Which of these should you check before driving in winter weather?
 * Coolant, defrosters, heater, wipers, tires and chains
@@ -562,7 +562,7 @@ Q Which of these should you check before driving in winter weather?
 - The radio and the horn only
 - The air conditioning, the radio and the cab lights
 E Winter checks include coolant level and antifreeze, the defrosting and heating equipment, wipers and washers, tire tread, tire chains, lights and reflectors, and the exhaust system.
-S 2.13
+S 2.13.1
 
 Q When the temperature is near freezing, which parts of the road are most likely to be icy?
 - On gravel roads with heavy traffic
@@ -570,7 +570,7 @@ Q When the temperature is near freezing, which parts of the road are most likely
 * On bridges and in shaded areas
 - In the left lane of a freeway
 E Bridges freeze before the road on either side of them, and shaded areas stay icy after open areas have melted. Take extra care when the temperature is close to freezing.
-S 2.6
+S 2.6.2
 
 Q In very hot weather, how often should you inspect your tires?
 - Once a day
@@ -578,7 +578,7 @@ Q In very hot weather, how often should you inspect your tires?
 - Every 500 miles
 - Only at the start and end of each day's driving
 E In very hot weather, check the tire mounting and air pressure every two hours or every 100 miles, because air pressure increases with temperature.
-S 2.14
+S 2.14.1
 
 Q Your tires are hot and the air pressure has risen. What should you do?
 - Let air out until the pressure is back to normal
@@ -586,7 +586,7 @@ Q Your tires are hot and the air pressure has risen. What should you do?
 - Drive faster so the air flow cools them
 * Leave the pressure alone; do not let air out
 E Never let air out of hot tires, because the pressure will be too low when they cool. If a tire is too hot to touch, remain stopped until it cools off, or it may blow out or catch fire.
-S 2.14
+S 2.14.1
 
 Q The engine is overheating. When is it safe to remove the radiator cap?
 - At once, to let the steam out
@@ -594,7 +594,7 @@ Q The engine is overheating. When is it safe to remove the radiator cap?
 * Only after the system has cooled
 - As soon as you have stopped the vehicle
 E Never remove the radiator cap or any part of the pressurized system until it has cooled. Steam and boiling water can spray out under pressure and cause severe burns.
-S 2.14
+S 2.14.1
 
 Q What is the correct way to brake on a long, steep downgrade once you are in the proper low gear?
 - Keep steady light pressure on the brake pedal all the way to the bottom
@@ -602,7 +602,7 @@ Q What is the correct way to brake on a long, steep downgrade once you are in th
 - Pump the brakes as fast as you can
 - Use only the parking brake
 E Apply the brakes just hard enough to feel a definite slowdown, release them when you are about 5 mph below your safe speed, and repeat each time your speed returns to the safe speed.
-S 2.16
+S 2.16.4
 
 Q What is brake fade?
 - Paint wearing off the brake drums
@@ -610,7 +610,7 @@ Q What is brake fade?
 - The brake lights becoming dim
 * Loss of braking power when brakes overheat from too much use
 E Brakes that are used too much get hot and lose their stopping power. This is why the brakes should only add to the braking effect of the engine in a low gear, not replace it.
-S 2.16
+S 2.16.3
 
 ## emergencies | Emergencies, ABS and skids
 
@@ -620,7 +620,7 @@ Q An obstacle suddenly appears in your path. Which is usually quicker?
 - Shifting down
 - Sounding the horn
 E Stopping is not always the safest thing to do in an emergency. You can almost always turn to miss an obstacle more quickly than you can stop, though top-heavy vehicles and tractors with multiple trailers may flip over.
-S 2.17
+S 2.17.1
 
 Q Why should you not brake while you are making a quick turn to avoid a hazard?
 - It wears out the brake linings much faster than normal braking
@@ -628,7 +628,7 @@ Q Why should you not brake while you are making a quick turn to avoid a hazard?
 * The wheels could lock and you could skid out of control
 - It makes the turn signal cancel
 E Do not apply the brakes while you are turning. It is very easy to lock the wheels while turning, and if that happens you may skid out of control.
-S 2.17
+S 2.17.1
 
 Q What is countersteering?
 - Holding the wheel straight while you brake hard
@@ -636,7 +636,7 @@ Q What is countersteering?
 - Steering with one hand
 - Turning the wheel as far as it will go
 E After you steer around what was in your path, you must be ready to turn the wheel back in the other direction. Think of emergency steering and countersteering as two parts of one action.
-S 2.17
+S 2.17.1
 
 Q An oncoming driver drifts into your lane. Which way is usually best to steer?
 - Steer left into the oncoming lane
@@ -644,7 +644,7 @@ Q An oncoming driver drifts into your lane. Which way is usually best to steer?
 - Speed up
 * Steer to the right
 E If the oncoming driver realizes what has happened, the natural response is to return to their own lane, so a move to your right is best.
-S 2.17
+S 2.17.1
 
 Q You have to leave the road to avoid a crash. How should you use the brakes?
 - Brake as hard as you can as soon as the wheels leave the road
@@ -652,7 +652,7 @@ Q You have to leave the road to avoid a crash. How should you use the brakes?
 * Wait until you are down to about 20 mph, then brake gently
 - Pump the brakes quickly
 E If possible, avoid using the brakes until your speed has dropped to about 20 mph, then brake very gently to avoid skidding on a loose surface. Keep one set of wheels on the pavement if you can.
-S 2.17
+S 2.17.1
 
 Q What is controlled braking?
 * Braking as hard as you can without locking the wheels
@@ -660,7 +660,7 @@ Q What is controlled braking?
 - Using only the trailer brakes
 - Holding the wheels locked until the vehicle comes to a stop
 E With controlled braking you apply the brakes as hard as you can without locking the wheels, and keep steering movements very small. If the wheels lock, release the brakes and reapply as soon as you can.
-S 2.17
+S 2.17.2
 
 Q What is stab braking?
 - A few light taps on the pedal to flash the brake lights at drivers behind
@@ -668,7 +668,7 @@ Q What is stab braking?
 - Braking with the parking brake
 * Brake fully, release when the wheels lock, brake fully again when they roll
 E In stab braking you apply the brakes all the way, release them when the wheels lock up, and put them on fully again as soon as the wheels start rolling.
-S 2.17
+S 2.17.2
 
 Q A front tire fails while you are driving. What should you do first?
 - Brake hard
@@ -676,7 +676,7 @@ Q A front tire fails while you are driving. What should you do first?
 - Steer onto the shoulder at once and brake hard to stop
 - Shift into neutral
 E Hold the wheel firmly, because a failed front tire can twist it out of your hand. Braking when a tire has failed could cause loss of control, so stay off the brake until the vehicle has slowed down.
-S 2.17
+S 2.17.4
 
 Q The steering suddenly feels heavy. What is this probably a sign of?
 - A rear tire has failed
@@ -684,7 +684,7 @@ Q The steering suddenly feels heavy. What is this probably a sign of?
 * A front tire has failed
 - The load has shifted backward
 E Heavy steering is probably a sign that one of the front tires has failed. Failure of a rear tire sometimes makes the vehicle slide back and forth or "fishtail".
-S 2.17
+S 2.17.4
 
 Q What does an antilock braking system (ABS) do?
 * It keeps the wheels from locking up during hard braking
@@ -700,7 +700,7 @@ Q The ABS malfunction lamp stays on while you are driving. What does this mean f
 - The parking brake is on
 * You still have normal brakes; get the ABS serviced soon
 E Without ABS you still have your normal brake functions. Drive and brake as you always have, and have the system serviced soon.
-S 2.18
+S 2.18.7
 
 Q What causes most serious skids?
 - Tires with more tread than the legal minimum
@@ -716,7 +716,7 @@ Q Your drive wheels lock and the rear of the vehicle starts to slide sideways. W
 - Accelerate hard
 - Steer away from the direction of the slide and hold it
 E To correct a drive-wheel braking skid, come off the brake so the rear wheels can roll again, turn quickly to keep the vehicle pointing where you want to go, and countersteer as it comes back on course.
-S 2.19
+S 2.19.2
 
 Q In a front-wheel skid the vehicle keeps going straight however much you steer. What is the only way to stop the skid?
 - Turn the steering wheel harder
@@ -724,7 +724,7 @@ Q In a front-wheel skid the vehicle keeps going straight however much you steer.
 - Apply the parking brake
 * Let the vehicle slow down
 E In a front-wheel skid the only way to stop the skid is to let the vehicle slow down. Stop turning or braking so hard, and slow down as quickly as possible without skidding.
-S 2.19
+S 2.19.3
 
 ## accidents-fires | Accident procedures and fires
 
@@ -742,7 +742,7 @@ Q Your vehicle is involved in a crash. How do you help prevent another crash at 
 - Stand in the traffic lane and wave vehicles past
 - Turn on your high beams and wait in the cab
 E If your vehicle is involved, try to get it off the road, turn on the four-way flashers, and set out reflective triangles to warn other traffic. If you stop to help at another crash, park away from it.
-S 2.20
+S 2.20.1
 
 Q When should you move a badly injured person at a crash scene?
 - Always, to make them comfortable
@@ -750,7 +750,7 @@ Q When should you move a badly injured person at a crash scene?
 * Only if fire or passing traffic makes it necessary
 - Never, under any circumstances
 E Do not move a severely injured person unless the danger of fire or passing traffic makes it necessary. Wait for qualified help where you can.
-S 2.20
+S 2.20.3
 
 Q An injured person is bleeding heavily. What should you do while waiting for help?
 - Give them water to drink
@@ -758,7 +758,7 @@ Q An injured person is bleeding heavily. What should you do while waiting for he
 - Leave the wound alone
 - Help them to walk around to keep warm
 E Stop heavy bleeding by applying direct pressure to the wound, and keep the injured person warm.
-S 2.20
+S 2.20.3
 
 Q Your vehicle is on fire. Where should you stop?
 - At a service station, where there are people to help you
@@ -766,7 +766,7 @@ Q Your vehicle is on fire. Where should you stop?
 - In the nearest garage or building
 * In an open area, away from anything that could burn
 E Pull off the road and park in an open area, away from anything else that could burn. Do not pull into a service station.
-S 2.21
+S 2.21.3
 
 Q Which of these is a common cause of vehicle fires?
 - Driving with the headlights on in daytime
@@ -774,7 +774,7 @@ Q Which of these is a common cause of vehicle fires?
 * Under-inflated tires and dual tires that touch each other
 - Using the cruise control
 E Common causes of vehicle fires include spilled fuel after a crash, under-inflated tires and duals that touch, electrical short circuits, loose fuel connections, and flammable cargo that is poorly sealed or loaded.
-S 2.21
+S 2.21.1
 
 Q A B:C type fire extinguisher is designed for which fires?
 - Burning wood, paper and cloth, but not liquids
@@ -782,7 +782,7 @@ Q A B:C type fire extinguisher is designed for which fires?
 * Electrical fires and burning liquids
 - Any fire of any kind
 E B:C extinguishers are designed for electrical fires and burning liquids. An A:B:C type is designed for burning wood, paper and cloth as well.
-S 2.21
+S 2.21.3
 
 Q Which fires should you not use water on?
 * Electrical fires and gasoline fires
@@ -790,7 +790,7 @@ Q Which fires should you not use water on?
 - Burning paper
 - Burning cloth
 E Water on an electrical fire can cause a shock, and water on a gasoline fire only spreads the flames. Water can be used on wood, paper or cloth.
-S 2.21
+S 2.21.3
 
 Q When you use a fire extinguisher, where should you aim it?
 - At the top of the flames
@@ -798,7 +798,7 @@ Q When you use a fire extinguisher, where should you aim it?
 - Into the thickest part of the smoke
 - At the ground in front of you
 E Stay as far from the fire as you can, and aim at the source or base of the fire, not up in the flames. Position yourself upwind so the wind carries the extinguisher to the fire.
-S 2.21
+S 2.21.3
 
 Q There is a fire in your engine compartment. What should you do about the hood?
 - Open it fully to let the heat out
@@ -806,7 +806,7 @@ Q There is a fire in your engine compartment. What should you do about the hood?
 - Pour water over it
 * Keep it closed if you can, and spray through louvers, the radiator or from underneath
 E Turn the engine off as soon as you can, and do not open the hood if you can avoid it, because air feeds the fire. Shoot the extinguisher through louvers, the radiator or from the underside of the vehicle.
-S 2.21
+S 2.21.3
 
 ## driver-fitness | Alcohol, fatigue and hazmat basics
 
@@ -816,7 +816,7 @@ Q What will sober you up after drinking?
 * Only time
 - Fresh air
 E Only time will sober you up, because the body removes alcohol at a fixed rate. Coffee, fresh air and cold showers do not help.
-S 2.22
+S 2.22.1
 
 Q Which of these contains about the same amount of alcohol as a 12-ounce glass of 5% beer?
 - A 12-ounce glass of 12% wine
@@ -824,7 +824,7 @@ Q Which of these contains about the same amount of alcohol as a 12-ounce glass o
 - A 5-ounce glass of 80-proof liquor
 - A 24-ounce glass of 5% beer
 E A 12-ounce glass of 5% beer, a 5-ounce glass of 12% wine and a 1.5-ounce shot of 80-proof liquor all contain about the same amount of alcohol.
-S 2.22
+S 2.22.1
 
 Q What does alcohol affect first?
 * Judgment and self-control
@@ -832,7 +832,7 @@ Q What does alcohol affect first?
 - Muscle strength in the arms and legs
 - Eyesight only
 E Alcohol affects more and more of the brain as it builds up, and the first part affected controls judgment and self-control. This is why drinkers often do not realize how impaired they are.
-S 2.22
+S 2.22.1
 
 Q What is the only real cure for fatigue?
 - Coffee or an energy drink
@@ -840,7 +840,7 @@ Q What is the only real cure for fatigue?
 - Turning up the radio
 * Sleep
 E When you are sleepy, the only safe cure is to stop and sleep. Coffee, fresh air and loud music do not overcome fatigue.
-S 2.23
+S 2.11.2
 
 Q Many heavy-truck crashes happen at a time when tired drivers can easily fall asleep. When is that?
 - Mid-morning
@@ -848,7 +848,7 @@ Q Many heavy-truck crashes happen at a time when tired drivers can easily fall a
 - Early evening
 - Just before noon
 E Avoid driving during your body's down time. Many heavy-truck crashes happen between midnight and 6 a.m., when tired drivers can easily fall asleep, so schedule trips for the hours you are normally awake.
-S 2.23
+S 2.11.2
 
 Q You start to feel sleepy while driving. What should you do?
 - Keep going and push through it, because you are nearly there
@@ -856,7 +856,7 @@ Q You start to feel sleepy while driving. What should you do?
 * Stop driving at the nearest safe place and sleep
 - Eat a heavy meal
 E When your body needs sleep, sleep is the only thing that will work. Trying to push on is far more dangerous than most drivers think and is a major cause of fatal crashes.
-S 2.23
+S 2.11.5
 
 Q You are taking medicine prescribed by a doctor. What should you check before driving?
 - Nothing, because prescribed medicine is always safe to drive on
@@ -864,7 +864,7 @@ Q You are taking medicine prescribed by a doctor. What should you check before d
 - That you take a double dose before a long trip
 * That the doctor says it will not affect safe driving
 E Medicines can make you drowsy or affect your driving in other ways. Use a prescribed drug while driving only if the doctor tells you it will not affect your ability to drive safely.
-S 2.22
+S 2.22.2
 
 Q What are hazardous materials placards used for?
 * To warn other people that the vehicle carries hazardous materials
@@ -872,7 +872,7 @@ Q What are hazardous materials placards used for?
 - To show the weight of the load at weigh stations
 - To advertise the carrier
 E Placards are signs put on the outside of a vehicle that identify the hazard class of the cargo. They warn others, including emergency responders, about what is being carried.
-S 2.24
+S 2.23.3
 
 Q How many placards must a placarded vehicle display, and where?
 - One, on the rear
@@ -880,7 +880,7 @@ Q How many placards must a placarded vehicle display, and where?
 * At least four identical placards: front, rear and both sides
 - Six, including the roof and the underside
 E A placarded vehicle must have at least four identical placards, on the front, the rear and both sides, so they can be read from all four directions.
-S 2.24
+S 2.23.3
 
 Q What do you need in order to drive a vehicle that carries hazardous materials requiring placards?
 - Only a CDL for that class of vehicle
@@ -888,7 +888,7 @@ Q What do you need in order to drive a vehicle that carries hazardous materials 
 - Written permission from the shipper for each trip
 - Nothing extra if the trip is short
 E You must have a commercial driver's license with the hazardous materials endorsement before you drive any size of vehicle carrying hazardous materials that require placards.
-S 2.24
+S 2.23.3
 
 ## cargo | Transporting cargo safely
 
@@ -922,7 +922,7 @@ Q What does Gross Vehicle Weight (GVW) mean?
 - The most weight the manufacturer allows for the vehicle
 - The weight carried by one axle
 E Gross Vehicle Weight is the total weight of a single vehicle plus its load. Gross Combination Weight is the total weight of a powered unit plus its trailer(s) plus the cargo.
-S 3.2
+S 3.2.1
 
 Q What is the Gross Vehicle Weight Rating (GVWR)?
 - The actual weight of the vehicle as it is loaded today on the scale
@@ -930,7 +930,7 @@ Q What is the Gross Vehicle Weight Rating (GVWR)?
 * The manufacturer's maximum GVW for the vehicle and its load
 - The legal limit for a bridge
 E The GVWR is the maximum gross vehicle weight specified by the manufacturer for a single vehicle plus its load. You must keep weights within legal limits and within the vehicle's ratings.
-S 3.2
+S 3.2.1
 
 Q Why is a load with a high center of gravity dangerous?
 - It makes steering lighter
@@ -938,7 +938,7 @@ Q Why is a load with a high center of gravity dangerous?
 - It improves traction on the drive wheels
 * The vehicle is more likely to roll over
 E A high center of gravity, from cargo piled up high or heavy cargo placed on top, means you are more likely to tip over, especially in curves or if you swerve.
-S 3.2
+S 3.2.3
 
 Q How should the weight of a load be placed?
 * As low as possible, heaviest parts under the lightest
@@ -946,7 +946,7 @@ Q How should the weight of a load be placed?
 - As far to the rear as possible, to keep weight off the steering axle
 - All on one side, to make unloading easier
 E It is very important to distribute the cargo so that it is as low as possible. Put the heaviest parts of the cargo under the lightest parts.
-S 3.2
+S 3.2.3
 
 Q What happens if too little weight is carried on the front axle?
 - The fuel gauge gives a false reading
@@ -954,7 +954,7 @@ Q What happens if too little weight is carried on the front axle?
 * The steering axle can be too light to steer safely
 - The trailer lights stop working
 E Poor weight balance makes handling unsafe. Too little weight on the front axle, caused by shifting weight too far to the rear, can make the steering axle too light to steer safely.
-S 3.2
+S 3.2.4
 
 Q What can happen if there is too much weight on the steering axle?
 * Hard steering, and damage to the steering axle and tires
@@ -962,7 +962,7 @@ Q What can happen if there is too much weight on the steering axle?
 - The trailer brakes lock
 - The vehicle becomes easier to steer at low speeds
 E Too much weight on the steering axle can cause hard steering and can damage the steering axle and tires.
-S 3.2
+S 3.2.4
 
 Q What is the least number of tie-downs you may use on any piece of flatbed cargo, however small it is?
 - One
@@ -970,7 +970,7 @@ Q What is the least number of tie-downs you may use on any piece of flatbed carg
 - Three
 - Four
 E Cargo should have at least one tie-down for each 10 feet of cargo, and no matter how small the cargo is, it should have at least two tie-downs.
-S 3.3
+S 3.3.2
 
 Q What is blocking used for?
 - To stop cargo getting wet
@@ -978,7 +978,7 @@ Q What is blocking used for?
 - To make the load look tidy
 * To keep cargo from sliding
 E Blocking is used at the front, back or sides of a piece of cargo to keep it from sliding. Bracing goes from the upper part of the cargo to the floor or walls of the cargo compartment.
-S 3.3
+S 3.3.1
 
 Q What is a front-end header board (a "headache rack") for?
 * It protects you from the cargo in a crash or an emergency stop
@@ -986,7 +986,7 @@ Q What is a front-end header board (a "headache rack") for?
 - It improves air flow over the cab
 - It carries spare tie-downs
 E Front-end header boards protect you from your cargo in case of a crash or emergency stop. Make sure the structure is in good condition and blocks the forward movement of any cargo you carry.
-S 3.3
+S 3.3.3
 
 Q What are the two basic reasons for covering cargo?
 - To hide it from view and to reduce its weight
@@ -994,7 +994,7 @@ Q What are the two basic reasons for covering cargo?
 * To protect people from spills and the cargo from weather
 - To reduce wind noise and to save fuel on the highway
 E Cargo is covered to protect people from spilled cargo and to protect the cargo from the weather. Check covers in your mirrors from time to time while driving, because a flapping cover can tear loose.
-S 3.3
+S 3.3.4
 
 Q You are hauling a sealed container that you are not able to inspect. What must you still do?
 - Break the seal and check inside
@@ -1002,4 +1002,4 @@ Q You are hauling a sealed container that you are not able to inspect. What must
 - Nothing at all
 - Drive at least 20 mph under the speed limit all the way
 E You cannot inspect sealed loads, but you should check that you do not exceed gross weight and axle weight limits.
-S 3.3
+S 3.3.5

@@ -143,13 +143,13 @@
       "topicId": "pulling",
       "prompt": "What should you avoid when parking doubles or triples?",
       "choices": [
-        "Positions you cannot pull straight ahead from, and congested lots",
+        "Getting into a spot you cannot pull straight through",
         "Parking in places where you can pull straight ahead when you leave",
         "Parking on level ground",
         "Parking in truck stops"
       ],
       "answerIndex": 0,
-      "explanation": "Make sure you do not get into a position you cannot pull straight ahead from, and avoid congested parking lots.",
+      "explanation": "Do not get into a spot you cannot pull straight through. Be aware of how the parking lot is arranged so you avoid a long and difficult escape.",
       "source": "CDL Manual section 7.1"
     },
     {
@@ -163,7 +163,7 @@
         "The more heavily loaded trailer"
       ],
       "answerIndex": 3,
-      "explanation": "For safest handling, the more heavily loaded semitrailer must be in the first position behind the tractor, and the lighter trailer at the rear.",
+      "explanation": "For the safest handling, the more heavily loaded semitrailer should be in the first position behind the tractor, and the lighter trailer at the rear.",
       "source": "CDL Manual section 7.2"
     },
     {
@@ -393,15 +393,15 @@
     {
       "id": "dt-0027",
       "topicId": "coupling-doubles",
-      "prompt": "When coupling a tractor and its first semitrailer to the second and third trailers of a triple, what is done first?",
+      "prompt": "When you put together a triples rig, how is the first trailer coupled to the second trailer?",
       "choices": [
-        "The second and third trailers are coupled together",
-        "The tractor is coupled directly to the third trailer",
-        "All three trailers are coupled at the same time",
-        "The first and third trailers are coupled together"
+        "By hooking the second trailer's kingpin straight into the first trailer's pintle hook",
+        "With a converter dolly, using the method for coupling doubles",
+        "With the safety chains and air hoses only, with no fifth wheel",
+        "By backing the first trailer under the second, as when coupling a tractor to a semitrailer"
       ],
-      "answerIndex": 0,
-      "explanation": "Couple the second and third trailers using the method for coupling doubles, uncouple the tractor and pull away, then couple the tractor and first semitrailer to the second and third trailers.",
+      "answerIndex": 1,
+      "explanation": "Couple the tractor to the first trailer using the method for tractor-semitrailers. Then move a converter dolly into position and couple the first trailer to the second using the method for coupling doubles.",
       "source": "CDL Manual section 7.2"
     },
     {
@@ -443,7 +443,7 @@
         "It does not matter"
       ],
       "answerIndex": 1,
-      "explanation": "The shut-off valves at the rear of the last trailer must be closed, or air would escape from the system.",
+      "explanation": "Shut-off valves let the air lines be closed off where no other trailer is being towed. The valves at the rear of the last trailer must be closed; those at the rear of the front trailers must be open.",
       "source": "CDL Manual section 7.3"
     },
     {
@@ -457,7 +457,7 @@
         "Removed"
       ],
       "answerIndex": 2,
-      "explanation": "The converter dolly's air tank drain valve should be closed, so the tank holds air.",
+      "explanation": "When you inspect doubles and triples, check that the converter dolly's air tank drain valve is closed.",
       "source": "CDL Manual section 7.3"
     },
     {

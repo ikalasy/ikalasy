@@ -147,13 +147,13 @@
       "topicId": "loading-trip-start",
       "prompt": "Which hazardous materials may a bus carry?",
       "choices": [
-        "Small-arms ammunition, emergency hospital supplies and drugs",
+        "Small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs",
         "Liquid Class 6 poison in sealed bottles",
         "Small amounts of tear gas",
-        "Any explosives, if they are in the baggage compartment"
+        "A rider's can of gasoline, if it is tightly sealed"
       ],
       "answerIndex": 0,
-      "explanation": "Buses may carry small-arms ammunition (the model manual describes it as labeled ORM-D, an older package marking), emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.",
+      "explanation": "Buses may carry small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.",
       "source": "CDL Manual section 4.2"
     },
     {
@@ -163,7 +163,7 @@
       "choices": [
         "Emergency hospital supplies",
         "Prescription drugs",
-        "Small-arms ammunition in its consumer packaging",
+        "Small-arms ammunition labeled ORM-D",
         "Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material"
       ],
       "answerIndex": 3,
@@ -377,7 +377,7 @@
         "Sound the horn and pull out"
       ],
       "answerIndex": 0,
-      "explanation": "Buses sometimes scrape off mirrors or hit passing vehicles when pulling out. Know the gap your bus needs, wait for it, and never assume other drivers will brake to give you room.",
+      "explanation": "School and mass transit buses sometimes scrape off mirrors or hit passing vehicles when pulling out from a stop. Know the gap your bus needs, wait for it, and never assume other drivers will brake to give you room.",
       "source": "CDL Manual section 4.3"
     },
     {

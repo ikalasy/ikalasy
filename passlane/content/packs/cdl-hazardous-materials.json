@@ -125,7 +125,7 @@
         "Flammable liquids"
       ],
       "answerIndex": 3,
-      "explanation": "Class 3 is flammable liquids (and combustible liquids). Class 1 is explosives, Class 7 radioactive and Class 8 corrosive.",
+      "explanation": "Class 3 is flammable liquids, such as gasoline. Class 1 is explosives, Class 7 radioactive and Class 8 corrosive.",
       "source": "CDL Manual section 9.3"
     },
     {
@@ -173,15 +173,15 @@
     {
       "id": "hm-0011",
       "topicId": "communication",
-      "prompt": "What does the packing group of a hazardous material tell you?",
+      "prompt": "How is a material's packing group written in its description on the shipping paper?",
       "choices": [
-        "The degree of danger, with Packing Group I the most dangerous",
-        "How many packages are on the vehicle",
-        "The size of the box it is shipped in",
-        "Which trailer or compartment the material must be loaded in on the vehicle"
+        "In Roman numerals, which may be preceded by the letters \"PG\"",
+        "As a four-digit number preceded by \"UN\" or \"NA\"",
+        "As a color code matching the label on the package",
+        "As a letter from A to G taken from Column 1 of the Hazardous Materials Table"
       ],
       "answerIndex": 0,
-      "explanation": "The packing group shows the degree of danger of the material. It is shown in Roman numerals: I is the greatest danger and III the least.",
+      "explanation": "The packing group comes last in the basic description and is shown in Roman numerals, which may be preceded by \"PG\". Column 5 of the Hazardous Materials Table gives the packing group assigned to each material.",
       "source": "CDL Manual section 9.3"
     },
     {
@@ -217,13 +217,13 @@
       "topicId": "communication",
       "prompt": "What do the letters \"RQ\" on a shipping paper or package mean?",
       "choices": [
-        "Reportable quantity: any spill of the material during transport must be reported",
+        "Reportable quantity: a spill of the material in that quantity or more must be reported",
         "Restricted quantity: the material may only be carried in small amounts on any one vehicle",
         "Required quarantine: the material must be kept away from food",
         "Return quickly: the shipment must not be delayed"
       ],
       "answerIndex": 0,
-      "explanation": "RQ means reportable quantity. You or your employer must report any spill of the material that occurs during transportation.",
+      "explanation": "RQ means reportable quantity. The shipper shows it when a package holds the reportable quantity or more of a listed hazardous substance, and you or your employer must report any spill of it that occurs in a reportable quantity.",
       "source": "CDL Manual section 9.3"
     },
     {
@@ -315,13 +315,13 @@
       "topicId": "communication",
       "prompt": "When may a \"DANGEROUS\" placard be used?",
       "choices": [
-        "Instead of separate placards when you carry 1,001 pounds or more of two or more categories of Table 2 materials",
+        "Instead of separate placards when you carry 1,001 pounds or more of two or more Table 2 hazard classes that need different placards",
         "Whenever the right placard is not available",
         "For any load that contains explosives",
         "Only on empty cargo tanks"
       ],
       "answerIndex": 0,
-      "explanation": "With two or more categories of Table 2 materials you may use DANGEROUS placards instead of separate ones, but if 2,205 pounds or more of one category is loaded at one facility, you must use the placard for that material.",
+      "explanation": "With 1,001 pounds or more of two or more Table 2 hazard classes needing different placards, you may use DANGEROUS placards instead of separate ones. But if you loaded 2,205 pounds or more of one Table 2 class at one place, you must use that material's own placard. The DANGEROUS placard is an option, not a requirement.",
       "source": "CDL Manual section 9.3"
     },
     {
@@ -349,7 +349,7 @@
         "A safety data sheet signed by the receiver"
       ],
       "answerIndex": 2,
-      "explanation": "Hazardous waste requires a Uniform Hazardous Waste Manifest, which the driver must sign and carry, along with the shipping papers.",
+      "explanation": "When transporting hazardous waste you must sign by hand and carry a Uniform Hazardous Waste Manifest, and treat it as a shipping paper while you carry the waste.",
       "source": "CDL Manual section 9.3"
     },
     {
@@ -363,7 +363,7 @@
         "The material is regulated only when it is shipped by air, unless it is a hazardous substance or hazardous waste"
       ],
       "answerIndex": 3,
-      "explanation": "An \"A\" in column 1 means the material is regulated only when shipped by air, unless it is a hazardous substance or hazardous waste. A \"W\" means it is regulated only when shipped by water in the same way.",
+      "explanation": "An \"A\" in column 1 means the material is regulated only when shipped by air, unless it is a hazardous substance or hazardous waste. A \"W\" means it is regulated only when shipped by water, unless it is a hazardous substance, hazardous waste or marine pollutant.",
       "source": "CDL Manual section 9.3"
     },
     {
@@ -414,12 +414,12 @@
       "prompt": "How should cylinders of compressed gas be loaded if the vehicle has no racks to hold them?",
       "choices": [
         "Stacked loosely on their sides",
-        "Held upright or braced lying flat on a flat floor, or in boxes that keep them from turning over",
+        "On a flat floor, held upright or in boxes that keep them from turning over",
         "Hung from the roof of the cargo space",
         "Standing upside down so the valves are protected"
       ],
       "answerIndex": 1,
-      "explanation": "Without racks the floor must be flat, and cylinders must be held upright or braced lying down flat, or carried in boxes that will keep them from turning over.",
+      "explanation": "Without racks the cargo floor must be flat and the cylinders held upright, or in boxes that keep them from turning over. A cylinder may lie down only if it is designed so its relief valve is in the vapor space.",
       "source": "CDL Manual section 9.4"
     },
     {
@@ -587,7 +587,7 @@
         "A police station parking lot"
       ],
       "answerIndex": 2,
-      "explanation": "A safe haven is an area approved for parking unattended vehicles loaded with explosives. Safe havens are approved by government authorities.",
+      "explanation": "A safe haven is an area approved for parking unattended vehicles loaded with explosives. Safe havens are usually designated by local authorities.",
       "source": "CDL Manual section 9.6"
     },
     {
@@ -607,7 +607,7 @@
     {
       "id": "hm-0042",
       "topicId": "driving-parking",
-      "prompt": "On a placarded vehicle with dual tires, when must you check the tires?",
+      "prompt": "When must you examine each tire of a vehicle carrying hazardous materials?",
       "choices": [
         "Once a week",
         "Only when a tire looks low or the steering starts to pull to one side",
@@ -615,7 +615,7 @@
         "Every 500 miles"
       ],
       "answerIndex": 2,
-      "explanation": "Check the tires of a placarded vehicle with dual tires at the start of each trip and each time you park. The only acceptable way to check tire pressure is with a tire pressure gauge.",
+      "explanation": "You must examine each tire at the beginning of each trip and each time the vehicle is parked. The only acceptable way to check tire pressure is with a tire pressure gauge.",
       "source": "CDL Manual section 9.6"
     },
     {
@@ -649,7 +649,7 @@
     {
       "id": "hm-0045",
       "topicId": "driving-parking",
-      "prompt": "How close to a placarded vehicle carrying explosives, oxidizers or flammable materials may you smoke?",
+      "prompt": "How close to a vehicle carrying explosives, flammable liquids or flammable solids may you smoke?",
       "choices": [
         "Not within 25 feet",
         "Not within 10 feet",
@@ -657,7 +657,7 @@
         "Smoking is allowed if the doors are closed"
       ],
       "answerIndex": 0,
-      "explanation": "Do not smoke, or carry a lit cigarette, cigar or pipe, within 25 feet of a vehicle containing Class 1 explosives, Class 5 oxidizers, Class 3 flammable liquids, Division 2.1 flammable gas or Class 4 flammable solids.",
+      "explanation": "Do not smoke, or carry a lit cigarette, cigar or pipe, within 25 feet of a vehicle containing Class 1 explosives, Class 3 flammable liquids or Class 4 flammable solids, or of a placarded cargo tank used for Class 3 or Division 2.1.",
       "source": "CDL Manual section 9.6"
     },
     {
@@ -671,7 +671,7 @@
         "Lock the nozzle open and wait in the cab"
       ],
       "answerIndex": 2,
-      "explanation": "Turn your engine off before fueling a placarded vehicle, and someone must always be at the nozzle, controlling the flow of fuel.",
+      "explanation": "Turn your engine off before fueling a vehicle that contains hazardous materials, and someone must always be at the nozzle, controlling the flow of fuel.",
       "source": "CDL Manual section 9.6"
     },
     {
@@ -727,7 +727,7 @@
         "100 to 200 feet"
       ],
       "answerIndex": 1,
-      "explanation": "Stop 15 to 50 feet before the nearest rail, listen and look both ways, then proceed only when you are sure no train is coming. Do not change gears while crossing.",
+      "explanation": "Stop 15 to 50 feet before the nearest rail. Proceed only when you are sure no train is coming and you can clear the tracks without stopping, and do not shift gears while crossing.",
       "source": "CDL Manual section 9.6"
     },
     {
@@ -769,7 +769,7 @@
         "Wash it away with water"
       ],
       "answerIndex": 2,
-      "explanation": "Never walk into or touch spilled hazardous material, and avoid breathing fumes, smoke and vapors. Do not try to identify it by smell. Keep people away and stay upwind.",
+      "explanation": "Do not touch leaking material, and do not try to identify it or find the leak by smell: toxic gases can injure or kill you even if they have no smell. Keep upwind and keep people away from the liquid and its fumes.",
       "source": "CDL Manual section 9.7"
     },
     {
@@ -807,11 +807,11 @@
       "choices": [
         "Yes, always, as quickly as possible",
         "Yes, if the fire is small and nobody else is there",
-        "Not unless the driver has been trained to do so",
+        "Not unless the driver has the training and equipment to do it safely",
         "Yes, using water on any fire"
       ],
       "answerIndex": 2,
-      "explanation": "Do not try to fight a hazardous materials fire unless you have been trained to do so. Warn others, keep people away and call for help.",
+      "explanation": "Unless you have the training and equipment to do so safely, do not fight hazardous materials fires. Call for help, warn others of the danger and keep them away.",
       "source": "CDL Manual section 9.7"
     },
     {

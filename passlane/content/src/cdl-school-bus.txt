@@ -275,7 +275,7 @@ Q The bus is on fire. Which way should you lead the students?
 - Into the bus to wait
 - Toward the rear of the bus
 * Upwind of the bus
-E Lead the students upwind of the bus if there is a fire. Do the same, at a safe distance, if there is a risk from spilled hazardous materials.
+E Lead the students upwind of the bus if fire is present. If there is a risk from spilled hazardous materials, lead them upwind at least 300 feet.
 S 10.3
 
 Q Before evacuating, what should you do to secure the bus?
@@ -301,15 +301,15 @@ Q While stopped at a railroad crossing, what should you do to help you hear a tr
 - Turn up the radio so students stay calm
 * Turn off radios and noisy equipment, silence the passengers, and open the service door and driver's window
 - Rev the engine to stay ready
-E Turn off all radios and noisy equipment, silence the passengers, and open the forward door and driver's window. Then look and listen for an approaching train.
+E Turn off all radios and noisy equipment, silence the passengers, and open the service door and driver's window. Then look and listen for an approaching train.
 S 10.4
 
-Q What should you do with the service door before you drive across the tracks?
-- Leave it open in case you need to evacuate
-- Open it wider
-* Close it
-- Remove it
-E Close the service door before crossing, and check the crossing signals again before proceeding.
+Q How should you use the gears when you drive a school bus across railroad tracks?
+- Shift up so the bus clears the tracks faster
+- Shift to neutral and coast across
+* Cross in a low gear and do not change gears while crossing
+- Use the highest gear the bus can pull
+E Check the crossing signals again before proceeding, then cross the tracks in a low gear. Do not change gears while crossing.
 S 10.4
 
 Q At a crossing with more than one set of tracks, where should a school bus stop?
@@ -367,7 +367,7 @@ Q A serious behavior problem means you must deal with it on the route. What shou
 * Stop and park in a safe place off the road, and secure the bus
 - Shout at the students
 - Put the offender off the bus at the next corner and call the parents
-E Stop the bus in a safe location off the road, such as a parking lot or driveway, secure it, and take the key if you leave your seat. Then speak to the student calmly and firmly.
+E Stop the bus in a safe location off the road, such as a parking lot or driveway, secure it, and take the key if you leave your seat. Then stand up and speak to the offender respectfully, in a courteous manner with a firm voice.
 S 10.5
 
 Q Where may you put a student off the bus as a punishment?

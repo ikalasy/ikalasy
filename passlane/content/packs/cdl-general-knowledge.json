@@ -62,7 +62,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A defect found during an inspection can be fixed before it causes a breakdown or a crash on the road. Safety is the most important reason for inspecting.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.1"
     },
     {
       "id": "gk-0002",
@@ -76,7 +76,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Front tires need at least 4/32 inch of tread in every major groove. Other tires need at least 2/32 inch.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.3"
     },
     {
       "id": "gk-0003",
@@ -90,7 +90,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Tires other than the front tires must have at least 2/32 inch of tread. No fabric should show through the tread or sidewall.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.3"
     },
     {
       "id": "gk-0004",
@@ -104,7 +104,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Rust around wheel nuts can be a sign that the nuts are loose, so check their tightness. After a tire change, stop a short while later and re-check the nuts.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.3"
     },
     {
       "id": "gk-0005",
@@ -118,7 +118,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Steering wheel play of more than 10 degrees (about 2 inches of movement at the rim of a 20-inch wheel) can make the vehicle hard to steer.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.3"
     },
     {
       "id": "gk-0006",
@@ -132,7 +132,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Radial and bias-ply tires should not be used together. Also look for mismatched sizes, cuts or other damage, tread separation, damaged valve stems, and dual tires that touch each other.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.3"
     },
     {
       "id": "gk-0007",
@@ -146,7 +146,7 @@
       ],
       "answerIndex": 3,
       "explanation": "The required emergency equipment is at least one fire extinguisher, spare electrical fuses (unless the vehicle uses circuit breakers), and warning devices for parked vehicles such as three reflective warning triangles.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.3"
     },
     {
       "id": "gk-0008",
@@ -160,7 +160,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A broken or leaking exhaust system can let poisonous fumes into the cab or sleeper berth. Check for loose, broken or missing pipes, mufflers and mounting parts.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.3"
     },
     {
       "id": "gk-0009",
@@ -174,7 +174,7 @@
       ],
       "answerIndex": 1,
       "explanation": "With hydraulic brakes the pedal should not move while you hold firm pressure on it. If it does, there may be a leak or another problem that must be fixed before you drive.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.5"
     },
     {
       "id": "gk-0010",
@@ -188,7 +188,7 @@
       ],
       "answerIndex": 3,
       "explanation": "With your safety belt fastened, set the parking brake and gently pull against it in a low gear. The vehicle should not move.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.5"
     },
     {
       "id": "gk-0011",
@@ -202,7 +202,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Pulling to one side or the other when you brake can mean brake trouble. An unusual pedal feel or a delayed stopping action can also point to a problem.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.5"
     },
     {
       "id": "gk-0012",
@@ -216,7 +216,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Whenever you stop, check the critical items: tires, wheels and rims, brakes, lights and reflectors, brake and electrical connections to the trailer, coupling devices, and cargo securement devices.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.2"
     },
     {
       "id": "gk-0013",
@@ -230,7 +230,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Federal and state inspectors may inspect your vehicle, and if they judge it to be unsafe they will put it out of service until it is repaired.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.1"
     },
     {
       "id": "gk-0014",
@@ -244,7 +244,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A pre-trip inspection finds problems before you set out, checks during the trip catch problems that develop on the road, and an after-trip inspection lets you report anything that needs repair.",
-      "source": "CDL Manual section 2.1"
+      "source": "CDL Manual section 2.1.2"
     },
     {
       "id": "gk-0015",
@@ -258,7 +258,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Partly engaging the clutch before you take your foot off the brake keeps the vehicle from rolling back. Apply the parking brake when needed to hold the vehicle.",
-      "source": "CDL Manual section 2.2"
+      "source": "CDL Manual section 2.2.1"
     },
     {
       "id": "gk-0016",
@@ -272,7 +272,7 @@
       ],
       "answerIndex": 1,
       "explanation": "If the drive wheels begin to spin, take your foot off the accelerator. Speeding up gently and gradually keeps traction when grip is poor.",
-      "source": "CDL Manual section 2.2"
+      "source": "CDL Manual section 2.2.1"
     },
     {
       "id": "gk-0017",
@@ -286,7 +286,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Hold the wheel firmly with both hands on opposite sides. If you hit a curb or pothole, the wheel could pull out of your hands unless you have a firm hold.",
-      "source": "CDL Manual section 2.2"
+      "source": "CDL Manual section 2.2.2"
     },
     {
       "id": "gk-0018",
@@ -300,7 +300,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Backing toward the right side is dangerous because you cannot see as well. Backing toward the driver's side lets you watch the rear of your vehicle through the side window.",
-      "source": "CDL Manual section 2.2"
+      "source": "CDL Manual section 2.2.4"
     },
     {
       "id": "gk-0019",
@@ -314,7 +314,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Back slowly in the lowest reverse gear so you can correct steering errors and stop quickly. Use the mirrors on both sides and a helper when possible, because there are blind spots you cannot see.",
-      "source": "CDL Manual section 2.2"
+      "source": "CDL Manual section 2.2.4"
     },
     {
       "id": "gk-0020",
@@ -328,7 +328,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Because you cannot see everything behind your vehicle, backing is always dangerous. Avoid it when you can, such as by choosing a parking spot you can pull forward out of.",
-      "source": "CDL Manual section 2.2"
+      "source": "CDL Manual section 2.2.4"
     },
     {
       "id": "gk-0021",
@@ -342,7 +342,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Slow down and shift to a gear in which you can control your speed without using the brakes hard before starting down. Once speed has built up you may not be able to downshift.",
-      "source": "CDL Manual section 2.3"
+      "source": "CDL Manual section 2.3.1"
     },
     {
       "id": "gk-0022",
@@ -356,7 +356,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Slow to a safe speed and downshift to the right gear before entering a curve. This lets you use some power through the curve to keep the vehicle stable.",
-      "source": "CDL Manual section 2.3"
+      "source": "CDL Manual section 2.3.1"
     },
     {
       "id": "gk-0023",
@@ -370,7 +370,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Retarders (exhaust, engine, hydraulic or electric) help slow the vehicle and reduce brake wear. They give another way to slow down without the service brakes.",
-      "source": "CDL Manual section 2.3"
+      "source": "CDL Manual section 2.3.4"
     },
     {
       "id": "gk-0024",
@@ -384,7 +384,7 @@
       ],
       "answerIndex": 3,
       "explanation": "When the drive wheels have poor traction, a retarder may cause them to skid. Turn it off whenever the road is wet, icy or snow covered.",
-      "source": "CDL Manual section 2.3"
+      "source": "CDL Manual section 2.3.4"
     },
     {
       "id": "gk-0025",
@@ -398,7 +398,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Good drivers look 12 to 15 seconds ahead, which is the distance the vehicle will travel in that time. Looking that far gives you time to spot problems and react.",
-      "source": "CDL Manual section 2.4"
+      "source": "CDL Manual section 2.4.1"
     },
     {
       "id": "gk-0026",
@@ -412,7 +412,7 @@
       ],
       "answerIndex": 1,
       "explanation": "At lower speeds 12 to 15 seconds is about one block. At highway speeds it is about a quarter of a mile.",
-      "source": "CDL Manual section 2.4"
+      "source": "CDL Manual section 2.4.1"
     },
     {
       "id": "gk-0027",
@@ -426,7 +426,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Convex mirrors show a wider area than flat mirrors, but everything in them looks smaller and farther away than it really is.",
-      "source": "CDL Manual section 2.4"
+      "source": "CDL Manual section 2.4.2"
     },
     {
       "id": "gk-0028",
@@ -440,7 +440,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Check your mirrors regularly to know what is beside and behind you, and check them more often in special situations such as lane changes, turns, merges and tight maneuvers.",
-      "source": "CDL Manual section 2.4"
+      "source": "CDL Manual section 2.4.2"
     },
     {
       "id": "gk-0029",
@@ -454,7 +454,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Signal early, well before you turn, signal continuously, and cancel the signal once the turn is finished. Early signaling is the best way to keep others from trying to pass you.",
-      "source": "CDL Manual section 2.5"
+      "source": "CDL Manual section 2.5.1"
     },
     {
       "id": "gk-0030",
@@ -468,7 +468,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Do not forget to turn the signal off after you have turned, if your vehicle does not have self-canceling signals. A signal left on misleads other drivers.",
-      "source": "CDL Manual section 2.5"
+      "source": "CDL Manual section 2.5.1"
     },
     {
       "id": "gk-0031",
@@ -482,7 +482,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A few light taps on the brake pedal, enough to flash the brake lights, warn following drivers that you are going to slow down. Use the four-way flashers when you are driving very slowly or are stopped.",
-      "source": "CDL Manual section 2.5"
+      "source": "CDL Manual section 2.5.1"
     },
     {
       "id": "gk-0032",
@@ -496,7 +496,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Some drivers try to help by signaling when it is safe to pass. You should not do this, because you could cause a crash and you could be blamed for it.",
-      "source": "CDL Manual section 2.5"
+      "source": "CDL Manual section 2.5.1"
     },
     {
       "id": "gk-0033",
@@ -510,7 +510,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Whenever you pass, assume the other person does not see you and could suddenly move in front of you. When it is legal, tap the horn lightly or, at night, flash your lights from low to high beam and back.",
-      "source": "CDL Manual section 2.5"
+      "source": "CDL Manual section 2.5.2"
     },
     {
       "id": "gk-0034",
@@ -524,7 +524,7 @@
       ],
       "answerIndex": 1,
       "explanation": "If you must stop on a road or the shoulder, turn on the four-way flashers and put out your emergency warning devices within ten minutes.",
-      "source": "CDL Manual section 2.5"
+      "source": "CDL Manual section 2.5.2"
     },
     {
       "id": "gk-0035",
@@ -538,7 +538,7 @@
       ],
       "answerIndex": 3,
       "explanation": "On a two-lane road with traffic in both directions, or an undivided highway, place devices within 10 feet of the front or rear corner to mark the vehicle, and 100 feet behind and ahead of it on the shoulder or in your lane.",
-      "source": "CDL Manual section 2.5"
+      "source": "CDL Manual section 2.5.2"
     },
     {
       "id": "gk-0036",
@@ -552,7 +552,7 @@
       ],
       "answerIndex": 0,
       "explanation": "On a one-way or divided highway all the traffic comes from behind, so place the devices 10 feet, 100 feet and 200 feet toward the approaching traffic.",
-      "source": "CDL Manual section 2.5"
+      "source": "CDL Manual section 2.5.2"
     },
     {
       "id": "gk-0037",
@@ -566,7 +566,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Total stopping distance is perception distance (seeing and recognizing the hazard) plus reaction distance (moving your foot to the brake) plus braking distance.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.1"
     },
     {
       "id": "gk-0038",
@@ -580,7 +580,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Whenever you double your speed it takes about four times as much distance to stop, and the vehicle has about four times the destructive power in a crash.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.1"
     },
     {
       "id": "gk-0039",
@@ -594,7 +594,7 @@
       ],
       "answerIndex": 3,
       "explanation": "At 55 mph, perception distance (about 142 feet), reaction distance (about 61 feet) and braking distance (about 216 feet) add up to roughly 419 feet, about the length of a football field.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.1"
     },
     {
       "id": "gk-0040",
@@ -608,7 +608,7 @@
       ],
       "answerIndex": 0,
       "explanation": "The brakes, tires, springs and shock absorbers on heavy vehicles are designed to work best when the vehicle is fully loaded. An empty truck has less traction, so it can need a greater stopping distance.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.1"
     },
     {
       "id": "gk-0041",
@@ -622,7 +622,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Wet roads can double stopping distance. Reduce your speed by about one-third on a wet road.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.2"
     },
     {
       "id": "gk-0042",
@@ -636,7 +636,7 @@
       ],
       "answerIndex": 1,
       "explanation": "On packed snow reduce speed by a half or more. If the surface is icy, reduce speed to a crawl and stop driving as soon as you can safely do so.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.2"
     },
     {
       "id": "gk-0043",
@@ -650,7 +650,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Right after rain begins, the water mixes with oil left on the road by vehicles and makes the surface very slippery. As the rain continues, the oil is washed away.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.2"
     },
     {
       "id": "gk-0044",
@@ -664,7 +664,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Do not use the brakes to slow down when hydroplaning. Releasing the accelerator and pushing in the clutch slows the vehicle and lets the wheels turn freely until they regain grip.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.2"
     },
     {
       "id": "gk-0045",
@@ -678,7 +678,7 @@
       ],
       "answerIndex": 0,
       "explanation": "You should always be able to stop within the distance you can see ahead. Fog, rain and darkness may require you to slow down so that you can.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.4"
     },
     {
       "id": "gk-0046",
@@ -692,7 +692,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Keep at least one second for each 10 feet of vehicle length at speeds below 40 mph. A 40-foot vehicle therefore needs at least 4 seconds.",
-      "source": "CDL Manual section 2.7"
+      "source": "CDL Manual section 2.7.1"
     },
     {
       "id": "gk-0047",
@@ -706,7 +706,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Allow one second for each 10 feet of vehicle length, then add one more second at speeds above 40 mph. For a 60-foot vehicle that is 6 seconds plus 1.",
-      "source": "CDL Manual section 2.7"
+      "source": "CDL Manual section 2.7.1"
     },
     {
       "id": "gk-0048",
@@ -720,7 +720,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Opening up room in front of you helps you avoid sudden changes of speed or direction, and makes it easier for the tailgater to get around you. Speeding up and tricks with lights make things worse.",
-      "source": "CDL Manual section 2.7"
+      "source": "CDL Manual section 2.7.2"
     },
     {
       "id": "gk-0049",
@@ -734,7 +734,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Do not assume the heights posted at bridges and overpasses are correct. Repaving or packed snow may have reduced the clearance since the sign was put up. If in doubt, go slowly or take another route.",
-      "source": "CDL Manual section 2.7"
+      "source": "CDL Manual section 2.7.4"
     },
     {
       "id": "gk-0050",
@@ -748,7 +748,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Turn slowly and, if you must cross into another lane, do so as you complete the turn. Swinging left before the turn invites a following driver to try to pass you on the right.",
-      "source": "CDL Manual section 2.7"
+      "source": "CDL Manual section 2.7.6"
     },
     {
       "id": "gk-0051",
@@ -762,7 +762,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A hazard is any road condition or other road user (driver, cyclist or pedestrian) that is a possible danger. Seeing hazards early gives you time to plan a way out.",
-      "source": "CDL Manual section 2.8"
+      "source": "CDL Manual section 2.8.1"
     },
     {
       "id": "gk-0052",
@@ -776,7 +776,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Clues like drifting or braking suggest a driver may do something sudden. Seeing the hazard and preparing for it turns a possible emergency into something you already have a plan for.",
-      "source": "CDL Manual section 2.8"
+      "source": "CDL Manual section 2.8.1"
     },
     {
       "id": "gk-0053",
@@ -790,7 +790,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Freeway and turnpike ramps often have posted speeds that are safe for cars but may not be safe for larger or heavily loaded vehicles. Slow down well before the curve.",
-      "source": "CDL Manual section 2.8"
+      "source": "CDL Manual section 2.8.2"
     },
     {
       "id": "gk-0054",
@@ -804,7 +804,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Road work can mean narrow lanes, sharp turns, uneven surfaces and workers close to traffic. Slow down and warn the drivers behind you.",
-      "source": "CDL Manual section 2.8"
+      "source": "CDL Manual section 2.8.2"
     },
     {
       "id": "gk-0055",
@@ -818,7 +818,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Someone selling ice cream is a sign that children may be nearby. Children tend to act quickly without checking traffic, so slow down and be ready to stop.",
-      "source": "CDL Manual section 2.8"
+      "source": "CDL Manual section 2.8.3"
     },
     {
       "id": "gk-0056",
@@ -832,7 +832,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Make every attempt to get out of an aggressive driver's way and do not challenge them. Avoid eye contact, ignore gestures, and report them to the authorities when you can do so safely.",
-      "source": "CDL Manual section 2.10"
+      "source": "CDL Manual section 2.10.3"
     },
     {
       "id": "gk-0057",
@@ -860,7 +860,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A passive crossing has no control device such as gates or flashing lights. The decision to stop or proceed is entirely yours, so look and listen for a train.",
-      "source": "CDL Manual section 2.15"
+      "source": "CDL Manual section 2.15.1"
     },
     {
       "id": "gk-0059",
@@ -874,7 +874,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A train on one track may hide a train on the other. Wait until you can see clearly in both directions and are sure no other train is near.",
-      "source": "CDL Manual section 2.15"
+      "source": "CDL Manual section 2.15.3"
     },
     {
       "id": "gk-0060",
@@ -888,7 +888,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Never shift gears while crossing railroad tracks. Before you start across, make sure there is room for your whole vehicle on the other side so you can drive all the way across without stopping.",
-      "source": "CDL Manual section 2.15"
+      "source": "CDL Manual section 2.15.5"
     },
     {
       "id": "gk-0061",
@@ -902,7 +902,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Do not look directly at bright oncoming lights. Look toward the right side of the road and watch the sidelines, and do not \"get back\" at the other driver with your own high beams.",
-      "source": "CDL Manual section 2.11"
+      "source": "CDL Manual section 2.11.5"
     },
     {
       "id": "gk-0062",
@@ -916,7 +916,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Dim your lights within 500 feet of an oncoming vehicle and when you are following another vehicle within 500 feet, so the glare does not blind the other driver.",
-      "source": "CDL Manual section 2.11"
+      "source": "CDL Manual section 2.11.5"
     },
     {
       "id": "gk-0063",
@@ -930,7 +930,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Low beams let you see about 250 feet ahead and high beams about 350 to 500 feet. Adjust your speed so that you can stop within the distance you can see.",
-      "source": "CDL Manual section 2.11"
+      "source": "CDL Manual section 2.11.4"
     },
     {
       "id": "gk-0064",
@@ -972,7 +972,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Water in the brakes can make them weak, apply unevenly or grab. This can cause loss of braking power, wheel lockups, pulling to one side and, with a trailer, a jackknife.",
-      "source": "CDL Manual section 2.13"
+      "source": "CDL Manual section 2.13.2"
     },
     {
       "id": "gk-0067",
@@ -986,7 +986,7 @@
       ],
       "answerIndex": 3,
       "explanation": "After leaving the water, keep light pressure on the brakes for a short distance to heat them up and dry them out. Then test them when it is safe, to make sure they work.",
-      "source": "CDL Manual section 2.13"
+      "source": "CDL Manual section 2.13.2"
     },
     {
       "id": "gk-0068",
@@ -1000,7 +1000,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Winter checks include coolant level and antifreeze, the defrosting and heating equipment, wipers and washers, tire tread, tire chains, lights and reflectors, and the exhaust system.",
-      "source": "CDL Manual section 2.13"
+      "source": "CDL Manual section 2.13.1"
     },
     {
       "id": "gk-0069",
@@ -1014,7 +1014,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Bridges freeze before the road on either side of them, and shaded areas stay icy after open areas have melted. Take extra care when the temperature is close to freezing.",
-      "source": "CDL Manual section 2.6"
+      "source": "CDL Manual section 2.6.2"
     },
     {
       "id": "gk-0070",
@@ -1028,7 +1028,7 @@
       ],
       "answerIndex": 1,
       "explanation": "In very hot weather, check the tire mounting and air pressure every two hours or every 100 miles, because air pressure increases with temperature.",
-      "source": "CDL Manual section 2.14"
+      "source": "CDL Manual section 2.14.1"
     },
     {
       "id": "gk-0071",
@@ -1042,7 +1042,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Never let air out of hot tires, because the pressure will be too low when they cool. If a tire is too hot to touch, remain stopped until it cools off, or it may blow out or catch fire.",
-      "source": "CDL Manual section 2.14"
+      "source": "CDL Manual section 2.14.1"
     },
     {
       "id": "gk-0072",
@@ -1056,7 +1056,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Never remove the radiator cap or any part of the pressurized system until it has cooled. Steam and boiling water can spray out under pressure and cause severe burns.",
-      "source": "CDL Manual section 2.14"
+      "source": "CDL Manual section 2.14.1"
     },
     {
       "id": "gk-0073",
@@ -1070,7 +1070,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Apply the brakes just hard enough to feel a definite slowdown, release them when you are about 5 mph below your safe speed, and repeat each time your speed returns to the safe speed.",
-      "source": "CDL Manual section 2.16"
+      "source": "CDL Manual section 2.16.4"
     },
     {
       "id": "gk-0074",
@@ -1084,7 +1084,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Brakes that are used too much get hot and lose their stopping power. This is why the brakes should only add to the braking effect of the engine in a low gear, not replace it.",
-      "source": "CDL Manual section 2.16"
+      "source": "CDL Manual section 2.16.3"
     },
     {
       "id": "gk-0075",
@@ -1098,7 +1098,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Stopping is not always the safest thing to do in an emergency. You can almost always turn to miss an obstacle more quickly than you can stop, though top-heavy vehicles and tractors with multiple trailers may flip over.",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.1"
     },
     {
       "id": "gk-0076",
@@ -1112,7 +1112,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Do not apply the brakes while you are turning. It is very easy to lock the wheels while turning, and if that happens you may skid out of control.",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.1"
     },
     {
       "id": "gk-0077",
@@ -1126,7 +1126,7 @@
       ],
       "answerIndex": 1,
       "explanation": "After you steer around what was in your path, you must be ready to turn the wheel back in the other direction. Think of emergency steering and countersteering as two parts of one action.",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.1"
     },
     {
       "id": "gk-0078",
@@ -1140,7 +1140,7 @@
       ],
       "answerIndex": 3,
       "explanation": "If the oncoming driver realizes what has happened, the natural response is to return to their own lane, so a move to your right is best.",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.1"
     },
     {
       "id": "gk-0079",
@@ -1154,7 +1154,7 @@
       ],
       "answerIndex": 2,
       "explanation": "If possible, avoid using the brakes until your speed has dropped to about 20 mph, then brake very gently to avoid skidding on a loose surface. Keep one set of wheels on the pavement if you can.",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.1"
     },
     {
       "id": "gk-0080",
@@ -1168,7 +1168,7 @@
       ],
       "answerIndex": 0,
       "explanation": "With controlled braking you apply the brakes as hard as you can without locking the wheels, and keep steering movements very small. If the wheels lock, release the brakes and reapply as soon as you can.",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.2"
     },
     {
       "id": "gk-0081",
@@ -1182,7 +1182,7 @@
       ],
       "answerIndex": 3,
       "explanation": "In stab braking you apply the brakes all the way, release them when the wheels lock up, and put them on fully again as soon as the wheels start rolling.",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.2"
     },
     {
       "id": "gk-0082",
@@ -1196,7 +1196,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Hold the wheel firmly, because a failed front tire can twist it out of your hand. Braking when a tire has failed could cause loss of control, so stay off the brake until the vehicle has slowed down.",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.4"
     },
     {
       "id": "gk-0083",
@@ -1210,7 +1210,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Heavy steering is probably a sign that one of the front tires has failed. Failure of a rear tire sometimes makes the vehicle slide back and forth or \"fishtail\".",
-      "source": "CDL Manual section 2.17"
+      "source": "CDL Manual section 2.17.4"
     },
     {
       "id": "gk-0084",
@@ -1238,7 +1238,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Without ABS you still have your normal brake functions. Drive and brake as you always have, and have the system serviced soon.",
-      "source": "CDL Manual section 2.18"
+      "source": "CDL Manual section 2.18.7"
     },
     {
       "id": "gk-0086",
@@ -1266,7 +1266,7 @@
       ],
       "answerIndex": 1,
       "explanation": "To correct a drive-wheel braking skid, come off the brake so the rear wheels can roll again, turn quickly to keep the vehicle pointing where you want to go, and countersteer as it comes back on course.",
-      "source": "CDL Manual section 2.19"
+      "source": "CDL Manual section 2.19.2"
     },
     {
       "id": "gk-0088",
@@ -1280,7 +1280,7 @@
       ],
       "answerIndex": 3,
       "explanation": "In a front-wheel skid the only way to stop the skid is to let the vehicle slow down. Stop turning or braking so hard, and slow down as quickly as possible without skidding.",
-      "source": "CDL Manual section 2.19"
+      "source": "CDL Manual section 2.19.3"
     },
     {
       "id": "gk-0089",
@@ -1308,7 +1308,7 @@
       ],
       "answerIndex": 1,
       "explanation": "If your vehicle is involved, try to get it off the road, turn on the four-way flashers, and set out reflective triangles to warn other traffic. If you stop to help at another crash, park away from it.",
-      "source": "CDL Manual section 2.20"
+      "source": "CDL Manual section 2.20.1"
     },
     {
       "id": "gk-0091",
@@ -1322,7 +1322,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Do not move a severely injured person unless the danger of fire or passing traffic makes it necessary. Wait for qualified help where you can.",
-      "source": "CDL Manual section 2.20"
+      "source": "CDL Manual section 2.20.3"
     },
     {
       "id": "gk-0092",
@@ -1336,7 +1336,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Stop heavy bleeding by applying direct pressure to the wound, and keep the injured person warm.",
-      "source": "CDL Manual section 2.20"
+      "source": "CDL Manual section 2.20.3"
     },
     {
       "id": "gk-0093",
@@ -1350,7 +1350,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Pull off the road and park in an open area, away from anything else that could burn. Do not pull into a service station.",
-      "source": "CDL Manual section 2.21"
+      "source": "CDL Manual section 2.21.3"
     },
     {
       "id": "gk-0094",
@@ -1364,7 +1364,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Common causes of vehicle fires include spilled fuel after a crash, under-inflated tires and duals that touch, electrical short circuits, loose fuel connections, and flammable cargo that is poorly sealed or loaded.",
-      "source": "CDL Manual section 2.21"
+      "source": "CDL Manual section 2.21.1"
     },
     {
       "id": "gk-0095",
@@ -1378,7 +1378,7 @@
       ],
       "answerIndex": 2,
       "explanation": "B:C extinguishers are designed for electrical fires and burning liquids. An A:B:C type is designed for burning wood, paper and cloth as well.",
-      "source": "CDL Manual section 2.21"
+      "source": "CDL Manual section 2.21.3"
     },
     {
       "id": "gk-0096",
@@ -1392,7 +1392,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Water on an electrical fire can cause a shock, and water on a gasoline fire only spreads the flames. Water can be used on wood, paper or cloth.",
-      "source": "CDL Manual section 2.21"
+      "source": "CDL Manual section 2.21.3"
     },
     {
       "id": "gk-0097",
@@ -1406,7 +1406,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Stay as far from the fire as you can, and aim at the source or base of the fire, not up in the flames. Position yourself upwind so the wind carries the extinguisher to the fire.",
-      "source": "CDL Manual section 2.21"
+      "source": "CDL Manual section 2.21.3"
     },
     {
       "id": "gk-0098",
@@ -1420,7 +1420,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Turn the engine off as soon as you can, and do not open the hood if you can avoid it, because air feeds the fire. Shoot the extinguisher through louvers, the radiator or from the underside of the vehicle.",
-      "source": "CDL Manual section 2.21"
+      "source": "CDL Manual section 2.21.3"
     },
     {
       "id": "gk-0099",
@@ -1434,7 +1434,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Only time will sober you up, because the body removes alcohol at a fixed rate. Coffee, fresh air and cold showers do not help.",
-      "source": "CDL Manual section 2.22"
+      "source": "CDL Manual section 2.22.1"
     },
     {
       "id": "gk-0100",
@@ -1448,7 +1448,7 @@
       ],
       "answerIndex": 1,
       "explanation": "A 12-ounce glass of 5% beer, a 5-ounce glass of 12% wine and a 1.5-ounce shot of 80-proof liquor all contain about the same amount of alcohol.",
-      "source": "CDL Manual section 2.22"
+      "source": "CDL Manual section 2.22.1"
     },
     {
       "id": "gk-0101",
@@ -1462,7 +1462,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Alcohol affects more and more of the brain as it builds up, and the first part affected controls judgment and self-control. This is why drinkers often do not realize how impaired they are.",
-      "source": "CDL Manual section 2.22"
+      "source": "CDL Manual section 2.22.1"
     },
     {
       "id": "gk-0102",
@@ -1476,7 +1476,7 @@
       ],
       "answerIndex": 3,
       "explanation": "When you are sleepy, the only safe cure is to stop and sleep. Coffee, fresh air and loud music do not overcome fatigue.",
-      "source": "CDL Manual section 2.23"
+      "source": "CDL Manual section 2.11.2"
     },
     {
       "id": "gk-0103",
@@ -1490,7 +1490,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Avoid driving during your body's down time. Many heavy-truck crashes happen between midnight and 6 a.m., when tired drivers can easily fall asleep, so schedule trips for the hours you are normally awake.",
-      "source": "CDL Manual section 2.23"
+      "source": "CDL Manual section 2.11.2"
     },
     {
       "id": "gk-0104",
@@ -1504,7 +1504,7 @@
       ],
       "answerIndex": 2,
       "explanation": "When your body needs sleep, sleep is the only thing that will work. Trying to push on is far more dangerous than most drivers think and is a major cause of fatal crashes.",
-      "source": "CDL Manual section 2.23"
+      "source": "CDL Manual section 2.11.5"
     },
     {
       "id": "gk-0105",
@@ -1518,7 +1518,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Medicines can make you drowsy or affect your driving in other ways. Use a prescribed drug while driving only if the doctor tells you it will not affect your ability to drive safely.",
-      "source": "CDL Manual section 2.22"
+      "source": "CDL Manual section 2.22.2"
     },
     {
       "id": "gk-0106",
@@ -1532,7 +1532,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Placards are signs put on the outside of a vehicle that identify the hazard class of the cargo. They warn others, including emergency responders, about what is being carried.",
-      "source": "CDL Manual section 2.24"
+      "source": "CDL Manual section 2.23.3"
     },
     {
       "id": "gk-0107",
@@ -1546,7 +1546,7 @@
       ],
       "answerIndex": 2,
       "explanation": "A placarded vehicle must have at least four identical placards, on the front, the rear and both sides, so they can be read from all four directions.",
-      "source": "CDL Manual section 2.24"
+      "source": "CDL Manual section 2.23.3"
     },
     {
       "id": "gk-0108",
@@ -1560,7 +1560,7 @@
       ],
       "answerIndex": 1,
       "explanation": "You must have a commercial driver's license with the hazardous materials endorsement before you drive any size of vehicle carrying hazardous materials that require placards.",
-      "source": "CDL Manual section 2.24"
+      "source": "CDL Manual section 2.23.3"
     },
     {
       "id": "gk-0109",
@@ -1616,7 +1616,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Gross Vehicle Weight is the total weight of a single vehicle plus its load. Gross Combination Weight is the total weight of a powered unit plus its trailer(s) plus the cargo.",
-      "source": "CDL Manual section 3.2"
+      "source": "CDL Manual section 3.2.1"
     },
     {
       "id": "gk-0113",
@@ -1630,7 +1630,7 @@
       ],
       "answerIndex": 2,
       "explanation": "The GVWR is the maximum gross vehicle weight specified by the manufacturer for a single vehicle plus its load. You must keep weights within legal limits and within the vehicle's ratings.",
-      "source": "CDL Manual section 3.2"
+      "source": "CDL Manual section 3.2.1"
     },
     {
       "id": "gk-0114",
@@ -1644,7 +1644,7 @@
       ],
       "answerIndex": 3,
       "explanation": "A high center of gravity, from cargo piled up high or heavy cargo placed on top, means you are more likely to tip over, especially in curves or if you swerve.",
-      "source": "CDL Manual section 3.2"
+      "source": "CDL Manual section 3.2.3"
     },
     {
       "id": "gk-0115",
@@ -1658,7 +1658,7 @@
       ],
       "answerIndex": 0,
       "explanation": "It is very important to distribute the cargo so that it is as low as possible. Put the heaviest parts of the cargo under the lightest parts.",
-      "source": "CDL Manual section 3.2"
+      "source": "CDL Manual section 3.2.3"
     },
     {
       "id": "gk-0116",
@@ -1672,7 +1672,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Poor weight balance makes handling unsafe. Too little weight on the front axle, caused by shifting weight too far to the rear, can make the steering axle too light to steer safely.",
-      "source": "CDL Manual section 3.2"
+      "source": "CDL Manual section 3.2.4"
     },
     {
       "id": "gk-0117",
@@ -1686,7 +1686,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Too much weight on the steering axle can cause hard steering and can damage the steering axle and tires.",
-      "source": "CDL Manual section 3.2"
+      "source": "CDL Manual section 3.2.4"
     },
     {
       "id": "gk-0118",
@@ -1700,7 +1700,7 @@
       ],
       "answerIndex": 1,
       "explanation": "Cargo should have at least one tie-down for each 10 feet of cargo, and no matter how small the cargo is, it should have at least two tie-downs.",
-      "source": "CDL Manual section 3.3"
+      "source": "CDL Manual section 3.3.2"
     },
     {
       "id": "gk-0119",
@@ -1714,7 +1714,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Blocking is used at the front, back or sides of a piece of cargo to keep it from sliding. Bracing goes from the upper part of the cargo to the floor or walls of the cargo compartment.",
-      "source": "CDL Manual section 3.3"
+      "source": "CDL Manual section 3.3.1"
     },
     {
       "id": "gk-0120",
@@ -1728,7 +1728,7 @@
       ],
       "answerIndex": 0,
       "explanation": "Front-end header boards protect you from your cargo in case of a crash or emergency stop. Make sure the structure is in good condition and blocks the forward movement of any cargo you carry.",
-      "source": "CDL Manual section 3.3"
+      "source": "CDL Manual section 3.3.3"
     },
     {
       "id": "gk-0121",
@@ -1742,7 +1742,7 @@
       ],
       "answerIndex": 2,
       "explanation": "Cargo is covered to protect people from spilled cargo and to protect the cargo from the weather. Check covers in your mirrors from time to time while driving, because a flapping cover can tear loose.",
-      "source": "CDL Manual section 3.3"
+      "source": "CDL Manual section 3.3.4"
     },
     {
       "id": "gk-0122",
@@ -1756,7 +1756,7 @@
       ],
       "answerIndex": 1,
       "explanation": "You cannot inspect sealed loads, but you should check that you do not exceed gross weight and axle weight limits.",
-      "source": "CDL Manual section 3.3"
+      "source": "CDL Manual section 3.3.5"
     }
   ]
 }

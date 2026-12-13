@@ -16,7 +16,7 @@ Q An air brake system is really made up of which three braking systems?
 - The foot brake, the engine brake and the retarder working as one system
 * The service brake, the parking brake and the emergency brake
 E Air brakes combine three systems: the service brake used with the pedal in normal driving, the parking brake, and the emergency brake, which uses parts of the other two to stop the vehicle if the system fails.
-S 5.1
+S 5
 
 Q What is the job of the air compressor governor?
 * It controls when the compressor pumps air into the air tanks
@@ -264,7 +264,7 @@ Q While driving a vehicle with dual air brakes, the warning light and buzzer com
 - Pull the parking brake knob at once, at any speed
 - Keep driving to the end of your shift, since the other system still works
 - Pump the brake pedal to rebuild the pressure
-* Stop and park safely, and have the system repaired before going on
+* Stop right away, park safely and have the air brake system fixed
 E If one system is very low on pressure, either the front or the rear brakes will not be working fully, so it will take you longer to stop. Bring the vehicle to a safe stop and have the air brake system fixed.
 S 5.2
 
@@ -331,7 +331,7 @@ Q You are checking that the spring brakes come on automatically by fanning the b
 - The supply gauge needle should rise
 - The safety valve should open
 * The parking brake knob should pop out at the pressure the manufacturer specifies
-E With the wheels chocked and the engine off, step on and off the brake pedal to reduce tank pressure. The parking brake knob should pop out at the manufacturer's specified pressure, which applies the spring brakes.
+E Keep stepping on and off the brake pedal to reduce tank pressure. The parking brake valve should close (pop out) at the manufacturer's specified pressure, which applies the spring brakes.
 S 5.3
 
 Q On a dual air brake system with the engine at operating rpm, how quickly should pressure build from 85 to 100 psi?
@@ -358,20 +358,20 @@ Q On a combination vehicle with a fully charged air system, the engine off and t
 E With the brakes released, a combination vehicle should lose less than 3 psi in one minute. A single vehicle should lose less than 2 psi.
 S 5.3
 
-Q You hold 90 psi or more on the brake pedal with the engine off. After the first drop, how fast a loss is too much for a single vehicle?
+Q With pressure built up to governor cut-out and the engine off, you fully apply the foot brake and hold it for one minute. What pressure loss is too much for a single vehicle?
 - More than 1 psi in one minute
 * More than 3 psi in one minute
 - More than 6 psi in one minute
 - More than 10 psi in one minute
-E With the brakes applied, after the initial pressure drop the loss is too much if it is more than 3 psi in one minute for a single vehicle, or more than 4 psi for a combination vehicle.
+E With the foot brake fully applied for one minute, the air loss rate is too much if pressure falls more than 3 psi for a single vehicle, or more than 4 psi for a combination vehicle.
 S 5.3
 
-Q You hold 90 psi or more on the brake pedal with the engine off. After the first drop, how fast a loss is too much for a combination vehicle?
+Q With pressure built up to governor cut-out and the engine off, you fully apply the foot brake and hold it for one minute. What pressure loss is too much for a combination vehicle?
 - More than 2 psi in one minute
 - More than 8 psi in one minute
 - More than 12 psi in one minute
 * More than 4 psi in one minute
-E For a combination vehicle with the brakes applied, a loss of more than 4 psi in one minute after the initial drop is too much. Find and fix any leak before driving.
+E For a combination vehicle with the foot brake fully applied, a loss of more than 4 psi in one minute is too much. Check for air leaks and fix them before driving.
 S 5.3
 
 ## using | Using air brakes
@@ -461,8 +461,8 @@ Q If your vehicle does not have automatic air tank drains, when should you drain
 * At the end of each working day
 - Once a month
 - Only when water can be seen at the drain
-E Drain the air tanks at the end of each working day to remove moisture and oil, unless the vehicle has automatic drains.
-S 5.1
+E Drain the air tanks at the end of each working day to remove moisture and oil, unless the vehicle has automatic drains. Otherwise the brakes could fail.
+S 5.4
 
 Q What must you do before you leave your vehicle unattended?
 - Pump the brake pedal until the tanks are empty

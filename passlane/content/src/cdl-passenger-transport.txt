@@ -77,17 +77,17 @@ E Secure baggage and freight so the driver can move freely, passengers can leave
 S 4.2
 
 Q Which hazardous materials may a bus carry?
-* Small-arms ammunition, emergency hospital supplies and drugs
+* Small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs
 - Liquid Class 6 poison in sealed bottles
 - Small amounts of tear gas
-- Any explosives, if they are in the baggage compartment
-E Buses may carry small-arms ammunition (the model manual describes it as labeled ORM-D, an older package marking), emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.
+- A rider's can of gasoline, if it is tightly sealed
+E Buses may carry small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.
 S 4.2
 
 Q Which of these must a bus never carry?
 - Emergency hospital supplies
 - Prescription drugs
-- Small-arms ammunition in its consumer packaging
+- Small-arms ammunition labeled ORM-D
 * Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material
 E Buses must never carry Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material.
 S 4.2
@@ -211,7 +211,7 @@ Q You are pulling out from a bus stop. What should you do?
 - Signal and pull out, because other drivers must let you in
 - Pull out quickly before a gap closes
 - Sound the horn and pull out
-E Buses sometimes scrape off mirrors or hit passing vehicles when pulling out. Know the gap your bus needs, wait for it, and never assume other drivers will brake to give you room.
+E School and mass transit buses sometimes scrape off mirrors or hit passing vehicles when pulling out from a stop. Know the gap your bus needs, wait for it, and never assume other drivers will brake to give you room.
 S 4.3
 
 Q Your bus leans toward the outside on a banked curve. What does this tell you?

@@ -65,7 +65,7 @@ Q What is hazard Class 3?
 - Corrosives
 - Radioactive materials
 * Flammable liquids
-E Class 3 is flammable liquids (and combustible liquids). Class 1 is explosives, Class 7 radioactive and Class 8 corrosive.
+E Class 3 is flammable liquids, such as gasoline. Class 1 is explosives, Class 7 radioactive and Class 8 corrosive.
 S 9.3
 
 Q Which hazard class is corrosive material?
@@ -92,12 +92,12 @@ Q What is hazard Class 7?
 E Class 7 is radioactive materials. Class 2 is gases, Class 5 oxidizers and organic peroxides, and Class 9 miscellaneous hazardous materials.
 S 9.3
 
-Q What does the packing group of a hazardous material tell you?
-* The degree of danger, with Packing Group I the most dangerous
-- How many packages are on the vehicle
-- The size of the box it is shipped in
-- Which trailer or compartment the material must be loaded in on the vehicle
-E The packing group shows the degree of danger of the material. It is shown in Roman numerals: I is the greatest danger and III the least.
+Q How is a material's packing group written in its description on the shipping paper?
+* In Roman numerals, which may be preceded by the letters "PG"
+- As a four-digit number preceded by "UN" or "NA"
+- As a color code matching the label on the package
+- As a letter from A to G taken from Column 1 of the Hazardous Materials Table
+E The packing group comes last in the basic description and is shown in Roman numerals, which may be preceded by "PG". Column 5 of the Hazardous Materials Table gives the packing group assigned to each material.
 S 9.3
 
 Q In what order are the parts of a hazardous material's basic description given on the shipping paper?
@@ -117,11 +117,11 @@ E Hazardous materials must stand out on a shipping paper: they are entered first
 S 9.3
 
 Q What do the letters "RQ" on a shipping paper or package mean?
-* Reportable quantity: any spill of the material during transport must be reported
+* Reportable quantity: a spill of the material in that quantity or more must be reported
 - Restricted quantity: the material may only be carried in small amounts on any one vehicle
 - Required quarantine: the material must be kept away from food
 - Return quickly: the shipment must not be delayed
-E RQ means reportable quantity. You or your employer must report any spill of the material that occurs during transportation.
+E RQ means reportable quantity. The shipper shows it when a package holds the reportable quantity or more of a listed hazardous substance, and you or your employer must report any spill of it that occurs in a reportable quantity.
 S 9.3
 
 Q The words "Inhalation Hazard" appear on the shipping paper. What does this mean for placarding?
@@ -173,11 +173,11 @@ E Placards must be at least 3 inches away from any other markings, and must be r
 S 9.3
 
 Q When may a "DANGEROUS" placard be used?
-* Instead of separate placards when you carry 1,001 pounds or more of two or more categories of Table 2 materials
+* Instead of separate placards when you carry 1,001 pounds or more of two or more Table 2 hazard classes that need different placards
 - Whenever the right placard is not available
 - For any load that contains explosives
 - Only on empty cargo tanks
-E With two or more categories of Table 2 materials you may use DANGEROUS placards instead of separate ones, but if 2,205 pounds or more of one category is loaded at one facility, you must use the placard for that material.
+E With 1,001 pounds or more of two or more Table 2 hazard classes needing different placards, you may use DANGEROUS placards instead of separate ones. But if you loaded 2,205 pounds or more of one Table 2 class at one place, you must use that material's own placard. The DANGEROUS placard is an option, not a requirement.
 S 9.3
 
 Q What do hazardous materials labels on packages look like?
@@ -193,7 +193,7 @@ Q When you haul hazardous waste, which document must you sign and carry?
 - A driver's daily log only
 * A Uniform Hazardous Waste Manifest
 - A safety data sheet signed by the receiver
-E Hazardous waste requires a Uniform Hazardous Waste Manifest, which the driver must sign and carry, along with the shipping papers.
+E When transporting hazardous waste you must sign by hand and carry a Uniform Hazardous Waste Manifest, and treat it as a shipping paper while you carry the waste.
 S 9.3
 
 Q In the Hazardous Materials Table, what does the letter "A" in the first column mean?
@@ -201,7 +201,7 @@ Q In the Hazardous Materials Table, what does the letter "A" in the first column
 - The material may be carried by any carrier
 - The material must be carried in an approved tank
 * The material is regulated only when it is shipped by air, unless it is a hazardous substance or hazardous waste
-E An "A" in column 1 means the material is regulated only when shipped by air, unless it is a hazardous substance or hazardous waste. A "W" means it is regulated only when shipped by water in the same way.
+E An "A" in column 1 means the material is regulated only when shipped by air, unless it is a hazardous substance or hazardous waste. A "W" means it is regulated only when shipped by water, unless it is a hazardous substance, hazardous waste or marine pollutant.
 S 9.3
 
 ## loading | Loading, unloading and bulk packaging
@@ -232,10 +232,10 @@ S 9.4
 
 Q How should cylinders of compressed gas be loaded if the vehicle has no racks to hold them?
 - Stacked loosely on their sides
-* Held upright or braced lying flat on a flat floor, or in boxes that keep them from turning over
+* On a flat floor, held upright or in boxes that keep them from turning over
 - Hung from the roof of the cargo space
 - Standing upside down so the valves are protected
-E Without racks the floor must be flat, and cylinders must be held upright or braced lying down flat, or carried in boxes that will keep them from turning over.
+E Without racks the cargo floor must be flat and the cylinders held upright, or in boxes that keep them from turning over. A cylinder may lie down only if it is designed so its relief valve is in the vapor space.
 S 9.4
 
 Q What is the highest total transport index allowed for all radioactive packages in a single vehicle?
@@ -333,7 +333,7 @@ Q What is a "safe haven"?
 - The shipper's loading dock
 * An approved place to leave vehicles loaded with explosives unattended
 - A police station parking lot
-E A safe haven is an area approved for parking unattended vehicles loaded with explosives. Safe havens are approved by government authorities.
+E A safe haven is an area approved for parking unattended vehicles loaded with explosives. Safe havens are usually designated by local authorities.
 S 9.6
 
 Q You break down while hauling a tank of flammable liquid. What should you use to warn traffic?
@@ -344,12 +344,12 @@ Q You break down while hauling a tank of flammable liquid. What should you use t
 E Never use burning signals such as flares or fusees around a tank used for Class 3 flammable liquids or Division 2.1 flammable gas, loaded or empty, or a vehicle with Division 1.1, 1.2 or 1.3 explosives.
 S 9.6
 
-Q On a placarded vehicle with dual tires, when must you check the tires?
+Q When must you examine each tire of a vehicle carrying hazardous materials?
 - Once a week
 - Only when a tire looks low or the steering starts to pull to one side
 * At the start of each trip and each time you park
 - Every 500 miles
-E Check the tires of a placarded vehicle with dual tires at the start of each trip and each time you park. The only acceptable way to check tire pressure is with a tire pressure gauge.
+E You must examine each tire at the beginning of each trip and each time the vehicle is parked. The only acceptable way to check tire pressure is with a tire pressure gauge.
 S 9.6
 
 Q What is the only acceptable way to check the air pressure of the tires on a placarded vehicle?
@@ -368,12 +368,12 @@ Q You find an overheated tire on a placarded vehicle. What should you do?
 E Remove any overheated tire and place it a safe distance from your vehicle. Do not drive on until you have corrected the cause of the overheating.
 S 9.6
 
-Q How close to a placarded vehicle carrying explosives, oxidizers or flammable materials may you smoke?
+Q How close to a vehicle carrying explosives, flammable liquids or flammable solids may you smoke?
 * Not within 25 feet
 - Not within 10 feet
 - Not within 5 feet
 - Smoking is allowed if the doors are closed
-E Do not smoke, or carry a lit cigarette, cigar or pipe, within 25 feet of a vehicle containing Class 1 explosives, Class 5 oxidizers, Class 3 flammable liquids, Division 2.1 flammable gas or Class 4 flammable solids.
+E Do not smoke, or carry a lit cigarette, cigar or pipe, within 25 feet of a vehicle containing Class 1 explosives, Class 3 flammable liquids or Class 4 flammable solids, or of a placarded cargo tank used for Class 3 or Division 2.1.
 S 9.6
 
 Q What is the rule for refueling a placarded vehicle?
@@ -381,7 +381,7 @@ Q What is the rule for refueling a placarded vehicle?
 - Refuel only at night
 * Turn the engine off and have someone at the nozzle at all times
 - Lock the nozzle open and wait in the cab
-E Turn your engine off before fueling a placarded vehicle, and someone must always be at the nozzle, controlling the flow of fuel.
+E Turn your engine off before fueling a vehicle that contains hazardous materials, and someone must always be at the nozzle, controlling the flow of fuel.
 S 9.6
 
 Q What fire extinguisher must the power unit of a placarded vehicle carry?
@@ -413,7 +413,7 @@ Q You are required to stop at a railroad crossing because you are placarded. How
 * 15 to 50 feet
 - 50 to 100 feet
 - 100 to 200 feet
-E Stop 15 to 50 feet before the nearest rail, listen and look both ways, then proceed only when you are sure no train is coming. Do not change gears while crossing.
+E Stop 15 to 50 feet before the nearest rail. Proceed only when you are sure no train is coming and you can clear the tracks without stopping, and do not shift gears while crossing.
 S 9.6
 
 Q May you uncouple a trailer loaded with hazardous materials and leave it on a public street?
@@ -439,7 +439,7 @@ Q Hazardous material has spilled at a crash scene. How should you protect yourse
 - Walk through the spill quickly to reach the shipping papers in the cab
 * Do not touch it or breathe the fumes, and stay upwind
 - Wash it away with water
-E Never walk into or touch spilled hazardous material, and avoid breathing fumes, smoke and vapors. Do not try to identify it by smell. Keep people away and stay upwind.
+E Do not touch leaking material, and do not try to identify it or find the leak by smell: toxic gases can injure or kill you even if they have no smell. Keep upwind and keep people away from the liquid and its fumes.
 S 9.7
 
 Q Hazardous material starts leaking from your vehicle while you are driving. What should you do?
@@ -461,9 +461,9 @@ S 9.7
 Q Should a driver try to fight a fire involving hazardous materials?
 - Yes, always, as quickly as possible
 - Yes, if the fire is small and nobody else is there
-* Not unless the driver has been trained to do so
+* Not unless the driver has the training and equipment to do it safely
 - Yes, using water on any fire
-E Do not try to fight a hazardous materials fire unless you have been trained to do so. Warn others, keep people away and call for help.
+E Unless you have the training and equipment to do so safely, do not fight hazardous materials fires. Call for help, warn others of the danger and keep them away.
 S 9.7
 
 Q Vehicles carrying explosives have been in a collision. What must be done before the vehicles are separated?

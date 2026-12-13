@@ -10,12 +10,12 @@
 
 ## tank-inspection | Inspecting tank vehicles
 
-Q You need the tank vehicle endorsement to drive a vehicle that carries liquids or gases in tanks with what total rated capacity?
+Q Your vehicle needs a Class A or B CDL and hauls a liquid or liquid gas in tanks of more than 119 gallons each. At what total rated capacity do you need a tank endorsement?
 - 100 gallons or more
 - 500 gallons or more
 * 1,000 gallons or more
 - 5,000 gallons or more
-E The tank vehicle endorsement is needed for vehicles that haul liquids or gases in tanks with an aggregate rated capacity of 1,000 gallons or more, where each tank holds more than 119 gallons.
+E A tank endorsement is required if your vehicle needs a Class A or B CDL and you haul a liquid or liquid gas in tanks with an individual rated capacity of more than 119 gallons and an aggregate rated capacity of 1,000 gallons or more.
 S 8
 
 Q For the tank vehicle endorsement, does the tank have to be permanently attached to the vehicle?
@@ -23,7 +23,7 @@ Q For the tank vehicle endorsement, does the tank have to be permanently attache
 - Only if the tank carries hazardous materials or is filled with a flammable liquid
 * No, it applies whether the tank is permanently or temporarily attached
 - Only if the tank is over 5,000 gallons
-E The endorsement covers vehicles designed to carry liquid or gaseous materials in a tank that is either permanently or temporarily attached to the vehicle or chassis.
+E The tank endorsement rule applies to a tank or tanks that are either permanently or temporarily attached to the vehicle or the chassis. The liquid or gas does not have to be a hazardous material.
 S 8
 
 Q What is the most important thing to check for when you inspect a tank vehicle?
@@ -39,7 +39,7 @@ Q You find that a tank is leaking slightly. May you carry liquid in it?
 * No, do not carry liquids or gases in a leaking tank
 - Yes, if the leak is at the top of the tank, above the level of the liquid
 - Yes, if you top it up at each stop
-E Do not carry liquids or gases in a leaking tank. Check the tank body or shell for dents or leaks before every trip.
+E Do not carry liquids or gases in a leaking tank. Doing so is a crime: you will be cited and prevented from driving further, and you may be liable for the clean-up.
 S 8.1
 
 Q What should you check about the intake, discharge and cut-off valves?
@@ -169,7 +169,7 @@ Q Which movement of the liquid do baffles help to control?
 - Side-to-side surge only
 - Expansion of the liquid as it warms
 * Forward and backward surge
-E The holes in the baffles slow the liquid as it moves, which helps control forward and backward surge. Side-to-side surge can still occur.
+E Baffles are bulkheads with holes that let the liquid flow through. They help control forward and backward surge, but side-to-side surge can still occur.
 S 8.2
 
 Q Which kind of surge can still happen in a baffled tank?
@@ -341,5 +341,5 @@ Q Your tank vehicle starts to skid. What must you do?
 - Steer as far as you can in one direction and hold the wheel there
 * Take action to restore the tires' grip on the road
 - Accelerate hard
-E When any vehicle starts to skid, you must take action to restore the tires' grip on the road, for example by releasing the brake or the accelerator.
+E When any vehicle starts to skid, you must take action to restore traction to the wheels. Over-steering, over-accelerating or over-braking can cause the skid in the first place.
 S 8.3

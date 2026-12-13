@@ -38,7 +38,7 @@
       ],
       "answerIndex": 3,
       "explanation": "Air brakes combine three systems: the service brake used with the pedal in normal driving, the parking brake, and the emergency brake, which uses parts of the other two to stop the vehicle if the system fails.",
-      "source": "CDL Manual section 5.1"
+      "source": "CDL Manual section 5"
     },
     {
       "id": "ab-0002",
@@ -468,7 +468,7 @@
         "Pull the parking brake knob at once, at any speed",
         "Keep driving to the end of your shift, since the other system still works",
         "Pump the brake pedal to rebuild the pressure",
-        "Stop and park safely, and have the system repaired before going on"
+        "Stop right away, park safely and have the air brake system fixed"
       ],
       "answerIndex": 3,
       "explanation": "If one system is very low on pressure, either the front or the rear brakes will not be working fully, so it will take you longer to stop. Bring the vehicle to a safe stop and have the air brake system fixed.",
@@ -583,7 +583,7 @@
         "The parking brake knob should pop out at the pressure the manufacturer specifies"
       ],
       "answerIndex": 3,
-      "explanation": "With the wheels chocked and the engine off, step on and off the brake pedal to reduce tank pressure. The parking brake knob should pop out at the manufacturer's specified pressure, which applies the spring brakes.",
+      "explanation": "Keep stepping on and off the brake pedal to reduce tank pressure. The parking brake valve should close (pop out) at the manufacturer's specified pressure, which applies the spring brakes.",
       "source": "CDL Manual section 5.3"
     },
     {
@@ -631,7 +631,7 @@
     {
       "id": "ab-0044",
       "topicId": "inspecting",
-      "prompt": "You hold 90 psi or more on the brake pedal with the engine off. After the first drop, how fast a loss is too much for a single vehicle?",
+      "prompt": "With pressure built up to governor cut-out and the engine off, you fully apply the foot brake and hold it for one minute. What pressure loss is too much for a single vehicle?",
       "choices": [
         "More than 1 psi in one minute",
         "More than 3 psi in one minute",
@@ -639,13 +639,13 @@
         "More than 10 psi in one minute"
       ],
       "answerIndex": 1,
-      "explanation": "With the brakes applied, after the initial pressure drop the loss is too much if it is more than 3 psi in one minute for a single vehicle, or more than 4 psi for a combination vehicle.",
+      "explanation": "With the foot brake fully applied for one minute, the air loss rate is too much if pressure falls more than 3 psi for a single vehicle, or more than 4 psi for a combination vehicle.",
       "source": "CDL Manual section 5.3"
     },
     {
       "id": "ab-0045",
       "topicId": "inspecting",
-      "prompt": "You hold 90 psi or more on the brake pedal with the engine off. After the first drop, how fast a loss is too much for a combination vehicle?",
+      "prompt": "With pressure built up to governor cut-out and the engine off, you fully apply the foot brake and hold it for one minute. What pressure loss is too much for a combination vehicle?",
       "choices": [
         "More than 2 psi in one minute",
         "More than 8 psi in one minute",
@@ -653,7 +653,7 @@
         "More than 4 psi in one minute"
       ],
       "answerIndex": 3,
-      "explanation": "For a combination vehicle with the brakes applied, a loss of more than 4 psi in one minute after the initial drop is too much. Find and fix any leak before driving.",
+      "explanation": "For a combination vehicle with the foot brake fully applied, a loss of more than 4 psi in one minute is too much. Check for air leaks and fix them before driving.",
       "source": "CDL Manual section 5.3"
     },
     {
@@ -807,8 +807,8 @@
         "Only when water can be seen at the drain"
       ],
       "answerIndex": 1,
-      "explanation": "Drain the air tanks at the end of each working day to remove moisture and oil, unless the vehicle has automatic drains.",
-      "source": "CDL Manual section 5.1"
+      "explanation": "Drain the air tanks at the end of each working day to remove moisture and oil, unless the vehicle has automatic drains. Otherwise the brakes could fail.",
+      "source": "CDL Manual section 5.4"
     },
     {
       "id": "ab-0057",

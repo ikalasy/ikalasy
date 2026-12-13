@@ -75,11 +75,11 @@ E You must be especially careful with double and triple bottoms in bad weather, 
 S 7.1
 
 Q What should you avoid when parking doubles or triples?
-* Positions you cannot pull straight ahead from, and congested lots
+* Getting into a spot you cannot pull straight through
 - Parking in places where you can pull straight ahead when you leave
 - Parking on level ground
 - Parking in truck stops
-E Make sure you do not get into a position you cannot pull straight ahead from, and avoid congested parking lots.
+E Do not get into a spot you cannot pull straight through. Be aware of how the parking lot is arranged so you avoid a long and difficult escape.
 S 7.1
 
 ## coupling-doubles | Coupling and uncoupling
@@ -89,7 +89,7 @@ Q When coupling doubles, which trailer should be directly behind the tractor?
 - Either one; it makes no difference
 - The shorter trailer
 * The more heavily loaded trailer
-E For safest handling, the more heavily loaded semitrailer must be in the first position behind the tractor, and the lighter trailer at the rear.
+E For the safest handling, the more heavily loaded semitrailer should be in the first position behind the tractor, and the lighter trailer at the rear.
 S 7.2
 
 Q What is a converter dolly?
@@ -220,12 +220,12 @@ Q Before you release the pintle hook to uncouple the converter dolly, what must 
 E Lower the dolly landing gear, disconnect the safety chains, and apply the converter gear spring brakes or chock the wheels. Then release the pintle hook and slowly pull clear of the dolly.
 S 7.2
 
-Q When coupling a tractor and its first semitrailer to the second and third trailers of a triple, what is done first?
-* The second and third trailers are coupled together
-- The tractor is coupled directly to the third trailer
-- All three trailers are coupled at the same time
-- The first and third trailers are coupled together
-E Couple the second and third trailers using the method for coupling doubles, uncouple the tractor and pull away, then couple the tractor and first semitrailer to the second and third trailers.
+Q When you put together a triples rig, how is the first trailer coupled to the second trailer?
+- By hooking the second trailer's kingpin straight into the first trailer's pintle hook
+* With a converter dolly, using the method for coupling doubles
+- With the safety chains and air hoses only, with no fifth wheel
+- By backing the first trailer under the second, as when coupling a tractor to a semitrailer
+E Couple the tractor to the first trailer using the method for tractor-semitrailers. Then move a converter dolly into position and couple the first trailer to the second using the method for coupling doubles.
 S 7.2
 
 Q How do you start uncoupling a triple-trailer rig?
@@ -251,7 +251,7 @@ Q What position should the shut-off valves at the rear of the last trailer be in
 * Closed
 - Half open
 - It does not matter
-E The shut-off valves at the rear of the last trailer must be closed, or air would escape from the system.
+E Shut-off valves let the air lines be closed off where no other trailer is being towed. The valves at the rear of the last trailer must be closed; those at the rear of the front trailers must be open.
 S 7.3
 
 Q What position should the converter dolly's air tank drain valve be in?
@@ -259,7 +259,7 @@ Q What position should the converter dolly's air tank drain valve be in?
 - Half open
 * Closed
 - Removed
-E The converter dolly's air tank drain valve should be closed, so the tank holds air.
+E When you inspect doubles and triples, check that the converter dolly's air tank drain valve is closed.
 S 7.3
 
 Q A spare tire is carried on the converter gear. What should you check?

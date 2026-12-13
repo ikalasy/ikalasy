@@ -39,7 +39,7 @@ Q What does a rearward amplification of 2.0 mean?
 - The rig needs twice the normal following distance in every kind of weather
 - The trailer is twice as heavy as the tractor
 * The rear trailer is twice as likely to turn over as the tractor
-E Rearward amplification describes how strongly a quick steering movement is magnified toward the rear. A value of 2.0 means the rear trailer is twice as likely to turn over as the tractor.
+E Rearward amplification causes the crack-the-whip effect in a quick lane change. In the manual's chart, a value of 2.0 means the rear trailer is twice as likely to turn over as the tractor; triples are rated 3.5.
 S 6.1
 
 Q Why must you steer gently and smoothly when pulling trailers?
@@ -300,7 +300,7 @@ Q Only the tractor of your rig has ABS. What should you watch for when you brake
 - The low air warning
 * The trailer swinging out, letting up on the brakes if it does and it is safe to do so
 E With ABS on the tractor only you should keep steering control and are less likely to jackknife, but keep your eye on the trailer and let up on the brakes, if you safely can, if it starts to swing out.
-S 6.3
+S 5.4
 
 Q Only the trailer of your rig has ABS. What should you do if you start to lose steering control or the tractor starts to jackknife?
 - Brake harder
@@ -436,7 +436,7 @@ S 6.5
 
 Q How do you test the trailer service brakes?
 - Pull out the trailer air supply control at speed
-- Watch the trailer brakes from outside while a helper presses the pedal
+- Fan the brake pedal with the engine off until the trailer air supply control pops out
 - Apply the tractor parking brake while moving
 * Move forward slowly and apply the trailer brakes with the hand control; you should feel them come on
 E With normal air pressure and the parking brakes released, move forward slowly and apply the trailer brakes with the hand valve. Feeling them come on tells you the trailer brakes are connected and working.

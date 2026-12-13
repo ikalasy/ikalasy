@@ -29,7 +29,7 @@
     {
       "id": "tv-0001",
       "topicId": "tank-inspection",
-      "prompt": "You need the tank vehicle endorsement to drive a vehicle that carries liquids or gases in tanks with what total rated capacity?",
+      "prompt": "Your vehicle needs a Class A or B CDL and hauls a liquid or liquid gas in tanks of more than 119 gallons each. At what total rated capacity do you need a tank endorsement?",
       "choices": [
         "100 gallons or more",
         "500 gallons or more",
@@ -37,7 +37,7 @@
         "5,000 gallons or more"
       ],
       "answerIndex": 2,
-      "explanation": "The tank vehicle endorsement is needed for vehicles that haul liquids or gases in tanks with an aggregate rated capacity of 1,000 gallons or more, where each tank holds more than 119 gallons.",
+      "explanation": "A tank endorsement is required if your vehicle needs a Class A or B CDL and you haul a liquid or liquid gas in tanks with an individual rated capacity of more than 119 gallons and an aggregate rated capacity of 1,000 gallons or more.",
       "source": "CDL Manual section 8"
     },
     {
@@ -51,7 +51,7 @@
         "Only if the tank is over 5,000 gallons"
       ],
       "answerIndex": 2,
-      "explanation": "The endorsement covers vehicles designed to carry liquid or gaseous materials in a tank that is either permanently or temporarily attached to the vehicle or chassis.",
+      "explanation": "The tank endorsement rule applies to a tank or tanks that are either permanently or temporarily attached to the vehicle or the chassis. The liquid or gas does not have to be a hazardous material.",
       "source": "CDL Manual section 8"
     },
     {
@@ -79,7 +79,7 @@
         "Yes, if you top it up at each stop"
       ],
       "answerIndex": 1,
-      "explanation": "Do not carry liquids or gases in a leaking tank. Check the tank body or shell for dents or leaks before every trip.",
+      "explanation": "Do not carry liquids or gases in a leaking tank. Doing so is a crime: you will be cited and prevented from driving further, and you may be liable for the clean-up.",
       "source": "CDL Manual section 8.1"
     },
     {
@@ -303,7 +303,7 @@
         "Forward and backward surge"
       ],
       "answerIndex": 3,
-      "explanation": "The holes in the baffles slow the liquid as it moves, which helps control forward and backward surge. Side-to-side surge can still occur.",
+      "explanation": "Baffles are bulkheads with holes that let the liquid flow through. They help control forward and backward surge, but side-to-side surge can still occur.",
       "source": "CDL Manual section 8.2"
     },
     {
@@ -597,7 +597,7 @@
         "Accelerate hard"
       ],
       "answerIndex": 2,
-      "explanation": "When any vehicle starts to skid, you must take action to restore the tires' grip on the road, for example by releasing the brake or the accelerator.",
+      "explanation": "When any vehicle starts to skid, you must take action to restore traction to the wheels. Over-steering, over-accelerating or over-braking can cause the skid in the first place.",
       "source": "CDL Manual section 8.3"
     }
   ]
