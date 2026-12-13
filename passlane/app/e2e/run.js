@@ -286,7 +286,7 @@ async function assertPrivacyLinkOpens(context, page, h, id, screenId, where) {
 async function assertSupportId(page, h, where) {
   assert(await h.isVisible('settings-support-id'), `${where}: Support ID row missing`);
   const row = await h.text('settings-support-id');
-  assert(row.includes('Support ID') && row.includes(MOCK_APP_USER_ID), `${where}: Support ID row should show ${MOCK_APP_USER_ID}: ${row}`);
+  assert(/support id/i.test(row) && row.includes(MOCK_APP_USER_ID), `${where}: Support ID row should show ${MOCK_APP_USER_ID}: ${row}`);
   assert(/quote this ID when you ask about a purchase or request deletion of your data/i.test(await h.text('support-card')), `${where}: Support ID help line missing`);
   assert(await h.isVisible('settings-support-id-copy'), `${where}: copy button missing`);
   const box = await h.vis('settings-support-id-copy').boundingBox();
@@ -591,6 +591,8 @@ async function mainFlow(browser, base, content) {
   await assertPaywallHonest(page, h, '11th-practice-test paywall', 'unlock');
   await h.shot('paywall-eleventh-practice');
   await h.vis('paywall-close').click();
+  // let the close (router.back) finish first, so it cannot race the deep-link navigation below
+  await h.waitVisible('practice-screen');
   await page.goto(base + '/session?mode=practice&packId=cdl-general-knowledge');
   await h.expectPath(/^\/paywall\?from=practiceTest/, 30000);
   await h.vis('paywall-close').click();

@@ -42,6 +42,16 @@ ids, offers, paywall copy). `session.tsx` checks the same gate again, so deep li
   is enough"; `aiExplain`, `dailyCap`, `removeAds` say only Pro helps. The Full Unlock price is not
   credited toward Pro and the app never says it is. Settings shows the current tier, Restore purchases,
   an upgrade path from Full Unlock to Pro, "Remove ads with Pro", and "Privacy choices".
+- **Privacy policy.** Settings ("Your data") and the paywall (below the offers) each have a "Privacy
+  policy" link (`settings-privacy-policy`, `paywall-privacy-policy`; role link, at least 48dp) that opens
+  `PRIVACY_POLICY_URL` = `https://getpasslane.app/privacy` (`src/features/links.ts`, the only place the
+  URL lives). If nothing can open it (no browser), the screen stays and shows the address instead.
+- **Support ID.** Settings > Support shows the RevenueCat app user id (`useBilling().appUserId`) as the
+  "Support ID" (`settings-support-id`) with a "Copy Support ID" button (`settings-support-id-copy`,
+  `expo-clipboard`) and the line "Quote this ID when you ask about a purchase or request deletion of
+  your data." It is the only way to tie a support request to a purchase, since there is no account.
+  Builds with the "unavailable" billing service (no RevenueCat key) show "Not available in this build"
+  and no copy button; web and dev builds (mock billing service) show `mock-user`.
 
 Built with Expo SDK 58, React Native 0.88, React 19.3, expo-router, TypeScript (strict), Jest
 (`jest-expo`) and ESLint 9.
@@ -97,13 +107,55 @@ the paywall or the limit screen; no rewarded ads; nothing on web.
   No request is made unless UMP says `canRequestAds`. Settings > "Privacy choices" reopens the form
   (`AdsConsent.showPrivacyOptionsForm()`).
 - Any failure (consent, load, show, a crashing view) renders nothing; no screen waits for an ad.
-- App id: `app.json` carries Google's public **sample** app id `ca-app-pub-3940256099942544~3347511713`.
-  Before release, set the real one either by editing `androidAppId` in `app.json` or with the
-  `ADMOB_ANDROID_APP_ID` environment variable at build time (`app.config.js` swaps it in).
+- App id: `app.json` carries the real PassLane AdMob app id `ca-app-pub-6458693514840635~6079428693`
+  (`androidAppId` of the `react-native-google-mobile-ads` plugin). The `ADMOB_ANDROID_APP_ID`
+  environment variable still overrides it at build time (`app.config.js` swaps it in). The iOS app id
+  is still Google's sample; there is no iOS build.
 - Unit ids: the library's `TestIds` unless `EXPO_PUBLIC_ADMOB_BANNER_ID` /
-  `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` are set.
+  `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` are set. Only the `production` profile in `eas.json` sets them
+  (see "Release configuration"), so every other build shows Google's test ads.
 - The merged manifest keeps `com.google.android.gms.permission.AD_ID` (added by the Google Mobile
   Ads SDK); do not add it to `blockedPermissions`.
+
+## Release configuration
+
+The identifiers below are public (they ship inside the app), so they are committed.
+
+| What | Value | Where it lives |
+| --- | --- | --- |
+| AdMob Android app id | `ca-app-pub-6458693514840635~6079428693` | `app.json` (plugin `androidAppId`); `ADMOB_ANDROID_APP_ID` overrides it |
+| AdMob banner unit | `ca-app-pub-6458693514840635/5801720384` | `eas.json` `build.production.env.EXPO_PUBLIC_ADMOB_BANNER_ID` |
+| AdMob interstitial unit | `ca-app-pub-6458693514840635/6107348852` | `eas.json` `build.production.env.EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` |
+| RevenueCat Google Play public SDK key | `goog_keTCZLRJUQUSfEqaOjAikwWEHWa` | `eas.json` `build.production.env` and `build.preview.env` (`EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`) |
+
+- **Test builds use test ads.** The `preview` profile (installable APK for testers) sets the RevenueCat
+  key but deliberately not the ad unit ids, so it shows Google's test ads. Never put the real unit ids
+  in a test build or tap the real ads yourself: clicks on your own live ads break AdMob policy and can
+  get the account suspended. (`eas.json` is plain JSON and cannot carry this note, hence it is here.)
+  Register test devices in AdMob if you must check live ads on a release build.
+- **Release builds fail loudly when anything is missing.** `scripts/release-config.js` exports
+  `checkReleaseConfig(env, expoConfig)`, a pure function that returns every problem: the AdMob app
+  id, `EXPO_PUBLIC_ADMOB_BANNER_ID`, `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` or
+  `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` missing; Google's sample app id or any
+  `ca-app-pub-3940256099942544` unit id; a malformed id (app id `ca-app-pub-<16 digits>~<10 digits>`,
+  unit ids `ca-app-pub-<16 digits>/<10 digits>`); unit ids from another publisher than the app id; a
+  RevenueCat key that does not start with `goog_`. `app.config.js` calls it and throws one error
+  listing every problem when the build is a release build: `EAS_BUILD_PROFILE=production` or
+  `PASSLANE_RELEASE=1`. Any other build, Jest, lint, the web export and `expo config` are unaffected.
+  Tests: `scripts/__tests__/release-config.test.ts`.
+- `npm run check:release` (`PASSLANE_RELEASE=1 node scripts/release-config.js`) runs the same check
+  against `app.json` + `app.config.js` and the current environment; CI runs it with the production
+  values. Example:
+
+  ```sh
+  EXPO_PUBLIC_ADMOB_BANNER_ID=ca-app-pub-6458693514840635/5801720384 \
+  EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID=ca-app-pub-6458693514840635/6107348852 \
+  EXPO_PUBLIC_REVENUECAT_ANDROID_KEY=goog_keTCZLRJUQUSfEqaOjAikwWEHWa \
+  npm run check:release   # exit 0: "Release configuration OK: ..."
+  npm run check:release   # without them: exit 1, lists the three missing variables
+  ```
+- `android.allowBackup` is `false` in `app.json`: study data stays on the phone (as the privacy policy
+  says) and is not copied to Google Drive backups or device-to-device transfer.
 
 ## Run
 
@@ -134,8 +186,9 @@ to `e2e/artifacts/` (git-ignored).
 
 What the e2e run covers: fresh profile -> onboarding quiz -> demo -> paywall honesty checks for the
 new layout (Free / Full Unlock / Pro columns side by side, what each includes, one-time label,
-annual pre-selected with per-month price, body-size disclosures, no timers/discounts/weekly/ads, and
-"Full Unlock is enough" vs "only Pro" by entry point) -> Today; a free daily session (counts 10
+annual pre-selected with per-month price, body-size disclosures, no timers/discounts/weekly/ads, a
+"Privacy policy" link on every paywall, and "Full Unlock is enough" vs "only Pro" by entry point;
+the link opens the policy in a new tab) -> Today; a free daily session (counts 10
 toward the cap), result, share, reload persistence; paywall for the exam simulator, missed review,
 locked packs, AI explain and deep links; a free GK topic session opens; one free practice test that
 does not touch the cap; the 11th practice test gated (state seeded with 10 used, tab and deep link);
@@ -143,9 +196,11 @@ the daily cap reached mid-session (seeded with 28 study answers): the session en
 with a 2/2 result and a limit notice, Today shows the limit, `/limit` says what, when it resets and
 what removes it, deep links to daily/topic go there too; a mock Full Unlock purchase opens every pack
 but keeps the cap (missed review is capped too); exam simulator with a running timer; Settings shows
-"Full Unlock", the upgrade path to Pro and "Privacy choices"; a mock Pro purchase removes the cap;
+"Full Unlock", the upgrade path to Pro, "Privacy choices", the "Privacy policy" link and the Support ID
+`mock-user` (the copy button puts it on the clipboard); a mock Pro purchase removes the cap;
 missed-question review with exactly the questions answered wrong; Progress totals; Settings shows
-"PassLane Pro"; no ad element ever renders on web; the 10th free test is spent on its first answer
+"PassLane Pro" and its "Privacy policy" link opens `https://getpasslane.app/privacy` in a new tab
+(answered by a local stub, no network); no ad element ever renders on web; the 10th free test is spent on its first answer
 (quit, then the deep link goes to the paywall). `npm run e2e:proxy` checks that a Full Unlock user
 gets the Pro paywall for AI explain without any proxy call, then (after a mock Pro purchase) the
 request body/headers against SPEC.md, the "AI-generated" label, the report link and the 429 copy.
@@ -178,11 +233,12 @@ environment variables).
 
 | Variable | Purpose | When unset |
 | --- | --- | --- |
-| `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | RevenueCat public Android SDK key | dev builds and web use the mock billing service; a **release** Android build uses the "unavailable" service: prices are shown, purchase is disabled, Full Unlock and Pro can never be granted |
+| `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | RevenueCat public Android SDK key (set in `eas.json` for `production` and `preview`) | dev builds and web use the mock billing service; a **release** Android build uses the "unavailable" service: prices are shown, purchase is disabled, Full Unlock and Pro can never be granted |
 | `EXPO_PUBLIC_PROXY_URL` | base URL of the AI explain proxy (`../proxy`), no trailing slash | "Explain this differently" shows "not available in this build"; everything else works offline |
-| `EXPO_PUBLIC_ADMOB_BANNER_ID` | real AdMob banner unit id | Google's test banner unit |
-| `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` | real AdMob interstitial unit id | Google's test interstitial unit |
-| `ADMOB_ANDROID_APP_ID` | real AdMob app id, read by `app.config.js` at build time (not `EXPO_PUBLIC_`, not in the JS bundle) | the sample app id in `app.json` |
+| `EXPO_PUBLIC_ADMOB_BANNER_ID` | real AdMob banner unit id (set in `eas.json` for `production` only) | Google's test banner unit |
+| `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` | real AdMob interstitial unit id (set in `eas.json` for `production` only) | Google's test interstitial unit |
+| `ADMOB_ANDROID_APP_ID` | override for the AdMob app id, read by `app.config.js` at build time (not `EXPO_PUBLIC_`, not in the JS bundle) | the real app id in `app.json` |
+| `PASSLANE_RELEASE` | `1` makes `app.config.js` enforce the release check (as `EAS_BUILD_PROFILE=production` does) | no check |
 
 The AI proxy request carries `Authorization: Bearer <RevenueCat app user id>`; the proxy checks the
 `pro` entitlement only, so a Full Unlock user gets 401, which the app shows as "needs PassLane Pro"
@@ -226,19 +282,18 @@ npm run build:aab   # sync-packs, then eas build --platform android --profile pr
       `passlane_pro_annual` (annual), `passlane_pro_monthly` (monthly) and `passlane_full_unlock`
       (the lifetime package). If the unlock is not in the offering, the app fetches it by product id.
       The old `plus` entitlement and `passlane_plus_*` products are no longer read.
-- [ ] Set `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` for the production build (without it a release
-      build cannot sell or grant Full Unlock or Pro).
-- [ ] AdMob: create the app and a banner and an interstitial unit; set `ADMOB_ANDROID_APP_ID`
-      (or edit `app.json`), `EXPO_PUBLIC_ADMOB_BANNER_ID` and `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID`;
-      in AdMob > Privacy & messaging, publish a GDPR (and US states) consent message, which the UMP
+- [x] RevenueCat key, AdMob app id and unit ids are wired in (see "Release configuration"); a
+      production build without them fails.
+- [ ] AdMob: in Privacy & messaging, publish a GDPR (and US states) consent message, which the UMP
       flow shows; set the app's audience as not child-directed and the max content rating to G;
-      add `app-ads.txt` on the developer website. A release built with the sample ids shows test ads.
+      add `app-ads.txt` on the developer website.
 - [ ] Deploy the proxy (`../proxy`), give it the model API key and RevenueCat secret, and set
       `EXPO_PUBLIC_PROXY_URL` for the build.
 - [ ] Replace the placeholder icon, adaptive icon and splash artwork in `assets/` (no splash
       screen plugin is configured yet; `expo-system-ui` is not installed, so prebuild warns that
       `userInterfaceStyle` is ignored on Android).
-- [ ] Publish the privacy policy and fill in the Data safety form (`../store/`); confirm the
+- [ ] Publish the privacy policy at `https://getpasslane.app/privacy` (the app links there) and fill in
+      the Data safety form (`../store/`); confirm the
       support mailbox `support@getpasslane.app` (used by "Report this explanation" in
       `src/features/study/helpers.ts`) exists.
 - [ ] Have a person check every question against its `source` section of the CDL manual before
@@ -258,10 +313,14 @@ Verified in this repository without a device: Jest unit/component tests (includi
 in several time zones, run in child Node processes with `TZ` set, DST days, a clock moved back, and
 hydration of saves from the previous release), `tsc --noEmit`,
 `expo lint`, `expo export --platform web`, the Playwright run above against the web export
-(Chromium, 412x915), `npx expo config --type public` (package `com.passlane.app`) and an
+(Chromium, 412x915), `npx expo config --type public` (package `com.passlane.app`), `npm run
+check:release` (passes with the production values, fails without them) and an
 offline `npx expo prebuild --platform android --no-install` in a throwaway copy
-(`targetSdkVersion=36`, manifest permissions as listed above; with the AdMob plugin the manifest
-gets `com.google.android.gms.ads.APPLICATION_ID` and `DELAY_APP_MEASUREMENT_INIT`). `compileSdkVersion` was 36 in that run and has since been left at the Expo default, because Expo SDK 58 libraries require compiling against 37 or later.
+(`targetSdkVersion=36`, manifest permissions as listed above, `android:allowBackup="false"`; with
+the AdMob plugin the manifest gets `com.google.android.gms.ads.APPLICATION_ID` =
+`ca-app-pub-6458693514840635~6079428693` and `DELAY_APP_MEASUREMENT_INIT`; the only
+`tools:node="remove"` entries are the three blocked permissions, never `AD_ID`, which the ads library
+adds at Gradle manifest-merge time and CI checks in the built APK). `compileSdkVersion` was 36 in that run and has since been left at the Expo default, because Expo SDK 58 libraries require compiling against 37 or later.
 The web preview uses the mock billing service and has no notifications or ads; RevenueCat (including
 the non-consumable unlock and its restore), Google Mobile Ads (consent form, banners,
 interstitials), local notifications, native sharing, AsyncStorage on device and the real proxy were
