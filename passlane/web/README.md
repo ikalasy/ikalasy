@@ -9,6 +9,9 @@ A dependency-free static site generator (Node 22, ESM) that turns the content pa
 npm run build                                  # packs from ../content/packs, output to dist/
 node build.mjs --packs <dir> --out <dir> --base-url https://example.com
 SITE_URL=https://staging.example.com npm run build
+node build.mjs --policy <file>                 # privacy policy source (default ../store/privacy-policy.md)
+npm run build -- --strict                      # launch build: fail if the policy has editorial notes
+STRICT=1 npm run build                         # same as --strict
 ```
 
 `--base-url` (or `SITE_URL`, default `https://getpasslane.app`) is used for canonical links,
@@ -23,6 +26,15 @@ Output:
   answers and explanations in the HTML; `assets/practice.js` upgrades it to a one-question-at-a-time test)
 - `/packs/<packId>/` one page per pack. Paid packs show a sample of at most 3 questions
   (the first question of each of the first three topics, then file order); no other paid question is published
+- `/privacy/` the privacy policy, converted at build time from `../store/privacy-policy.md` by the small
+  dependency-free Markdown converter in `lib/policy.mjs` (headings, paragraphs, hard line breaks written as a
+  trailing `\`, bold, code, links, lists, pipe tables; all HTML escaped; only https/http/mailto links).
+  Linked from every page's footer and listed in the sitemap. Editorial notes never reach the page:
+  `[TO CONFIRM...]`, a bare `[PLACEHOLDER]` and `[PLACEHOLDER: confirm ...]` are annotations and are removed;
+  any other `[PLACEHOLDER: ...]` stands in for missing content and is shown as a visible "To be added before
+  launch" marker. The build prints a warning listing every note left (line, hidden or marker, text);
+  `--strict` / `STRICT=1` turns that into a failure. The policy's public URL is https://getpasslane.app/privacy:
+  make sure the host serves `privacy/index.html` for `/privacy` (most static hosts redirect it to `/privacy/`).
 - `404.html`, `sitemap.xml`, `robots.txt`, `assets/site.css`, `assets/practice.js`
 
 The site makes no external requests (system fonts, inline SVG, no analytics).
@@ -35,7 +47,7 @@ limits change, and keep them in step with `../store/subscription-disclosure.md`.
 ## Test
 
 ```sh
-npm test               # build tests against test/fixtures/packs, plus a build of the real packs
+npm test               # build tests against test/fixtures/packs and test/fixtures/policy, plus real packs and policy
 npm run test:browser   # Playwright + Chromium against a local node:http server
 ```
 

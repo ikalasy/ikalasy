@@ -22,7 +22,7 @@ Who sends what:
 
 | Sender | Runs for | Sends to |
 |---|---|---|
-| Google Mobile Ads SDK (AdMob) + User Messaging Platform (consent) | Free and Full Unlock users (not Pro; see open question 7) | Google |
+| Google Mobile Ads SDK (AdMob) + User Messaging Platform (consent) | Free and Full Unlock users only. The app starts the ads SDK only after it knows the user's tier and never starts it for PassLane Pro users (open question 7, resolved) | Google |
 | RevenueCat SDK (`react-native-purchases`) | Everyone (see open question 2) | RevenueCat |
 | App's "Explain this differently" call | Pro users who tap it | PassLane proxy (Cloudflare), which calls RevenueCat and Anthropic |
 
@@ -38,6 +38,8 @@ These are separate App content items that change with the new model:
 | Government apps | Not a government app. |
 | Financial features | None. |
 | In-app products | One non-consumable product (`passlane_full_unlock`) and two subscriptions (`passlane_pro_annual`, `passlane_pro_monthly`). |
+| **Privacy policy** (App content > Privacy policy) | **https://getpasslane.app/privacy**, generated from `privacy-policy.md` by the website build (`web/`). The app's Settings screen also links to it ("Privacy policy"). Check that the URL serves the page (with or without the trailing slash) once the site is deployed, and that the launch build was made with `--strict` (no editorial notes left). |
+| AdMob app | App id **`ca-app-pub-6458693514840635~6079428693`** (publisher id `pub-6458693514840635`). The AdMob GDPR consent message (UMP: EEA, UK, Switzerland) **has been published for this app in AdMob Privacy & messaging, according to the owner** (not verifiable from this repository). |
 
 ## Section 1: Overview questions
 
@@ -45,7 +47,7 @@ These are separate App content items that change with the new model:
 |---|---|---|
 | Does your app collect or share any of the required user data types? | **Yes** | The Google Mobile Ads SDK collects data and shares it with Google for advertising; RevenueCat collects purchase history and identifiers; the AI feature sends ids and app-activity data to our proxy. |
 | Is all of the user data collected by your app encrypted in transit? | **Yes** | App ↔ Google Play, Google ad and consent services, RevenueCat and the proxy (Cloudflare Workers) are HTTPS; proxy ↔ RevenueCat and Anthropic are HTTPS. **Confirm** the app's `PROXY_URL` is `https://`, Android cleartext traffic is disabled, and Google's GMA SDK data disclosure still states encryption in transit for the SDK version used. |
-| Do you provide a way for users to request that their data is deleted? | **Yes** | On-device data: uninstall / clear storage. Server counters expire in ~48 h. RevenueCat records: email request (privacy policy section 10). Advertising data: the user resets or deletes the advertising ID; Google handles requests for data it holds. Play requires a **web link** for deletion requests only for apps that let users create an account; PassLane has no account, so the account-deletion URL requirement should not apply. **Confirm** in Play Console (open question 5). |
+| Do you provide a way for users to request that their data is deleted? | **Yes** | On-device data: uninstall / clear storage. Server counters expire in ~48 h. RevenueCat records: email request quoting the **Support ID** shown in the app's Settings screen (the RevenueCat app user id, with a copy button; privacy policy section 10). Advertising data: the user resets or deletes the advertising ID; Google handles requests for data it holds. Play requires a **web link** for deletion requests only for apps that let users create an account; PassLane has no account, so the account-deletion URL requirement should not apply. **Confirm** in Play Console (open question 5). |
 | Independent security review | No (optional) | Not done. |
 
 ## Section 2: Data types
@@ -100,7 +102,7 @@ type anything that is sent), other actions, web browsing history.
 | Diagnostics | **Yes**: Google Mobile Ads SDK (ad load times, SDK performance, errors); possibly RevenueCat SDK diagnostics (open question 2) | Yes, with Google | No | Required (note A) | Analytics; Advertising or marketing; Fraud prevention (**confirm**) |
 | Other app performance data | Only if Google's or RevenueCat's current disclosure lists it (open questions 2 and 3) | | | | |
 
-Our own code adds no crash-reporting or analytics SDK (open question 4).
+The app has no analytics or crash-reporting SDK of its own (open question 4 remains only for checking the release bundle).
 
 ### Financial info > Purchase history: **Collected, not shared**
 
@@ -130,7 +132,8 @@ Notes:
 - **IP address:** Cloudflare (proxy host) and RevenueCat see the IP address of each request as part
   of delivering it. Google's ads SDK uses IP to derive approximate location, which is declared above.
 - **Consent tool (UMP):** stores the consent choice on the device and fetches the consent form from
-  Google. **Confirm** whether Google's disclosure lists any additional data for the UMP SDK (open
+  Google. The GDPR consent message has been published for the app in AdMob (owner's report), and
+  users can reopen the form from **Settings > Privacy choices** when one is available. **Confirm** whether Google's disclosure lists any additional data for the UMP SDK (open
   question 3).
 - **Notifications:** local only, scheduled on the device; nothing transmitted.
 - **Share sheet:** the result card is passed to another app at the user's explicit request; Google
@@ -155,24 +158,26 @@ Notes:
    answers from Google's current "Prepare for Google Play's data disclosure requirements" page for the
    exact Google Mobile Ads SDK and UMP versions pulled in by the app's ads library. The rows above
    follow the brief and Google's historical disclosure; they are not verified against the current page.
-4. **No other SDKs.** Confirm the final app bundle contains no analytics or crash-reporting SDKs
-   besides what the Google Mobile Ads SDK and RevenueCat bring (check the Android dependency list /
+4. **No other SDKs.** The app adds no analytics SDK of its own. Still confirm the final app bundle
+   contains no analytics or crash-reporting SDKs besides what the Google Mobile Ads SDK and RevenueCat bring (check the Android dependency list /
    merged manifest of the release build), and that AdMob mediation adapters (other ad networks) are
    not included. If mediation is ever added, each network's data must be added here.
 5. **Deletion link.** Confirm Play Console does not require a deletion URL for an app without
-   accounts; if it asks, provide a page that explains section 10 of the privacy policy.
+   accounts; if it asks, use https://getpasslane.app/privacy (section 10 explains deletion, including
+   quoting the Support ID from Settings).
 6. **"Required" vs "optional"** for the ads data types (note A).
-7. **Pro users and the ads SDK.** Confirm with Team A that the Google Mobile Ads SDK is not
-   initialised and requests no ads once the user is known to have `pro` (and what happens before
-   entitlement status is known at app start). The privacy policy says Pro has no ads; if the SDK still
-   initialises for Pro users, say so in the policy.
-8. **US state privacy laws.** Personalised ads may count as "selling/sharing" under CCPA/CPRA and
+7. **Pro users and the ads SDK. Resolved:** the app starts the Google Mobile Ads SDK only after it
+   knows the user's tier and never starts it for PassLane Pro users; privacy policy section 4 says so.
+8. **US state privacy laws.** (The GDPR message for the EEA, UK and Switzerland is published; this
+   question is only about US states.) Personalised ads may count as "selling/sharing" under CCPA/CPRA and
    similar laws. Decide whether to enable Google's US state regulations message in the AdMob privacy
    & messaging settings and/or add a "Do not sell or share" control, and update privacy policy
    section 9.
 9. **Install id format.** Confirm the app's install id is random (not derived from a hardware id or
    the advertising ID).
 10. **app-ads.txt.** AdMob expects an `app-ads.txt` file on the developer website listed in Play
-    Console, containing the AdMob publisher ID. Decide which domain is the developer website and who
-    publishes the file (it is not an ad and would not change the website's privacy posture, but it is
-    not added yet because the publisher ID is unknown).
+    Console, containing the AdMob publisher ID. The publisher id is now known from the AdMob app id
+    (`pub-6458693514840635`); the line AdMob normally shows for it is
+    `google.com, pub-6458693514840635, DIRECT, f08c47fec0942fa0` (copy the exact line from AdMob >
+    Apps > app-ads.txt before publishing). Still open: decide which domain is the developer website
+    (getpasslane.app is the likely choice) and add the file there; it is not added yet.

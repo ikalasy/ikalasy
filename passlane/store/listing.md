@@ -68,9 +68,11 @@ The daily limit never deletes progress: questions you already answered stay revi
 PRIVACY
 • No account and no sign-in.
 • Your progress, streak and settings stay on your phone.
-• Ads are served by Google AdMob, which collects device and advertising identifiers, approximate location from your IP address, app interactions and diagnostics for advertising. In the EEA, UK and Switzerland you are asked for consent first. Pro has no ads.
+• Ads are served by Google AdMob, which collects device and advertising identifiers, approximate location from your IP address, app interactions and diagnostics for advertising. In the EEA, UK and Switzerland you are asked for consent first; you can change it anytime in Settings > Privacy choices. Pro has no ads.
 • Reminders are optional, at most one a day, at a time you choose.
 • Purchases are handled by Google Play and RevenueCat. The optional AI explanation (Pro) sends the question id, the answer you picked and anonymous IDs to PassLane's server, which sends only the question and its answer choices to Anthropic's Claude. Nothing you type is sent.
+• For purchase questions or data-deletion requests, quote the Support ID shown in Settings.
+• Privacy policy: https://getpasslane.app/privacy
 
 ABOUT THE QUESTIONS
 PassLane is an independent study aid. It is not affiliated with any government agency, including any state DMV or licensing office or the FMCSA. The questions are original practice questions written from the public model CDL manual; they are not copies of real test questions. Rules differ by state, so always read your state's CDL manual too. PassLane is a study tool only and does not give legal or medical advice.
@@ -78,7 +80,7 @@ PassLane is an independent study aid. It is not affiliated with any government a
 Made for adults preparing for a commercial driver's license.
 <!-- /check:full -->
 
-Count: 3728 / 4000 (as reported by `node store/check.mjs`; re-run after any edit).
+Count: 3927 / 4000 (as reported by `node store/check.mjs`; re-run after any edit).
 
 ## A/B test alternatives (Play Console store listing experiments)
 
@@ -97,7 +99,9 @@ Counts (from `node store/check.mjs`): A title 27, short 72; B title 26, short 75
 - Tags (pick up to five in Play Console from Google's list; suggested): Education, Test preparation,
   Driving, Study tools, Exam prep. Confirm against the tag list Play Console actually offers.
 - Contact email on the listing: placeholder `support@getpasslane.app` [TO CONFIRM].
-- Privacy policy URL: the public URL where `privacy-policy.md` is hosted [TO CONFIRM].
+- Privacy policy URL: **https://getpasslane.app/privacy** (the website build publishes
+  `privacy-policy.md` there; enter the same URL in App content > Privacy policy). Check it loads once
+  the site is deployed.
 
 ## What's new (v1.0.0, max 500)
 
@@ -134,7 +138,9 @@ truck-company brands.
 - Location sharing: no. Personal information sharing: no.
 - Digital purchases: yes (a one-time in-app product and subscriptions, through Google Play Billing).
 - Ads: **yes**. Set App content > Ads to "Yes, my app contains ads". Ads are shown to Free and Full
-  Unlock users through the Google Mobile Ads SDK (AdMob); Pro users see none. No rewarded ads.
+  Unlock users through the Google Mobile Ads SDK (AdMob), AdMob app id
+  `ca-app-pub-6458693514840635~6079428693`; the SDK is never started for Pro users. No rewarded ads.
+  The AdMob GDPR consent message (UMP) has been published for the app, according to the owner.
 - Unrestricted internet: no browser; the app calls Google Play, RevenueCat, PassLane's proxy and
   Google's ad and consent services (ads open the advertiser's page only when the user taps one).
 - AI-generated content: yes, the optional "explain this differently" feature. Play's AI-generated

@@ -256,7 +256,7 @@ a.route:hover .route-title { text-decoration: underline; }
 .policy li::marker { color: var(--guide); font-weight: 700; }
 .policy code { font: .9em var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 .25em; }
 .policy a { overflow-wrap: anywhere; }
-.policy mark.tbd { background: var(--amber); color: #111; font-weight: 700; padding: .05em .4em; border-radius: 4px; border: 2px dashed #111; }
+.policy mark.tbd { background: var(--amber); color: #111; font-weight: 700; padding: .05em .4em; border-radius: 4px; border: 2px dashed #111; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .table-scroll { overflow-x: auto; margin: 0 0 1.25rem; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); -webkit-overflow-scrolling: touch; }
 .table-scroll:focus-visible { outline-offset: 2px; }
 .policy table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .95rem; overflow-wrap: normal; }

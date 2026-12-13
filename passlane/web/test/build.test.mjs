@@ -12,12 +12,15 @@ import { pickSample, PLAY_URL } from '../lib/site.mjs';
 const run = promisify(execFile);
 const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FIXTURES = join(WEB, 'test', 'fixtures', 'packs');
+const POLICY = join(WEB, 'test', 'fixtures', 'policy', 'policy.md');
+const POLICY_CLEAN = join(WEB, 'test', 'fixtures', 'policy', 'policy-clean.md');
 const REAL_PACKS = join(WEB, '..', 'content', 'packs');
 const BASE = 'https://example.test';
 
 let out;
 let files;
 let fixtures;
+let buildStderr;
 
 async function loadFixture(id) {
   return JSON.parse(await readFile(join(FIXTURES, `${id}.json`), 'utf8'));
@@ -25,7 +28,7 @@ async function loadFixture(id) {
 
 before(async () => {
   out = await mkdtemp(join(tmpdir(), 'passlane-web-'));
-  await run(process.execPath, [join(WEB, 'build.mjs'), '--packs', FIXTURES, '--out', out, '--base-url', `${BASE}/`]);
+  ({ stderr: buildStderr } = await run(process.execPath, [join(WEB, 'build.mjs'), '--packs', FIXTURES, '--out', out, '--base-url', `${BASE}/`, '--policy', POLICY]));
   files = await readAll(out);
   fixtures = {
     free: await loadFixture('fx-general'),
@@ -54,9 +57,10 @@ test('writes the expected files', () => {
     'packs/fx-general/index.html',
     'packs/fx-air/index.html',
     'packs/fx-tank/index.html',
+    'privacy/index.html',
   ];
   for (const f of expected) assert.ok(files.has(f), `missing ${f}`);
-  assert.equal(htmlPages().length, 7, `unexpected page set: ${htmlPages().join(', ')}`);
+  assert.equal(htmlPages().length, 8, `unexpected page set: ${htmlPages().join(', ')}`);
 });
 
 test('every page has title, meta description, canonical, one h1, lang and social tags', () => {
@@ -301,6 +305,121 @@ test('builds the real content packs', async () => {
         for (const [name, body] of real) assert.ok(!decode(body).includes(q.prompt), `${name} leaks ${q.id}`);
       }
     }
+  } finally {
+    await rm(realOut, { recursive: true, force: true });
+  }
+});
+
+// ---------- privacy policy page (/privacy/, generated from a Markdown policy) ----------
+
+const policyHtml = () => files.get('privacy/index.html');
+const policyBody = () => policyHtml().match(/<article class="policy">([\s\S]*?)<\/article>/)[1];
+
+test('privacy page renders the Markdown policy: headings, paragraphs, bold, lists, tables, links', () => {
+  const html = policyHtml();
+  const body = policyBody();
+  assert.match(body, /<h1>Fixture Privacy Policy<\/h1>/);
+  assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(body, /<h2 id="1-lists">1\. Lists<\/h2>/);
+  assert.match(body, /<strong>Effective date:<\/strong>/);
+  assert.match(body, /<code>code<\/code>/);
+  assert.match(body, /<a href="https:\/\/example\.test\/docs\?a=1&amp;b=2">safe link<\/a>/);
+  assert.match(body, /<a href="https:\/\/example\.test\/policy">https:\/\/example\.test\/policy<\/a>\./, 'bare URL linked, trailing full stop kept outside');
+  assert.match(body, /<a href="mailto:privacy@example\.test">privacy@example\.test<\/a>/);
+  assert.match(body, /<ul>\n<li><strong>First:<\/strong> item one, wrapped onto a continuation line\.<\/li>/);
+  assert.match(body, /<ol>\n<li>Ordered one\.<\/li>\n<li>Ordered two\.<\/li>\n<\/ol>/);
+  assert.match(body, /<div class="table-scroll" role="region" tabindex="0" aria-label="Table: Information, Where, Kept"><table>/);
+  assert.equal((body.match(/<th scope="col">/g) || []).length, 3);
+  assert.equal((body.match(/<tr>/g) || []).length, 3);
+  assert.match(body, /<td>under the provider&#39;s terms<\/td>/);
+  assert.match(body, /<br><strong>Who we are:<\/strong>/, 'trailing backslash is a hard line break');
+  assert.match(html, /<title>Privacy Policy \| PassLane<\/title>/);
+});
+
+test('privacy page escapes all HTML from the policy and links only safe URLs', () => {
+  const body = policyBody();
+  assert.ok(!/<(script|b|img)[\s>]/i.test(body), 'no raw markup from the Markdown source');
+  assert.ok(body.includes('&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt;'));
+  assert.ok(body.includes('&lt;b&gt;bold tag&lt;/b&gt; &amp; ampersand'));
+  assert.ok(body.includes('&lt;img src=x onerror=alert(1)&gt;'));
+  assert.ok(!/href="javascript:/i.test(body), 'javascript: link not emitted');
+  assert.ok(body.includes('[bad link](javascript:alert(1))'), 'unsafe link shown as text');
+});
+
+test('privacy page: annotation notes are stripped, missing content shows a visible marker', () => {
+  const body = policyBody();
+  const text = decode(body);
+  for (const leak of ['PLACEHOLDER', 'TO CONFIRM', 'confirm this mailbox', 'does this note span lines', 'postal address']) {
+    assert.ok(!text.includes(leak), `note text leaked: ${leak}`);
+  }
+  for (const [name, page] of files) assert.ok(!/PLACEHOLDER|TO CONFIRM/.test(page), `${name} contains an editorial note`);
+  // Annotations after real text publish as the text alone.
+  assert.match(body, /<strong>Contact:<\/strong> <a href="mailto:privacy@example\.test">privacy@example\.test<\/a><\/p>/);
+  assert.ok(text.includes('https://example.test/x</a></li>'), 'note after a URL removed with its space');
+  assert.ok(text.includes('under the provider\'s terms</td>'));
+  assert.ok(text.includes('a continuation line.</li>'));
+  assert.ok(text.includes('https://example.test/policy</a>.</p>'), 'multi-line TO CONFIRM note removed');
+  // Stand-ins for required content become markers.
+  const marker = '<mark class="tbd">To be added before launch</mark>';
+  assert.equal(body.split(marker).length - 1, 3);
+  assert.ok(body.includes(`<strong>Effective date:</strong> ${marker}`));
+  assert.ok(body.includes(`Fixture Corp, ${marker} (&quot;we&quot;)`));
+  assert.ok(body.includes(`Fixture Corp ${marker}</p>`));
+});
+
+test('build warns with every unresolved note, line by line', () => {
+  assert.match(buildStderr, /Warning: 10 unresolved editorial note\(s\)/);
+  for (const line of [3, 4, 5, 9, 15, 16, 19, 26, 30, 31]) assert.match(buildStderr, new RegExp(`line ${line} \\[`), `line ${line} listed`);
+  assert.equal((buildStderr.match(/\[shown as "to be added"\]/g) || []).length, 3);
+  assert.match(buildStderr, /line 3 \[shown as "to be added"\] PLACEHOLDER: effective date/);
+  assert.match(buildStderr, /line 5 \[hidden\] PLACEHOLDER: confirm this mailbox exists before publishing/);
+});
+
+test('--strict and STRICT=1 fail the build while notes remain, and pass for a clean policy', async () => {
+  const strictOut = await mkdtemp(join(tmpdir(), 'passlane-web-strict-'));
+  try {
+    const args = [join(WEB, 'build.mjs'), '--packs', FIXTURES, '--out', strictOut, '--policy', POLICY];
+    for (const [extra, env] of [[['--strict'], {}], [[], { STRICT: '1' }]]) {
+      await assert.rejects(run(process.execPath, [...args, ...extra], { env: { ...process.env, ...env } }), (err) => {
+        assert.equal(err.code, 1);
+        assert.match(err.stderr, /Build failed: --strict: 10 unresolved editorial note\(s\)/);
+        assert.match(err.stderr, /line 31 \[shown as "to be added"\] PLACEHOLDER: postal address/);
+        return true;
+      });
+    }
+    assert.ok(!(await exists(join(strictOut, 'index.html'))), 'a failed strict build writes nothing');
+    const { stdout, stderr } = await run(process.execPath, [...args.slice(0, -1), POLICY_CLEAN, '--strict']);
+    assert.match(stdout, /Built \d+ pages/);
+    assert.equal(stderr, '');
+    const page = await readFile(join(strictOut, 'privacy', 'index.html'), 'utf8');
+    assert.match(page, /<h1>Clean Fixture Policy<\/h1>/);
+    assert.ok(!page.includes('class="tbd"'));
+  } finally {
+    await rm(strictOut, { recursive: true, force: true });
+  }
+});
+
+test('privacy page is in the sitemap and linked from the footer of every page', () => {
+  assert.ok(files.get('sitemap.xml').includes(`<loc>${BASE}/privacy/</loc>`));
+  assert.equal(attr(policyHtml(), /<link rel="canonical" href="([^"]+)">/), `${BASE}/privacy/`);
+  for (const f of htmlPages()) {
+    const footer = files.get(f).match(/<footer class="site-footer">[\s\S]*<\/footer>/)[0];
+    assert.ok(footer.includes('<a href="/privacy/">Privacy policy</a>'), `${f}: footer privacy link`);
+  }
+});
+
+test('the real store policy builds without leaking notes', async () => {
+  const realOut = await mkdtemp(join(tmpdir(), 'passlane-web-policy-'));
+  try {
+    const { stderr } = await run(process.execPath, [join(WEB, 'build.mjs'), '--packs', FIXTURES, '--out', realOut]);
+    const page = await readFile(join(realOut, 'privacy', 'index.html'), 'utf8');
+    assert.match(page, /<h1>PassLane Privacy Policy<\/h1>/);
+    assert.ok(!/PLACEHOLDER|TO CONFIRM/.test(page));
+    assert.ok(!/guarantee|\bofficial\b/i.test(page));
+    const notes = (stderr.match(/^ {2}line \d+ /gm) || []).length;
+    const markers = (page.match(/class="tbd"/g) || []).length;
+    assert.equal((stderr.match(/\[shown as "to be added"\]/g) || []).length, markers, 'every marker is listed in the warning');
+    if (notes) assert.match(stderr, new RegExp(`Warning: ${notes} unresolved editorial note`));
   } finally {
     await rm(realOut, { recursive: true, force: true });
   }

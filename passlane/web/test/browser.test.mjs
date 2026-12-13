@@ -211,6 +211,38 @@ test('landing, pack and 404 pages render cleanly at mobile and desktop widths', 
   }
 });
 
+test('privacy policy page renders cleanly at mobile and desktop widths; tables scroll inside their box', async () => {
+  for (const [label, viewport] of [['mobile', MOBILE], ['desktop', DESKTOP]]) {
+    const { page, context, problems } = await open('/privacy/', viewport);
+    try {
+      assert.deepEqual(problems, [], `/privacy/ @${label}`);
+      assert.ok(await noHorizontalOverflow(page), `/privacy/ @${label}: horizontal overflow`);
+      assert.equal(await page.locator('h1').count(), 1);
+      assert.match(await page.locator('h1').innerText(), /Privacy Policy/);
+      assert.ok((await page.locator('.policy h2').count()) >= 5, 'section headings');
+      const text = await page.locator('main').innerText();
+      assert.ok(!/PLACEHOLDER|TO CONFIRM/.test(text), 'no editorial notes on the public page');
+      // Any marker for content still to be added is visible.
+      const markers = page.locator('mark.tbd');
+      for (let i = 0; i < (await markers.count()); i++) assert.ok(await markers.nth(i).isVisible());
+      // Tables stay inside the viewport; wide ones scroll in their own box.
+      const boxes = await page.$$eval('.table-scroll', (els) =>
+        els.map((e) => ({ right: e.getBoundingClientRect().right, scrolls: e.scrollWidth > e.clientWidth, overflowX: getComputedStyle(e).overflowX })),
+      );
+      assert.ok(boxes.length >= 1, 'policy has a table');
+      for (const b of boxes) {
+        assert.ok(b.right <= viewport.width, `table box inside the viewport @${label}`);
+        assert.equal(b.overflowX, 'auto');
+      }
+      if (label === 'mobile') assert.ok(boxes.some((b) => b.scrolls), 'on a phone the table scrolls horizontally inside its box');
+      assert.ok(await page.locator('footer a[href="/privacy/"]').isVisible(), 'footer link');
+      await page.screenshot({ path: join(SHOTS, `privacy-${label}.png`), fullPage: true });
+    } finally {
+      await context.close();
+    }
+  }
+});
+
 test('tap targets for choices and buttons are at least 44px tall', async () => {
   const { page, context } = await open(await firstPracticePath(), MOBILE);
   try {
