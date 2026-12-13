@@ -1,7 +1,11 @@
 import { UpstreamError } from "./errors";
 import type { Deps, Env } from "./types";
 
-export const ENTITLEMENT_ID = "plus";
+/**
+ * Only PassLane Pro (the subscription) grants AI explanations. The one-time Full Unlock grants the
+ * `unlock` entitlement, which is deliberately not accepted here.
+ */
+export const ENTITLEMENT_ID = "pro";
 /** Positive results are cached this long (seconds), never past the entitlement's own expiry. */
 export const ENTITLEMENT_POSITIVE_TTL = 600;
 /** Negative results are cached this long (seconds). 60 is also the Workers KV minimum TTL. */
@@ -29,7 +33,7 @@ function entitlementKey(userId: string): string {
 }
 
 /**
- * True if the user currently has the "plus" entitlement. Throws UpstreamError when RevenueCat
+ * True if the user currently has the "pro" entitlement. Throws UpstreamError when RevenueCat
  * cannot answer (network failure, 5xx, our key rejected, unparseable body).
  */
 export async function isEntitled(userId: string, env: Env, deps: Deps): Promise<boolean> {

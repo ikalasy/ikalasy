@@ -10,7 +10,11 @@ export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.passl
 export const DEFAULT_BASE_URL = 'https://passlane.app';
 export const SAMPLE_SIZE = 3;
 
-const PRICE = { annual: '39.99', monthly: '7.99', annualPerMonth: (39.99 / 12).toFixed(2), trialDays: 7 };
+const PRICE = { unlock: '4.99', annual: '39.99', monthly: '7.99', annualPerMonth: (39.99 / 12).toFixed(2), trialDays: 7 };
+// Free-tier limits in the app (SPEC.md "Monetisation").
+const FREE_LIMITS = { dailyQuestions: 30, practiceTests: 10 };
+/** Badge for a pack: the free pack, or the paid packs that come with Full Unlock (and Pro). */
+const packTab = (p) => `<span class="tab ${p.free ? 'tab-free' : 'tab-paid'}">${p.free ? 'Free' : 'Unlock'}</span>`;
 
 // ---------- small helpers ----------
 
@@ -225,7 +229,7 @@ function landingPage(site) {
   const totalQuestions = packs.reduce((n, p) => n + p.questions.length, 0);
 
   const signRows = packs
-    .map((p) => `<li><a href="/packs/${p.packId}/"><span class="dest">${esc(p.title)}</span><span class="tab ${p.free ? 'tab-free' : 'tab-plus'}">${p.free ? 'Free' : 'Plus'}</span>${ARROW}</a></li>`)
+    .map((p) => `<li><a href="/packs/${p.packId}/"><span class="dest">${esc(p.title)}</span>${packTab(p)}${ARROW}</a></li>`)
     .join('\n');
 
   const freeTests = practice
@@ -235,7 +239,7 @@ function landingPage(site) {
   const packCards = packs
     .map(
       (p) => `<li class="pack-card">
-<h3><a href="/packs/${p.packId}/">${esc(p.title)}</a> <span class="tab ${p.free ? 'tab-free' : 'tab-plus'}">${p.free ? 'Free' : 'Plus'}</span></h3>
+<h3><a href="/packs/${p.packId}/">${esc(p.title)}</a> ${packTab(p)}</h3>
 <p>${esc(p.description)}</p>
 <p class="meta">${plural(p.questions.length, 'practice question')} · ${plural(p.topics.length, 'topic')}</p>
 </li>`,
@@ -288,23 +292,34 @@ ${packCards}
 </section>
 
 <section class="plans" aria-labelledby="plans-title">
-  <h2 id="plans-title">Free and PassLane Plus</h2>
+  <h2 id="plans-title">Free, Full Unlock and PassLane Pro</h2>
   <div class="plan-grid">
     <div class="plan">
       <h3>Free</h3>
       <ul class="ticks">
-        <li>${freePacks.map((p) => esc(p.title)).join(', ') || 'General Knowledge'} daily session</li>
-        <li>One full practice test</li>
+        <li>${freePacks.map((p) => esc(p.title)).join(', ') || 'General Knowledge'} pack</li>
+        <li>${FREE_LIMITS.dailyQuestions} study questions a day</li>
+        <li>${FREE_LIMITS.practiceTests} practice tests in total</li>
         <li>Explanations after every answer</li>
       </ul>
+      <p class="price"><strong>$0</strong>, with ads in the app.</p>
     </div>
-    <div class="plan plan-plus">
-      <h3>PassLane Plus</h3>
+    <div class="plan plan-unlock">
+      <h3>Full Unlock</h3>
       <ul class="ticks">
         <li>All topics and endorsement packs</li>
         <li>Unlimited practice tests</li>
         <li>Exam simulator</li>
         <li>Missed-question review</li>
+      </ul>
+      <p class="price"><strong>$${PRICE.unlock} one-time purchase</strong>, not a subscription. The ${FREE_LIMITS.dailyQuestions}-a-day study limit and ads still apply.</p>
+    </div>
+    <div class="plan plan-pro">
+      <h3>PassLane Pro</h3>
+      <ul class="ticks">
+        <li>Everything in Full Unlock</li>
+        <li>No daily study limit</li>
+        <li>No ads</li>
         <li>AI "explain this differently"</li>
       </ul>
       <p class="price"><strong>$${PRICE.annual} a year</strong> (about $${PRICE.annualPerMonth} a month) after a ${PRICE.trialDays}-day free trial, or <strong>$${PRICE.monthly} a month</strong> with no trial. Renews automatically; cancel anytime in Google Play.</p>
@@ -341,9 +356,10 @@ ${packCards}
         downloadUrl: PLAY_URL,
         installUrl: PLAY_URL,
         offers: [
-          { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
-          { '@type': 'Offer', name: 'PassLane Plus annual', price: PRICE.annual, priceCurrency: 'USD', description: `Billed yearly after a ${PRICE.trialDays}-day free trial. Cancel anytime in Google Play.` },
-          { '@type': 'Offer', name: 'PassLane Plus monthly', price: PRICE.monthly, priceCurrency: 'USD', description: 'Billed monthly. Cancel anytime in Google Play.' },
+          { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD', description: `General Knowledge pack, ${FREE_LIMITS.dailyQuestions} study questions a day, ${FREE_LIMITS.practiceTests} practice tests in total, with ads.` },
+          { '@type': 'Offer', name: 'Full Unlock', price: PRICE.unlock, priceCurrency: 'USD', description: 'One-time purchase, not a subscription. All packs and unlimited practice tests; the daily study limit and ads still apply.' },
+          { '@type': 'Offer', name: 'PassLane Pro annual', price: PRICE.annual, priceCurrency: 'USD', description: `Billed yearly after a ${PRICE.trialDays}-day free trial. No ads, no daily study limit. Cancel anytime in Google Play.` },
+          { '@type': 'Offer', name: 'PassLane Pro monthly', price: PRICE.monthly, priceCurrency: 'USD', description: 'Billed monthly. No ads, no daily study limit. Cancel anytime in Google Play.' },
         ],
       },
     ],
@@ -462,7 +478,7 @@ function packPage(site, pack) {
     sampleBlock = sample.length
       ? `<section class="sample" aria-labelledby="sample-title">
   <h2 id="sample-title">Sample ${esc(name)} questions</h2>
-  <p>${plural(sample.length, 'question')} from this pack, with answers. The full set is in PassLane Plus.</p>
+  <p>${plural(sample.length, 'question')} from this pack, with answers. The full set comes with Full Unlock or PassLane Pro.</p>
   <ol class="questions static">
 ${sample.map((q, i) => questionHtml(q, i + 1, sample.length, { headingLevel: 'h3' })).join('\n')}
   </ol>
@@ -472,7 +488,7 @@ ${sample.map((q, i) => questionHtml(q, i + 1, sample.length, { headingLevel: 'h3
 
   const body = `
 <header class="page-head">
-  <p class="eyebrow">${pack.free ? 'Free test pack' : 'PassLane Plus test pack'}</p>
+  <p class="eyebrow">${pack.free ? 'Free test pack' : 'Full Unlock test pack'}</p>
   <h1>CDL ${esc(pack.title)} practice test</h1>
   <p class="lede">${esc(pack.description)}</p>
 </header>
@@ -495,11 +511,11 @@ ${topicItems}
 ${sampleBlock}
 
 <section class="cta-band" aria-labelledby="cta-title">
-  <h2 id="cta-title">${pack.free ? 'Daily sessions, spaced repetition, readiness scores' : `All ${pack.questions.length} ${esc(name)} questions in PassLane Plus`}</h2>
+  <h2 id="cta-title">${pack.free ? 'Daily sessions, spaced repetition, readiness scores' : `All ${pack.questions.length} ${esc(name)} questions with Full Unlock`}</h2>
   <p>${
     pack.free
-      ? 'The General Knowledge daily session and one full practice test are free in the app.'
-      : `PassLane Plus includes every topic, unlimited practice tests and the exam simulator: $${PRICE.annual} a year after a ${PRICE.trialDays}-day free trial, or $${PRICE.monthly} a month. Cancel anytime in Google Play.`
+      ? `General Knowledge is free in the app, with ads: up to ${FREE_LIMITS.dailyQuestions} study questions a day and ${FREE_LIMITS.practiceTests} practice tests in total.`
+      : `Full Unlock ($${PRICE.unlock}, a one-time purchase, not a subscription) includes every pack, unlimited practice tests and the exam simulator; the daily study limit and ads still apply. PassLane Pro adds no ads, no daily limit and AI explanations: $${PRICE.annual} a year after a ${PRICE.trialDays}-day free trial, or $${PRICE.monthly} a month. Cancel anytime in Google Play.`
   }</p>
   ${playButton('pack', pack.packId)}
 </section>`;

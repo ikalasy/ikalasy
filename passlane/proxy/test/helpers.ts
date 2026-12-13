@@ -71,7 +71,17 @@ export function claudeMessage(text: string, stopReason = "end_turn"): unknown {
 export function entitledSubscriber(expires: string | null = "2099-01-01T00:00:00Z"): unknown {
   return {
     subscriber: {
-      entitlements: { plus: { expires_date: expires, product_identifier: "passlane_plus_annual" } },
+      entitlements: { pro: { expires_date: expires, product_identifier: "passlane_pro_annual" } },
+    },
+  };
+}
+
+/** A customer who bought only the one-time Full Unlock: `unlock` entitlement, no `pro`. */
+export function unlockOnlySubscriber(): unknown {
+  return {
+    subscriber: {
+      entitlements: { unlock: { expires_date: null, product_identifier: "passlane_full_unlock" } },
+      non_subscriptions: { passlane_full_unlock: [{ id: "np_1", purchase_date: "2026-12-01T00:00:00Z", store: "play_store" }] },
     },
   };
 }

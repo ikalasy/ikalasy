@@ -1,8 +1,9 @@
 # PassLane explanation proxy
 
-A Cloudflare Worker behind PassLane Plus's "explain this differently" button. The app sends a
-question id and the index of the answer the user picked; the Worker checks the user's Plus
-entitlement with RevenueCat, enforces a daily quota, and returns a short alternative explanation
+A Cloudflare Worker behind PassLane Pro's "explain this differently" button. The app sends a
+question id and the index of the answer the user picked; the Worker checks the user's `pro`
+entitlement with RevenueCat (only the PassLane Pro subscription grants it; the one-time Full Unlock
+grants `unlock`, which this Worker does not accept, so a Full Unlock customer without Pro gets 401), enforces a daily quota, and returns a short alternative explanation
 written by Claude (cached per question and choice). No API key ships in the app.
 
 ## Architecture
@@ -22,7 +23,7 @@ Request flow (`src/handler.ts`):
 3. Body parsed (max 2 KB) and validated: `installId`, `questionId` looked up in the bundled
    question map, `chosenIndex` an integer within that question's choices → otherwise 400.
    Any other field in the body (for example `prompt`) is ignored and never reaches Claude.
-4. Entitlement: KV cache, else RevenueCat. Not entitled → 401. RevenueCat failure → 502.
+4. Entitlement (`pro` only): KV cache, else RevenueCat. Not entitled → 401. RevenueCat failure → 502.
 5. Quota: per-user and per-install counters for the current UTC day. Either exhausted → 429.
 6. Explanation: KV cache, else Claude. Claude failure → 502 and **no quota is consumed**.
 7. Both counters are incremented; `{ explanation, remainingToday }` is returned.
@@ -60,7 +61,7 @@ Header: `Authorization: Bearer <RevenueCat app user id>`
 |---|---|---|
 | 200 | `{ "explanation": string, "remainingToday": number }` | `remainingToday` = per-user requests left today after this one |
 | 400 | `{ "error": string }` | invalid JSON, body > 2 KB, unknown `questionId`, `chosenIndex` not an integer within the question's choices, `installId` missing / not a string / not 1-128 printable ASCII without spaces |
-| 401 | `{ "error": "not entitled" }` | missing or malformed Authorization, no active `plus` entitlement |
+| 401 | `{ "error": "not entitled" }` | missing or malformed Authorization, no active `pro` entitlement (an `unlock`-only customer is refused) |
 | 429 | `{ "error": "daily limit reached" }` | per-user or per-install counter exhausted for the UTC day |
 | 404 / 405 | `{ "error": string }` | other path / other method (405 carries `Allow: POST, OPTIONS`) |
 | 502 | `{ "error": string }` | RevenueCat or Claude failed (also a Claude refusal or empty answer) |
@@ -101,7 +102,7 @@ npx wrangler secret put REVENUECAT_SECRET_KEY
 # 3. Deploy (bundles the packs first via predeploy)
 npm run deploy
 
-# 4. Smoke test (use a RevenueCat app user id that has the plus entitlement, e.g. a sandbox tester)
+# 4. Smoke test (use a RevenueCat app user id that has the pro entitlement, e.g. a sandbox tester)
 URL=https://passlane-proxy.<your-subdomain>.workers.dev
 curl -i -X OPTIONS "$URL/v1/explain"                                  # 204 + CORS headers
 curl -s -X POST "$URL/v1/explain" -d '{}'                             # 401 {"error":"not entitled"}
@@ -161,7 +162,7 @@ Cost formula per uncached call:
 
 ```
 cost ≈ input_tokens × input_price_per_token + output_tokens × output_price_per_token
-worst case per day ≤ DAILY_QUOTA × active_plus_users × cost(input ≈ 350, output = 300)
+worst case per day ≤ DAILY_QUOTA × active_pro_users × cost(input ≈ 350, output = 300)
 hard ceiling on unique generations ≤ total_questions × choices_per_question per 30 days (cache)
 ```
 

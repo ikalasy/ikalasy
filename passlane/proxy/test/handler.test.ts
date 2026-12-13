@@ -14,6 +14,7 @@ import {
   makeDeps,
   makeEnv,
   makeFetch,
+  unlockOnlySubscriber,
   USER_ID,
   VALID_BODY,
 } from "./helpers";
@@ -112,12 +113,39 @@ describe("Claude request", () => {
 });
 
 describe("entitlement", () => {
-  it("401 when the plus entitlement is missing", async () => {
+  it("401 when the pro entitlement is missing", async () => {
     const up = makeFetch({ revenuecat: () => jsonResponse(200, { subscriber: { entitlements: {} } }) });
     const { res, body } = await call(explainRequest(VALID_BODY), makeEnv(), up);
     expect(res.status).toBe(401);
     expect(body).toEqual({ error: expect.any(String) });
     expect(up.claudeCalls()).toHaveLength(0);
+  });
+
+  it("401 for a Full Unlock customer (only the `unlock` entitlement, no `pro`)", async () => {
+    const env = makeEnv();
+    const up = makeFetch({ revenuecat: () => jsonResponse(200, unlockOnlySubscriber()) });
+    const { res, body } = await call(explainRequest(VALID_BODY), env, up);
+    expect(res.status).toBe(401);
+    expect(body).toEqual({ error: "not entitled" });
+    expect(up.rcCalls()).toHaveLength(1);
+    expect(up.claudeCalls()).toHaveLength(0);
+    expect(env.PASSLANE_KV.store.get(`entitlement:${USER_ID}`)?.value).toBe("0");
+  });
+
+  it("200 for a customer holding both `unlock` and `pro`", async () => {
+    const up = makeFetch({
+      revenuecat: () =>
+        jsonResponse(200, {
+          subscriber: {
+            entitlements: {
+              unlock: { expires_date: null, product_identifier: "passlane_full_unlock" },
+              pro: { expires_date: "2099-01-01T00:00:00Z", product_identifier: "passlane_pro_monthly" },
+            },
+          },
+        }),
+    });
+    const { res } = await call(explainRequest(VALID_BODY), makeEnv(), up);
+    expect(res.status).toBe(200);
   });
 
   it("401 when the entitlement has expired", async () => {

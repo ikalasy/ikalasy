@@ -4,7 +4,7 @@
   --guide-deep: #074a2e;
   --on-guide: #ffffff;
   --amber: #FFC20E;        /* warning-sign yellow: focus, free tabs */
-  --shield: #1F4FA3;       /* interstate-shield blue: links, Plus tabs */
+  --shield: #1F4FA3;       /* interstate-shield blue: links, paid-pack tabs */
   --ink: #0F1B15;
   --muted: #45524B;
   --paper: #EEF1EE;
@@ -112,8 +112,8 @@ main > .crumbs + .page-head { margin-top: 1rem; }
 .arrow { width: 24px; height: 24px; flex: none; }
 .tab { display: inline-block; font: 800 .72rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .38rem .5rem; border-radius: 5px; vertical-align: middle; }
 .tab-free { background: var(--amber); color: #111; }
-.tab-plus { background: #fff; color: #0B5D3B; }
-.pack-card .tab-plus, .route .tab-plus { background: var(--shield); color: var(--surface); }
+.tab-paid { background: #fff; color: #0B5D3B; }
+.pack-card .tab-paid, .route .tab-paid { background: var(--shield); color: var(--surface); }
 
 /* hero */
 .hero { display: grid; gap: 2rem; align-items: center; padding-top: 1.5rem; }
@@ -158,9 +158,10 @@ a.route:hover .route-title { text-decoration: underline; }
 
 /* plans */
 .plan-grid { display: grid; gap: 1rem; }
-@media (min-width: 44rem) { .plan-grid { grid-template-columns: 1fr 1.3fr; } }
+@media (min-width: 44rem) { .plan-grid { grid-template-columns: 1fr 1fr; } .plan-pro { grid-column: 1 / -1; } }
+@media (min-width: 64rem) { .plan-grid { grid-template-columns: 1fr 1fr 1.3fr; } .plan-pro { grid-column: auto; } }
 .plan { background: var(--surface); border: 2px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
-.plan-plus { border-color: var(--guide); border-width: 3px; }
+.plan-pro { border-color: var(--guide); border-width: 3px; }
 .ticks { list-style: none; padding: 0; margin: 0 0 1rem; }
 .ticks li { padding-left: 1.6rem; position: relative; margin-bottom: .4rem; }
 .ticks li::before { content: ""; position: absolute; left: .2rem; top: .35em; width: .5rem; height: .85rem; border: solid var(--guide); border-width: 0 3px 3px 0; transform: rotate(45deg); }

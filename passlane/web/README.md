@@ -26,6 +26,11 @@ Output:
 - `404.html`, `sitemap.xml`, `robots.txt`, `assets/site.css`, `assets/practice.js`
 
 The site makes no external requests (system fonts, inline SVG, no analytics).
+It shows no ads; ads exist only in the app's Free and Full Unlock tiers.
+
+Tier and price copy (Free / Full Unlock / PassLane Pro, SPEC.md "Monetisation") comes from the
+`PRICE` and `FREE_LIMITS` constants at the top of `lib/site.mjs`; change them there if prices or
+limits change, and keep them in step with `../store/subscription-disclosure.md`.
 
 ## Test
 

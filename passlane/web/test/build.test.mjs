@@ -214,14 +214,33 @@ test('landing page: links to every practice test and pack, honest pricing, struc
   const html = decode(files.get('index.html'));
   for (const t of fixtures.free.topics) assert.ok(html.includes(`href="/practice/${t.id}/"`), `landing links ${t.id}`);
   for (const p of ['fx-general', 'fx-air', 'fx-tank']) assert.ok(html.includes(`href="/packs/${p}/"`), `landing links ${p}`);
-  for (const s of ['$39.99', '$7.99', '7-day free trial', 'cancel anytime in Google Play', 'spaced repetition', 'readiness score', 'Exam simulator', 'explain this differently']) {
+  for (const s of [
+    '$39.99', '$7.99', '7-day free trial', 'cancel anytime in Google Play', 'spaced repetition', 'readiness score', 'Exam simulator', 'explain this differently',
+    // three tiers (SPEC.md "Monetisation")
+    'Full Unlock', 'PassLane Pro', '$4.99 one-time purchase', 'not a subscription', '30 study questions a day', '10 practice tests in total',
+    'with ads in the app', 'study limit and ads still apply', 'No daily study limit', 'No ads',
+  ]) {
     assert.ok(html.toLowerCase().includes(s.toLowerCase()), `landing mentions ${s}`);
   }
   const types = jsonLdBlocks(files.get('index.html')).map((b) => JSON.parse(b)['@type']);
   assert.deepEqual(types.sort(), ['SoftwareApplication', 'WebSite']);
   const app = jsonLdBlocks(files.get('index.html')).map((b) => JSON.parse(b)).find((d) => d['@type'] === 'SoftwareApplication');
   assert.equal(app.operatingSystem, 'Android');
-  assert.deepEqual(app.offers.map((o) => o.price).sort(), ['0', '39.99', '7.99']);
+  assert.deepEqual(app.offers.map((o) => o.price).sort(), ['0', '39.99', '4.99', '7.99']);
+  assert.match(app.offers.find((o) => o.price === '4.99').description, /one-time purchase, not a subscription/i);
+});
+
+test('no page uses the retired "PassLane Plus" tier name', () => {
+  for (const f of htmlPages()) assert.ok(!/PassLane Plus|tab-plus|plan-plus/.test(decode(files.get(f))), `${f}: old tier name`);
+});
+
+test('pack pages describe the tiers truthfully', () => {
+  const free = decode(files.get('packs/fx-general/index.html'));
+  assert.ok(free.includes('free in the app, with ads') && free.includes('30 study questions a day') && free.includes('10 practice tests in total'));
+  const air = decode(files.get('packs/fx-air/index.html'));
+  for (const s of ['Full Unlock', 'one-time purchase, not a subscription', 'daily study limit and ads still apply', 'PassLane Pro adds no ads']) {
+    assert.ok(air.includes(s), `paid pack page mentions ${s}`);
+  }
 });
 
 test('JSON-LD blocks parse; inner pages carry BreadcrumbList; practice pages a truthful Quiz', () => {
