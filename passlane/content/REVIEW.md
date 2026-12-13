@@ -1,101 +1,111 @@
-# Content accuracy review (second reviewer)
+# Content accuracy review
 
-## Manual-text verification attempt (2026-12-12): NOT DONE, manual text not obtained
+## Status
 
-- Manual edition used: **none**. The intended source was the FMCSA copy of the 2005 model CDL manual ("2005 CDL Driver Manual", July 2014 revision), https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/2005%20CDL%20Driver%20Manual%20-July%202014%20-%20FINAL.pdf. State reprints were also located (Maine https://www1.maine.gov/sos/licenses/cdlmanual.pdf, Rhode Island, Iowa, New Jersey, Utah, Massachusetts).
-- Why it failed: the session's network did not allow these hosts. After www.fmcsa.dot.gov was added to the session's allowed hosts, the FMCSA server returned "Access Denied" to the plain download, and the web-fetch tool still could not resolve the host.
-- Result: **0 of 471 questions were checked against manual text.** No question, key, explanation or section number was changed in this pass, because the rules forbid changing facts from memory. Everything below (the memory-only review and its "Needs human verification" list) is still **unverified**, and all 471 questions remain unchecked against the manual.
-- To finish: obtain the manual PDF by hand (any of the URLs above), then check the "Needs human verification" list first, then each pack in full.
+All 471 questions in the eight v1 packs were checked against the text of the FMCSA
+"2005 CDL Driver Manual, July 2014" (the AAMVA/FMCSA model manual) on 2026-12-13.
+The check was done by AI models reading the manual text, one pass per pack group.
+For each question they checked the keyed answer, each distractor, the explanation and
+the section reference against the passage in the manual.
 
-- Date: 2026-12-12
-- Scope: all eight v1 packs in `content/src/*.txt` (471 questions): every answer key, every distractor, every explanation and every `S` section number.
-- Reviewer: Team B worker 3, an AI model working independently of the two authors.
+No question was deleted or added, so no ids changed. Question ids are assigned by
+position in `src/*.txt`, so a question the manual did not support was rewritten in place
+on the same topic instead of being deleted.
 
-## Important limitation
-
-This review was done by an AI model **from memory of the AAMVA/FMCSA model CDL manual, without the manual text open**. It catches errors that conflict with what the model remembers of the manual, but it cannot confirm wording, edition-specific numbers or section placement with certainty. **A qualified human must check every pack against the current edition of the model manual before release.** Start with the "Needs human verification" list below.
-
-## Method
-
-For each question: answered it before looking at the key and compared; checked every distractor for being arguably also correct; checked that the explanation states the same fact as the key, with the same numbers, and adds nothing the manual does not say; checked the section number; checked for CFR citations, state-specific rules, "official"/guarantee language, British spelling and wording that looks copied from a prep product. After each batch of edits: `node scripts/build-packs.mjs && node scripts/validate.mjs` (run from `content/`), and `npm test` at the end.
-
-No answer key was found to be wrong. No question was deleted or added, so **no question ids changed**.
-
-## Per-pack summary
-
-| Pack | Reviewed | Changed | Deleted | Final count |
-|---|---|---|---|---|
-| General Knowledge (gk) | 122 | 1 | 0 | 122 |
-| Air Brakes (ab) | 57 | 3 | 0 | 57 |
-| Combination Vehicles (cv) | 55 | 5 | 0 | 55 |
-| Hazardous Materials (hm) | 59 | 4 | 0 | 59 |
-| Passenger Transport (pt) | 42 | 3 | 0 | 42 |
-| Tanker Vehicles (tv) | 41 | 8 | 0 | 41 |
-| Doubles and Triples (dt) | 41 | 3 | 0 | 41 |
-| School Bus (sb) | 54 | 1 | 0 | 54 |
-| **Total** | **471** | **28** | **0** | **471** |
-
-"Changed" counts questions with any edit, including spelling-only edits.
-
-## Changes made
-
-### Content changes
-
-| Pack | Question | What was wrong | What I did |
+| Pack | Checked | Confirmed as written | Corrected |
 |---|---|---|---|
-| gk-0041 | "By about how much should you reduce your speed on a wet road?" | Explanation gave a specific example ("55 mph to about 35 mph") that I could not confirm against the manual's exact wording (it may say 35 to 40 mph). | Removed the example; kept "reduce by about one-third". Key unchanged. |
-| ab-0032 | "...the warning light and buzzer come on because one system has lost pressure. What should you do?" | Explanation claimed a dual system "has enough air to stop the vehicle safely if one half fails", which the manual does not say. The manual says one half not working fully means it takes longer to stop. | Rewrote explanation to say the front or rear brakes will not work fully, stopping takes longer, bring the vehicle to a safe stop and have it fixed. Key unchanged. |
-| ab-0056 | "If your vehicle does not have automatic air tank drains, when should you drain the tanks?" | Section given as 5.4; daily draining is covered under air tank drains and the alcohol evaporator in 5.1. | Changed `S 5.4` to `S 5.1`. |
-| hm-0045 | "How close to a placarded vehicle carrying explosives, oxidizers or flammable materials may you smoke?" | Explanation said "flammable materials in Classes 2, 3 or 4"; Class 2 as a whole is wrong (only Division 2.1 flammable gas is flammable). | Explanation now lists Class 1, Class 5, Class 3, Division 2.1 and Class 4. Key unchanged. |
-| hm-0040 | "What is a 'safe haven'?" | Explanation said safe havens are "usually designated by local authorities"; the manual's definition is an area approved by government authorities (not only local). Distractor used British "car park". | Explanation now says "approved by government authorities"; distractor changed to "parking lot". |
-| dt-0016 | "Before you back the converter dolly under the rear trailer, what should you make sure of?" | Distractor "That the shut-off valves at the rear of the first trailer are already fully closed" could be argued as true (they are often closed at that point and are opened later in the procedure). | Replaced with "That the dolly's safety chains are already hooked to the rear trailer" (chains are connected after the coupling is tested). |
-| sb-0032 | "Why are students led toward the direction of oncoming traffic...?" | Explanation added a claim ("debris is thrown forward") that the manual does not state. | Explanation now repeats the manual's reason only: keeps students from being hit by debris if another vehicle collides with the bus. |
+| General Knowledge (gk) | 122 | 96 (section references refined) | 26 |
+| Air Brakes (ab) | 57 | 51 | 6 |
+| Combination Vehicles (cv) | 55 | 52 | 3 |
+| Doubles and Triples (dt) | 41 | 36 | 5 |
+| Tanker Vehicles (tv) | 41 | 35 | 6 |
+| Hazardous Materials (hm) | 59 | 40 | 19 |
+| Passenger Transport (pt) | 42 | 39 | 3 |
+| School Bus (sb) | 54 | 50 | 4 |
 
-### Spelling-only changes (US spelling)
+## What still needs a person
 
-British spellings in prompts, choices and explanations were changed to US spelling with no change of meaning: `colour(s)` to `color(s)` (ab-0033, cv-0026, cv-0042, hm-0013, pt-0002, tv-0003, tv-0005, tv-0018, tv-0027, tv-0029), `centre` to `center` (cv-0001, cv-0002, dt-0017, pt-0027, tv-0031, tv-0035), `recognise` to `recognize` (cv-0011), `licences` to `licenses` (hm-0059), `radio aerial` to `radio antenna` (tv-0009, dt-0036), `queue to board` to `line up to board` (pt-0018).
+- **Edition.** The check used the July 2014 revision of the model manual. States publish
+  their own editions and some differ in detail. Before selling into a state, compare the
+  packs with that state's current manual. Items most likely to vary: `tv-0001`, `tv-0002`
+  (tank endorsement thresholds), `pt-0009`, `pt-0010` (the manual still says "ORM-D",
+  which federal rules have since dropped), `hm-0012` (order of items on a shipping paper),
+  `gk-0039` (stopping distance figure), `gk-0118` (tie-downs).
+- **No human has reviewed the content.** A person who knows the material should read a
+  sample from each pack before release.
+- **Rewritten questions.** These now ask something different from the first draft under
+  the same id: `gk-0112` (now axle weight), `hm-0011` (how a packing group is written),
+  `sb-0037` (gears at a railroad crossing), `dt-0027` (coupling the first trailer to the
+  second). No released build exists, so no saved progress points at the old versions.
 
-## Needs human verification
+## Corrections made in the manual check
 
-Kept because I believe they are right, but each depends on exact manual wording, a number, or an edition. Check each against the current model manual.
+### General Knowledge
+- Section references: every `S` line now names the most specific subsection. Outright
+  wrong before: `gk-0102`, `gk-0103` (2.23 -> 2.11.2), `gk-0104` (2.23 -> 2.11.5),
+  `gk-0106` to `gk-0108` (2.24, which does not exist -> 2.23.3), `gk-0069` (2.6 -> 2.6.2).
+- `gk-0014`: the manual has no "pre-trip" inspection type; choice and explanation now use
+  its terms.
+- `gk-0038`: the manual says braking distance, not total stopping distance, is four times
+  greater when speed doubles.
+- `gk-0039`: removed "about the length of a football field", which the manual says of
+  60 mph, not 55.
+- `gk-0055`: children "may not see you", not "may run into the road".
+- `gk-0087`: the manual's skid recovery has no "steer where you want to go" step.
+- `gk-0102`, `gk-0103`: fatigue wording brought in line with 2.11.
+- `gk-0112`: the manual never defines GVW; rewritten as an axle-weight definition (3.2.1).
+- `gk-0113`: GVWR wording now matches the manual.
+- `gk-0118`: "may use" -> "should have".
+- `gk-0036`, `gk-0059`, `gk-0061`, `gk-0065`, `gk-0090`, `gk-0091`, `gk-0098`, `gk-0099`,
+  `gk-0108`: explanations made claims the manual does not; rewritten from its text.
 
-| Id | Prompt | Keyed answer | Section | What to check |
-|---|---|---|---|---|
-| gk-0039 | At 55 mph on dry pavement with good brakes, about how far does a heavy vehicle travel in total before it stops? | About 420 feet | 2.6 | Manual figures 142 + 61 + 216 = 419 ft and "about the distance of a football field". Older editions may give a different braking distance; make sure the 300 ft distractor is not an edition's figure. ab-0049 ("over 450 feet" with 32 ft brake lag) depends on the same numbers. |
-| gk-0118 | What is the least number of tie-downs you may use on any piece of flatbed cargo, however small it is? | Two | 3.3 | Manual says at least two tie-downs regardless of size; the current federal cargo securement rule allows one for short, light articles. Confirm the current manual edition still says two. |
-| gk-0010 | How do you test that the parking brake will hold the vehicle? | Set it, then gently try to pull forward against it | 2.1 | Author flag. I agree with the key; confirm wording. |
-| gk-0052 | You see a car ahead start to drift toward the freeway exit, then brake. What should you do? | Treat it as a hazard: slow down or change lanes if it is safe... | 2.8 | Author flag. Scenario is the authors' own, built from the hazard-clues material; confirm it fits 2.8. |
-| gk-0094 | Which of these is a common cause of vehicle fires? | Under-inflated tires and dual tires that touch each other | 2.21 | Author flag. I agree; confirm list. |
-| ab-0051 | ...about how long should each brake application last? | About 3 seconds | 5.4 | Confirm the "about 3 seconds" figure in the air brake section. |
-| ab-0056 | If your vehicle does not have automatic air tank drains, when should you drain the tanks? | At the end of each working day | 5.1 (changed) | Confirm the section and "end of each working day" wording. |
-| cv-0004 | What does a rearward amplification of 2.0 mean? | The rear trailer is twice as likely to turn over as the tractor | 6.1 | Author flag. I agree; confirm wording. |
-| cv-0051..cv-0053 | Tractor protection valve, trailer emergency and service brake tests | as keyed | 6.5 | Author flag: these are in the combination vehicle brake check, which I place in 6.5; confirm. |
-| hm-0012 | In what order are the parts of a hazardous material's basic description given? | ID number, proper shipping name, hazard class or division, packing group | 9.3 | **Edition-dependent.** Current rules put the ID number first; older manuals listed the proper shipping name first. Confirm the current manual uses the ID-first order. |
-| hm-0015 | "Inhalation Hazard" on the shipping paper | Poison Inhalation Hazard or Poison Gas placards in addition to other placards | 9.3 | Author flag. Confirm wording. |
-| hm-0021 | When may a "DANGEROUS" placard be used? | Instead of separate placards for 1,001 lb or more of two or more Table 2 categories | 9.3 | Author flag. Confirm the 2,205 lb (1,000 kg) one-facility exception in the explanation. |
-| hm-0024 | "A" in column 1 of the Hazardous Materials Table | Regulated only when shipped by air, unless hazardous substance or waste | 9.3 | Author flag. Confirm wording. |
-| hm-0032 | Which must not be loaded together? | Cyanides or cyanide mixtures and acids | 9.4 | Author flag. Confirm it is in the manual's mixed-loads list. |
-| hm-0036 | Before you load or unload a flammable liquid from a cargo tank... | Engine off unless running a pump; ground before opening the filling hole | 9.5 | Confirm whether this sits in 9.5 (cargo tank loading) or 9.4. |
-| hm-0045 | Smoking near a placarded vehicle | Not within 25 feet | 9.6 | Author flag on section. Also confirm the class list in the edited explanation. |
-| pt-0009 (also pt-0010, pt-0015, which mention ORM-D in a choice or the prompt) | Which hazardous materials may a bus carry? | Small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs | 4.2 | **Edition-dependent.** The ORM-D category has been phased out of the federal rules; newer manuals may use different wording. Confirm, and reword if the current manual no longer says ORM-D. **Integration update:** the answer choices and prompts of pt-0009, pt-0010 and pt-0015 no longer depend on the term ORM-D (ids unchanged); only the pt-0009 explanation mentions it, as the manual's older wording. Still confirm against the chosen edition. |
-| pt-0011, pt-0016 | Bus hazmat limits | 500 lb total, 100 lb per class; 100 lb solid Class 6 | 4.2 | Author flag. I agree; confirm numbers. |
-| pt-0004 | When must the red emergency door light be turned on? | At night, or whenever the outside lights are used | 4.1 | Confirm wording. |
-| tv-0001, tv-0002 | Tank vehicle endorsement threshold / temporarily attached tanks | 1,000 gallons or more (each tank over 119 gal); yes for temporarily attached | 8 | **Edition-dependent.** Older manuals described the endorsement in terms of a permanently mounted tank of 119 gal or more or a portable tank of 1,000 gal or more. Confirm the current manual uses the aggregate 1,000 gal / over 119 gal per tank definition. |
-| dt-0027, dt-0028 | Triples coupling and uncoupling order | as keyed | 7.2 | Author flag. I agree; confirm. |
-| sb-0013 | How far behind a school bus can the blind spot extend? | Up to 400 feet or more | 10.1 | Confirm the figure. |
-| sb-0024 | Students crossing should first walk to which point? | At least 10 feet in front of the right corner of the bumper | 10.2 | Confirm "at least" versus "approximately" 10 feet (the key is right either way, but match the wording). |
-| sb-0034 | Before evacuating, what should you do to secure the bus? | Park or neutral, parking brake, engine off, key removed, hazard lights on | 10.3 | Author flag. I agree; confirm. |
-| sb-0047 | When should the white roof-mounted strobe light be used? | When visibility is limited | 10.7 | Use is subject to state or local rules; confirm the question does not conflict with that. |
+### Air Brakes
+- `ab-0001`: source 5.1 -> 5. `ab-0056`: source 5.1 -> 5.4.
+- `ab-0032`: key now "stop right away, park safely and have the air brake system fixed".
+- `ab-0040`: explanation no longer adds "wheels chocked" and "engine off".
+- `ab-0044`, `ab-0045`: test setup reworded to the manual's (governor cut-out, foot brake
+  held one minute); keys (3 psi and 4 psi) unchanged.
 
-## Systematic concerns
+### Combination Vehicles
+- `cv-0004`: rearward amplification explained in the manual's terms.
+- `cv-0036`: source 6.3 -> 5.4.
+- `cv-0053`: an arguable distractor replaced.
 
-1. **Edition drift.** Some facts in the model manual have changed with federal rule changes: the shipping-paper description order (hm-0012), ORM-D (pt-0009, pt-0010, pt-0015), the tank vehicle definition (tv-0001, tv-0002) and cargo tie-down minimums (gk-0118). The packs follow the newer wording where I know it. A human should pick one edition, record it in `content/README.md`, and check these questions against it.
-2. **Section numbers.** Section numbers were placed from memory of the manual's layout. Most are certain at the level of the major section (2.x, 5.x and so on). The ones I was least sure of are listed above. A wrong section number does not make a key wrong, but it sends users to the wrong place.
-3. **Generic "S 3" and "S 8".** gk-0109 uses `S 3` and tv-0001/tv-0002 use `S 8` because those facts are in the introductions of Sections 3 and 8, not in a subsection. That is valid but less precise.
-4. **Style.** I found no CFR citations, no state-specific rules, and no "official" or guarantee language. Wording reads as original. I did not compare it against commercial prep products (none were available), so a human should spot-check this too.
+### Doubles and Triples
+- `dt-0009`: key now says not to get into a spot you cannot pull straight through.
+- `dt-0010`: "must" -> "should".
+- `dt-0027`: the manual does not say the second and third trailers are coupled first;
+  rewritten.
+- `dt-0030`, `dt-0031`: explanations reworded from the manual.
 
-## Commands run (from `content/`)
+### Tanker Vehicles
+- `tv-0001`, `tv-0002`: now state the Class A/B condition and the more-than-119-gallons
+  rule as the manual does.
+- `tv-0004`, `tv-0020`, `tv-0041`: explanations reworded from the manual.
 
-- `node scripts/build-packs.mjs && node scripts/validate.mjs` after the spelling batch: `total: 471 questions in 8 packs`, `OK: 8 packs, 471 questions, no errors`.
-- Same after the content-fix batch: same result.
-- `npm test`: 72 tests, 72 pass, 0 fail.
+### Hazardous Materials
+- `hm-0007`: combustible liquids are not Class 3.
+- `hm-0011`: rewritten (how a packing group is written).
+- `hm-0014`: a spill "in a reportable quantity", not any spill.
+- `hm-0021`: DANGEROUS placard conditions corrected; it is optional.
+- `hm-0023`, `hm-0024`, `hm-0039`, `hm-0045`, `hm-0049`, `hm-0052`, `hm-0055`:
+  explanations or wording brought in line with the manual.
+- `hm-0027`: cylinders may lie down only if the relief valve is in the vapor space.
+- `hm-0041`: "dual tires" -> "each tire".
+- `hm-0044`: the 25-foot smoking rule's classes corrected (9.6.6).
+
+### Passenger Transport
+- `pt-0009`, `pt-0010`: wording now matches the manual's "labeled ORM-D".
+- `pt-0025`: "School and mass transit buses".
+
+### School Bus
+- `sb-0033`: "upwind at least 300 feet". `sb-0036`: "service door".
+- `sb-0037`: rewritten (low gear, no shifting while crossing; 10.4.3).
+- `sb-0044`: explanation follows 10.5.2.
+
+## Earlier reviews
+
+Before the manual text was available, two authors and an independent reviewer (all AI
+models) worked from memory of the manual. That pass found no wrong answer key and fixed
+spelling, three explanations, one distractor and one section reference. The manual check
+above supersedes it.

@@ -117,9 +117,9 @@ S 2.1.1
 Q Which three kinds of vehicle inspection should a driver carry out?
 - Weekly, monthly and yearly
 - Engine, brakes and tires
-* Pre-trip, during the trip, and after the trip
+* A vehicle inspection before driving, checks during the trip, and an after-trip inspection
 - Roadside, weigh-station and terminal inspections
-E A pre-trip inspection finds problems before you set out, checks during the trip catch problems that develop on the road, and an after-trip inspection lets you report anything that needs repair.
+E A vehicle inspection helps you find problems that could cause a crash or breakdown, checks during the trip catch trouble on the road, and an after-trip inspection and report tell the motor carrier what needs repair.
 S 2.1.2
 
 ## vehicle-control | Basic control and shifting
@@ -299,7 +299,7 @@ Q You are stopped on a one-way or divided highway. Where do the warning devices 
 - One 100 feet ahead of the vehicle and two 100 feet behind it
 - All three right beside the vehicle
 - 500 feet ahead of the vehicle
-E On a one-way or divided highway all the traffic comes from behind, so place the devices 10 feet, 100 feet and 200 feet toward the approaching traffic.
+E If you stop on or by a one-way or divided highway, place the warning devices 10 feet, 100 feet and 200 feet toward the approaching traffic.
 S 2.5.2
 
 ## speed-space | Speed and space management
@@ -312,12 +312,12 @@ Q Which three distances add up to your total stopping distance?
 E Total stopping distance is perception distance (seeing and recognizing the hazard) plus reaction distance (moving your foot to the brake) plus braking distance.
 S 2.6.1
 
-Q If you double your speed, about how much more distance do you need to stop?
-- About the same distance
-- About twice the distance
-* About four times the distance
-- About ten times the distance
-E Whenever you double your speed it takes about four times as much distance to stop, and the vehicle has about four times the destructive power in a crash.
+Q If you double your speed, for example from 20 to 40 mph, what happens to your braking distance?
+- It stays about the same
+- It becomes about twice as long
+* It becomes about four times as long
+- It becomes about ten times as long
+E Doubling your speed from 20 to 40 mph makes the braking distance about 4 times longer, and the impact in a crash is also about 4 times greater.
 S 2.6.1
 
 Q At 55 mph on dry pavement with good brakes, about how far does a heavy vehicle travel in total before it stops?
@@ -325,7 +325,7 @@ Q At 55 mph on dry pavement with good brakes, about how far does a heavy vehicle
 - About 220 feet
 - About 300 feet
 * About 420 feet
-E At 55 mph, perception distance (about 142 feet), reaction distance (about 61 feet) and braking distance (about 216 feet) add up to roughly 419 feet, about the length of a football field.
+E At 55 mph, perception distance (about 142 feet), reaction distance (about 61 feet) and braking distance (about 216 feet) add up to a minimum of about 419 feet in ideal conditions.
 S 2.6.1
 
 Q How does an empty truck compare with a loaded one for stopping?
@@ -453,9 +453,9 @@ S 2.8.2
 Q You see an ice-cream truck parked at the side of the road ahead. Why is it a hazard?
 - It makes the road slippery
 - It reflects your headlights
-* Children may be nearby and may run into the road
+* Children may be nearby and may not see you
 - It is not a hazard, because only moving vehicles are hazards
-E Someone selling ice cream is a sign that children may be nearby. Children tend to act quickly without checking traffic, so slow down and be ready to stop.
+E Someone selling ice cream is a hazard clue: children may be nearby and may not see you. Children tend to act quickly without checking traffic.
 S 2.8.3
 
 Q An aggressive driver is harassing you. What should you do?
@@ -487,7 +487,7 @@ Q A train has just passed at a crossing with two tracks. What should you do befo
 * Make sure no other train is coming on any track
 - Sound your horn and go
 - Follow the vehicle ahead of you across
-E A train on one track may hide a train on the other. Wait until you can see clearly in both directions and are sure no other train is near.
+E Double tracks require a double check: a train on one track may hide a train on the other. Look both ways, and after one train has cleared the crossing, be sure no other trains are near before you start across.
 S 2.15.3
 
 Q What is the rule about shifting gears while you cross railroad tracks?
@@ -505,7 +505,7 @@ Q An oncoming vehicle has not dimmed its bright lights. What should you do?
 * Look toward the right side of the road
 - Look straight at the lights
 - Close one eye
-E Do not look directly at bright oncoming lights. Look toward the right side of the road and watch the sidelines, and do not "get back" at the other driver with your own high beams.
+E Do not look directly at the lights of oncoming vehicles. Look slightly to the right at a right lane or edge marking, and do not try to "get back" at the other driver with your own high beams, which only increases glare.
 S 2.11.5
 
 Q Within what distance of an oncoming vehicle should you dim your high beams?
@@ -537,7 +537,7 @@ Q If you must drive in fog, which lights should you use?
 * Low beams and fog lights
 - Parking lights only
 - No lights, to avoid glare
-E In fog use low-beam headlights and fog lights for the best visibility, even in daytime. High beams reflect back off the fog and make it harder to see.
+E If you must drive in fog, use low-beam headlights and fog lights for the best visibility, even in daytime, and be alert for other drivers who may have forgotten to turn on their lights.
 S 2.12
 
 Q Your brakes got wet when you drove through deep water. What can happen?
@@ -712,10 +712,10 @@ S 2.19
 
 Q Your drive wheels lock and the rear of the vehicle starts to slide sideways. What should you do?
 - Brake harder
-* Stop braking, steer quickly in the direction you want to go, then countersteer
+* Stop braking, then countersteer as the vehicle turns back on course
 - Accelerate hard
 - Steer away from the direction of the slide and hold it
-E To correct a drive-wheel braking skid, come off the brake so the rear wheels can roll again, turn quickly to keep the vehicle pointing where you want to go, and countersteer as it comes back on course.
+E Stopping braking lets the rear wheels roll again and keeps them from sliding. As the vehicle turns back on course it tends to keep turning, so turn the wheel quickly the other way or you may skid in the opposite direction.
 S 2.19.2
 
 Q In a front-wheel skid the vehicle keeps going straight however much you steer. What is the only way to stop the skid?
@@ -738,10 +738,10 @@ S 2.20
 
 Q Your vehicle is involved in a crash. How do you help prevent another crash at the scene?
 - Leave your vehicle where it stopped, with all the lights switched off
-* Get off the road if you can, use flashers and set out triangles
+* Move to the side of the road if you can, use flashers and set out triangles
 - Stand in the traffic lane and wave vehicles past
 - Turn on your high beams and wait in the cab
-E If your vehicle is involved, try to get it off the road, turn on the four-way flashers, and set out reflective triangles to warn other traffic. If you stop to help at another crash, park away from it.
+E If your vehicle is involved, try to get it to the side of the road, turn on the four-way flashers, and set out reflective triangles to warn other traffic. If you stop to help at another crash, park away from it.
 S 2.20.1
 
 Q When should you move a badly injured person at a crash scene?
@@ -749,7 +749,7 @@ Q When should you move a badly injured person at a crash scene?
 - Whenever they ask you to move them to somewhere more comfortable
 * Only if fire or passing traffic makes it necessary
 - Never, under any circumstances
-E Do not move a severely injured person unless the danger of fire or passing traffic makes it necessary. Wait for qualified help where you can.
+E Do not move a severely injured person unless the danger of fire or passing traffic makes it necessary. If a qualified person is already helping the injured, stay out of the way unless asked to assist.
 S 2.20.3
 
 Q An injured person is bleeding heavily. What should you do while waiting for help?
@@ -805,7 +805,7 @@ Q There is a fire in your engine compartment. What should you do about the hood?
 - Take it off
 - Pour water over it
 * Keep it closed if you can, and spray through louvers, the radiator or from underneath
-E Turn the engine off as soon as you can, and do not open the hood if you can avoid it, because air feeds the fire. Shoot the extinguisher through louvers, the radiator or from the underside of the vehicle.
+E With an engine fire, turn the engine off as soon as you can and do not open the hood if you can avoid it. Shoot the extinguisher through louvers, the radiator or from the underside of the vehicle.
 S 2.21.3
 
 ## driver-fitness | Alcohol, fatigue and hazmat basics
@@ -815,7 +815,7 @@ Q What will sober you up after drinking?
 - A cold shower
 * Only time
 - Fresh air
-E Only time will sober you up, because the body removes alcohol at a fixed rate. Coffee, fresh air and cold showers do not help.
+E The liver processes alcohol at a fixed rate, so only time will sober you up. Black coffee and a cold shower do not.
 S 2.22.1
 
 Q Which of these contains about the same amount of alcohol as a 12-ounce glass of 5% beer?
@@ -836,18 +836,18 @@ S 2.22.1
 
 Q What is the only real cure for fatigue?
 - Coffee or an energy drink
-- Opening the window
+- Eating a heavy meal
 - Turning up the radio
 * Sleep
-E When you are sleepy, the only safe cure is to stop and sleep. Coffee, fresh air and loud music do not overcome fatigue.
+E If you are drowsy, the only safe cure is to get off the road and get some sleep. Caffeine wears off after a few hours, so do not rely on it to prevent fatigue.
 S 2.11.2
 
-Q Many heavy-truck crashes happen at a time when tired drivers can easily fall asleep. When is that?
+Q During which hours do many heavy motor vehicle crashes occur?
 - Mid-morning
 * Between midnight and 6 a.m.
 - Early evening
 - Just before noon
-E Avoid driving during your body's down time. Many heavy-truck crashes happen between midnight and 6 a.m., when tired drivers can easily fall asleep, so schedule trips for the hours you are normally awake.
+E Many heavy motor vehicle crashes occur between midnight and 6 a.m., and most people are less alert at night, especially after midnight. Schedule trips for the hours you are normally awake.
 S 2.11.2
 
 Q You start to feel sleepy while driving. What should you do?
@@ -887,7 +887,7 @@ Q What do you need in order to drive a vehicle that carries hazardous materials 
 * A CDL with a hazardous materials endorsement
 - Written permission from the shipper for each trip
 - Nothing extra if the trip is short
-E You must have a commercial driver's license with the hazardous materials endorsement before you drive any size of vehicle carrying hazardous materials that require placards.
+E If a vehicle requires placards, you cannot drive it unless you have a commercial driver's license with the hazardous materials endorsement. Driving one without the endorsement is a crime.
 S 2.23.3
 
 ## cargo | Transporting cargo safely
@@ -916,20 +916,20 @@ Q After the first check, how often should you re-check the cargo during a trip?
 E Re-check the cargo and securing devices as often as needed to keep the load secure: after you have driven for 3 hours or 150 miles, and after every break you take.
 S 3.1
 
-Q What does Gross Vehicle Weight (GVW) mean?
+Q What does the term "axle weight" mean?
 - The weight of the cargo only
-* The total weight of a single vehicle plus its load
-- The most weight the manufacturer allows for the vehicle
-- The weight carried by one axle
-E Gross Vehicle Weight is the total weight of a single vehicle plus its load. Gross Combination Weight is the total weight of a powered unit plus its trailer(s) plus the cargo.
+* The weight transmitted to the ground by one axle or one set of axles
+- The loaded weight of the whole vehicle as specified by the manufacturer
+- The most weight a tire can carry at a given pressure
+E Axle weight is the weight transmitted to the ground by one axle or one set of axles. Tire load, by contrast, is the most weight a tire can safely carry at a specified pressure.
 S 3.2.1
 
 Q What is the Gross Vehicle Weight Rating (GVWR)?
 - The actual weight of the vehicle as it is loaded today on the scale
 - The weight of the empty vehicle
-* The manufacturer's maximum GVW for the vehicle and its load
+* The loaded weight of a single vehicle, as specified by the manufacturer
 - The legal limit for a bridge
-E The GVWR is the maximum gross vehicle weight specified by the manufacturer for a single vehicle plus its load. You must keep weights within legal limits and within the vehicle's ratings.
+E The GVWR is the value the manufacturer specifies as the loaded weight of a single vehicle. You must also keep weights within legal limits.
 S 3.2.1
 
 Q Why is a load with a high center of gravity dangerous?
@@ -964,7 +964,7 @@ Q What can happen if there is too much weight on the steering axle?
 E Too much weight on the steering axle can cause hard steering and can damage the steering axle and tires.
 S 3.2.4
 
-Q What is the least number of tie-downs you may use on any piece of flatbed cargo, however small it is?
+Q However small a piece of cargo is, what is the least number of tie-downs it should have?
 - One
 * Two
 - Three

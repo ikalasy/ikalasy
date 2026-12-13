@@ -239,11 +239,11 @@
       "choices": [
         "Weekly, monthly and yearly",
         "Engine, brakes and tires",
-        "Pre-trip, during the trip, and after the trip",
+        "A vehicle inspection before driving, checks during the trip, and an after-trip inspection",
         "Roadside, weigh-station and terminal inspections"
       ],
       "answerIndex": 2,
-      "explanation": "A pre-trip inspection finds problems before you set out, checks during the trip catch problems that develop on the road, and an after-trip inspection lets you report anything that needs repair.",
+      "explanation": "A vehicle inspection helps you find problems that could cause a crash or breakdown, checks during the trip catch trouble on the road, and an after-trip inspection and report tell the motor carrier what needs repair.",
       "source": "CDL Manual section 2.1.2"
     },
     {
@@ -551,7 +551,7 @@
         "500 feet ahead of the vehicle"
       ],
       "answerIndex": 0,
-      "explanation": "On a one-way or divided highway all the traffic comes from behind, so place the devices 10 feet, 100 feet and 200 feet toward the approaching traffic.",
+      "explanation": "If you stop on or by a one-way or divided highway, place the warning devices 10 feet, 100 feet and 200 feet toward the approaching traffic.",
       "source": "CDL Manual section 2.5.2"
     },
     {
@@ -571,15 +571,15 @@
     {
       "id": "gk-0038",
       "topicId": "speed-space",
-      "prompt": "If you double your speed, about how much more distance do you need to stop?",
+      "prompt": "If you double your speed, for example from 20 to 40 mph, what happens to your braking distance?",
       "choices": [
-        "About the same distance",
-        "About twice the distance",
-        "About four times the distance",
-        "About ten times the distance"
+        "It stays about the same",
+        "It becomes about twice as long",
+        "It becomes about four times as long",
+        "It becomes about ten times as long"
       ],
       "answerIndex": 2,
-      "explanation": "Whenever you double your speed it takes about four times as much distance to stop, and the vehicle has about four times the destructive power in a crash.",
+      "explanation": "Doubling your speed from 20 to 40 mph makes the braking distance about 4 times longer, and the impact in a crash is also about 4 times greater.",
       "source": "CDL Manual section 2.6.1"
     },
     {
@@ -593,7 +593,7 @@
         "About 420 feet"
       ],
       "answerIndex": 3,
-      "explanation": "At 55 mph, perception distance (about 142 feet), reaction distance (about 61 feet) and braking distance (about 216 feet) add up to roughly 419 feet, about the length of a football field.",
+      "explanation": "At 55 mph, perception distance (about 142 feet), reaction distance (about 61 feet) and braking distance (about 216 feet) add up to a minimum of about 419 feet in ideal conditions.",
       "source": "CDL Manual section 2.6.1"
     },
     {
@@ -813,11 +813,11 @@
       "choices": [
         "It makes the road slippery",
         "It reflects your headlights",
-        "Children may be nearby and may run into the road",
+        "Children may be nearby and may not see you",
         "It is not a hazard, because only moving vehicles are hazards"
       ],
       "answerIndex": 2,
-      "explanation": "Someone selling ice cream is a sign that children may be nearby. Children tend to act quickly without checking traffic, so slow down and be ready to stop.",
+      "explanation": "Someone selling ice cream is a hazard clue: children may be nearby and may not see you. Children tend to act quickly without checking traffic.",
       "source": "CDL Manual section 2.8.3"
     },
     {
@@ -873,7 +873,7 @@
         "Follow the vehicle ahead of you across"
       ],
       "answerIndex": 1,
-      "explanation": "A train on one track may hide a train on the other. Wait until you can see clearly in both directions and are sure no other train is near.",
+      "explanation": "Double tracks require a double check: a train on one track may hide a train on the other. Look both ways, and after one train has cleared the crossing, be sure no other trains are near before you start across.",
       "source": "CDL Manual section 2.15.3"
     },
     {
@@ -901,7 +901,7 @@
         "Close one eye"
       ],
       "answerIndex": 1,
-      "explanation": "Do not look directly at bright oncoming lights. Look toward the right side of the road and watch the sidelines, and do not \"get back\" at the other driver with your own high beams.",
+      "explanation": "Do not look directly at the lights of oncoming vehicles. Look slightly to the right at a right lane or edge marking, and do not try to \"get back\" at the other driver with your own high beams, which only increases glare.",
       "source": "CDL Manual section 2.11.5"
     },
     {
@@ -957,7 +957,7 @@
         "No lights, to avoid glare"
       ],
       "answerIndex": 1,
-      "explanation": "In fog use low-beam headlights and fog lights for the best visibility, even in daytime. High beams reflect back off the fog and make it harder to see.",
+      "explanation": "If you must drive in fog, use low-beam headlights and fog lights for the best visibility, even in daytime, and be alert for other drivers who may have forgotten to turn on their lights.",
       "source": "CDL Manual section 2.12"
     },
     {
@@ -1260,12 +1260,12 @@
       "prompt": "Your drive wheels lock and the rear of the vehicle starts to slide sideways. What should you do?",
       "choices": [
         "Brake harder",
-        "Stop braking, steer quickly in the direction you want to go, then countersteer",
+        "Stop braking, then countersteer as the vehicle turns back on course",
         "Accelerate hard",
         "Steer away from the direction of the slide and hold it"
       ],
       "answerIndex": 1,
-      "explanation": "To correct a drive-wheel braking skid, come off the brake so the rear wheels can roll again, turn quickly to keep the vehicle pointing where you want to go, and countersteer as it comes back on course.",
+      "explanation": "Stopping braking lets the rear wheels roll again and keeps them from sliding. As the vehicle turns back on course it tends to keep turning, so turn the wheel quickly the other way or you may skid in the opposite direction.",
       "source": "CDL Manual section 2.19.2"
     },
     {
@@ -1302,12 +1302,12 @@
       "prompt": "Your vehicle is involved in a crash. How do you help prevent another crash at the scene?",
       "choices": [
         "Leave your vehicle where it stopped, with all the lights switched off",
-        "Get off the road if you can, use flashers and set out triangles",
+        "Move to the side of the road if you can, use flashers and set out triangles",
         "Stand in the traffic lane and wave vehicles past",
         "Turn on your high beams and wait in the cab"
       ],
       "answerIndex": 1,
-      "explanation": "If your vehicle is involved, try to get it off the road, turn on the four-way flashers, and set out reflective triangles to warn other traffic. If you stop to help at another crash, park away from it.",
+      "explanation": "If your vehicle is involved, try to get it to the side of the road, turn on the four-way flashers, and set out reflective triangles to warn other traffic. If you stop to help at another crash, park away from it.",
       "source": "CDL Manual section 2.20.1"
     },
     {
@@ -1321,7 +1321,7 @@
         "Never, under any circumstances"
       ],
       "answerIndex": 2,
-      "explanation": "Do not move a severely injured person unless the danger of fire or passing traffic makes it necessary. Wait for qualified help where you can.",
+      "explanation": "Do not move a severely injured person unless the danger of fire or passing traffic makes it necessary. If a qualified person is already helping the injured, stay out of the way unless asked to assist.",
       "source": "CDL Manual section 2.20.3"
     },
     {
@@ -1419,7 +1419,7 @@
         "Keep it closed if you can, and spray through louvers, the radiator or from underneath"
       ],
       "answerIndex": 3,
-      "explanation": "Turn the engine off as soon as you can, and do not open the hood if you can avoid it, because air feeds the fire. Shoot the extinguisher through louvers, the radiator or from the underside of the vehicle.",
+      "explanation": "With an engine fire, turn the engine off as soon as you can and do not open the hood if you can avoid it. Shoot the extinguisher through louvers, the radiator or from the underside of the vehicle.",
       "source": "CDL Manual section 2.21.3"
     },
     {
@@ -1433,7 +1433,7 @@
         "Fresh air"
       ],
       "answerIndex": 2,
-      "explanation": "Only time will sober you up, because the body removes alcohol at a fixed rate. Coffee, fresh air and cold showers do not help.",
+      "explanation": "The liver processes alcohol at a fixed rate, so only time will sober you up. Black coffee and a cold shower do not.",
       "source": "CDL Manual section 2.22.1"
     },
     {
@@ -1470,18 +1470,18 @@
       "prompt": "What is the only real cure for fatigue?",
       "choices": [
         "Coffee or an energy drink",
-        "Opening the window",
+        "Eating a heavy meal",
         "Turning up the radio",
         "Sleep"
       ],
       "answerIndex": 3,
-      "explanation": "When you are sleepy, the only safe cure is to stop and sleep. Coffee, fresh air and loud music do not overcome fatigue.",
+      "explanation": "If you are drowsy, the only safe cure is to get off the road and get some sleep. Caffeine wears off after a few hours, so do not rely on it to prevent fatigue.",
       "source": "CDL Manual section 2.11.2"
     },
     {
       "id": "gk-0103",
       "topicId": "driver-fitness",
-      "prompt": "Many heavy-truck crashes happen at a time when tired drivers can easily fall asleep. When is that?",
+      "prompt": "During which hours do many heavy motor vehicle crashes occur?",
       "choices": [
         "Mid-morning",
         "Between midnight and 6 a.m.",
@@ -1489,7 +1489,7 @@
         "Just before noon"
       ],
       "answerIndex": 1,
-      "explanation": "Avoid driving during your body's down time. Many heavy-truck crashes happen between midnight and 6 a.m., when tired drivers can easily fall asleep, so schedule trips for the hours you are normally awake.",
+      "explanation": "Many heavy motor vehicle crashes occur between midnight and 6 a.m., and most people are less alert at night, especially after midnight. Schedule trips for the hours you are normally awake.",
       "source": "CDL Manual section 2.11.2"
     },
     {
@@ -1559,7 +1559,7 @@
         "Nothing extra if the trip is short"
       ],
       "answerIndex": 1,
-      "explanation": "You must have a commercial driver's license with the hazardous materials endorsement before you drive any size of vehicle carrying hazardous materials that require placards.",
+      "explanation": "If a vehicle requires placards, you cannot drive it unless you have a commercial driver's license with the hazardous materials endorsement. Driving one without the endorsement is a crime.",
       "source": "CDL Manual section 2.23.3"
     },
     {
@@ -1607,15 +1607,15 @@
     {
       "id": "gk-0112",
       "topicId": "cargo",
-      "prompt": "What does Gross Vehicle Weight (GVW) mean?",
+      "prompt": "What does the term \"axle weight\" mean?",
       "choices": [
         "The weight of the cargo only",
-        "The total weight of a single vehicle plus its load",
-        "The most weight the manufacturer allows for the vehicle",
-        "The weight carried by one axle"
+        "The weight transmitted to the ground by one axle or one set of axles",
+        "The loaded weight of the whole vehicle as specified by the manufacturer",
+        "The most weight a tire can carry at a given pressure"
       ],
       "answerIndex": 1,
-      "explanation": "Gross Vehicle Weight is the total weight of a single vehicle plus its load. Gross Combination Weight is the total weight of a powered unit plus its trailer(s) plus the cargo.",
+      "explanation": "Axle weight is the weight transmitted to the ground by one axle or one set of axles. Tire load, by contrast, is the most weight a tire can safely carry at a specified pressure.",
       "source": "CDL Manual section 3.2.1"
     },
     {
@@ -1625,11 +1625,11 @@
       "choices": [
         "The actual weight of the vehicle as it is loaded today on the scale",
         "The weight of the empty vehicle",
-        "The manufacturer's maximum GVW for the vehicle and its load",
+        "The loaded weight of a single vehicle, as specified by the manufacturer",
         "The legal limit for a bridge"
       ],
       "answerIndex": 2,
-      "explanation": "The GVWR is the maximum gross vehicle weight specified by the manufacturer for a single vehicle plus its load. You must keep weights within legal limits and within the vehicle's ratings.",
+      "explanation": "The GVWR is the value the manufacturer specifies as the loaded weight of a single vehicle. You must also keep weights within legal limits.",
       "source": "CDL Manual section 3.2.1"
     },
     {
@@ -1691,7 +1691,7 @@
     {
       "id": "gk-0118",
       "topicId": "cargo",
-      "prompt": "What is the least number of tie-downs you may use on any piece of flatbed cargo, however small it is?",
+      "prompt": "However small a piece of cargo is, what is the least number of tie-downs it should have?",
       "choices": [
         "One",
         "Two",
