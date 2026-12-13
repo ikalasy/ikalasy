@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AdsProvider } from '../ads';
 import { BillingProvider } from '../billing';
 import { AppStoreProvider } from '../state/AppStore';
 import { colors, fonts } from '../ui/theme';
@@ -57,7 +58,9 @@ export default function RootLayout() {
       {canRender ? (
         <AppStoreProvider>
           <BillingProvider>
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }} />
+            <AdsProvider>
+              <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.paper } }} />
+            </AdsProvider>
           </BillingProvider>
         </AppStoreProvider>
       ) : (

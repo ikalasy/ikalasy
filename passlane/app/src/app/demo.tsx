@@ -61,7 +61,7 @@ export default function DemoScreen() {
           <Text variant="label" color={colors.muted}>What to study</Text>
           <View style={{ gap: space.xs, marginTop: space.sm }} accessibilityRole="list">
             {planPacks.map((p) => (
-              <Text key={p.packId}>{`- ${p.title}${p.free ? ' (free)' : ' (Plus)'}`}</Text>
+              <Text key={p.packId}>{`- ${p.title}${p.free ? ' (free)' : ' (Full Unlock or Pro)'}`}</Text>
             ))}
           </View>
         </Card>

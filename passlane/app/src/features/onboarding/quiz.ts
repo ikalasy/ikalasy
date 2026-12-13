@@ -107,10 +107,10 @@ export function offerFor(offers: PlanOffer[], plan: PlanId): PlanOffer | undefin
   return offers.find((o) => o.plan === plan);
 }
 
-/** Plan to pre-select: annual when offered, else the first offer. */
+/** Pro plan to pre-select: annual when offered, else the first Pro plan. The one-time unlock is never a Pro plan. */
 export function initialPlan(offers: PlanOffer[]): PlanId | null {
   if (offerFor(offers, 'annual')) return 'annual';
-  return offers[0]?.plan ?? null;
+  return offers.find((o) => o.plan !== 'unlock')?.plan ?? null;
 }
 
 /** Where the paywall goes when it closes or after a purchase (navigation contract). */
@@ -119,4 +119,4 @@ export function paywallExit(from: string | string[] | undefined): 'tabs' | 'back
   return f === 'onboarding' ? 'tabs' : 'back';
 }
 
-export const FREE_TIER_LINE = 'Free forever: the General Knowledge daily session and one full practice test.';
+export const FREE_TIER_LINE = 'Free forever: the General Knowledge pack, 30 study questions a day and 10 practice tests, with ads.';
