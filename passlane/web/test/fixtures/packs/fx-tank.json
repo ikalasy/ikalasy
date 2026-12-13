@@ -1,0 +1,96 @@
+{
+  "packId": "fx-tank",
+  "exam": "cdl",
+  "title": "Tanker Vehicles",
+  "description": "Fixture paid pack two.",
+  "version": 1,
+  "free": false,
+  "passMark": 0.8,
+  "examQuestionCount": 20,
+  "topics": [
+    {
+      "id": "fx-t-surge",
+      "title": "Liquid surge"
+    },
+    {
+      "id": "fx-t-baffles",
+      "title": "Baffles"
+    },
+    {
+      "id": "fx-t-stop",
+      "title": "Stopping"
+    }
+  ],
+  "questions": [
+    {
+      "id": "fx-t-1",
+      "topicId": "fx-t-surge",
+      "prompt": "SAMPLETANK one",
+      "choices": [
+        "SAMPLETANK one choice A",
+        "SAMPLETANK one choice B",
+        "SAMPLETANK one choice C",
+        "SAMPLETANK one choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-t-1.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-t-2",
+      "topicId": "fx-t-surge",
+      "prompt": "PAIDSECRET tank two",
+      "choices": [
+        "PAIDSECRET tank two choice A",
+        "PAIDSECRET tank two choice B",
+        "PAIDSECRET tank two choice C",
+        "PAIDSECRET tank two choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-t-2.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-t-3",
+      "topicId": "fx-t-baffles",
+      "prompt": "SAMPLETANK three",
+      "choices": [
+        "SAMPLETANK three choice A",
+        "SAMPLETANK three choice B",
+        "SAMPLETANK three choice C",
+        "SAMPLETANK three choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-t-3.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-t-4",
+      "topicId": "fx-t-stop",
+      "prompt": "SAMPLETANK four",
+      "choices": [
+        "SAMPLETANK four choice A",
+        "SAMPLETANK four choice B",
+        "SAMPLETANK four choice C",
+        "SAMPLETANK four choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-t-4.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-t-5",
+      "topicId": "fx-t-stop",
+      "prompt": "PAIDSECRET tank five",
+      "choices": [
+        "PAIDSECRET tank five choice A",
+        "PAIDSECRET tank five choice B",
+        "PAIDSECRET tank five choice C",
+        "PAIDSECRET tank five choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-t-5.",
+      "source": "CDL Manual section 1.1"
+    }
+  ]
+}

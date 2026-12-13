@@ -1,0 +1,16 @@
+{
+  "name": "passlane-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static SEO site generator for PassLane: builds dist/ from the content packs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/build.test.mjs",
+    "test:browser": "node --test test/browser.test.mjs",
+    "test:all": "node --test test/"
+  }
+}

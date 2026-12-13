@@ -1,0 +1,622 @@
+{
+  "packId": "cdl-passenger-transport",
+  "exam": "cdl",
+  "title": "Passenger Transport",
+  "description": "Safe bus driving for passenger carriers: inspections, loading, hazardous materials limits, railroad crossings and drawbridges, and practices to avoid.",
+  "version": 1,
+  "free": false,
+  "passMark": 0.8,
+  "examQuestionCount": 20,
+  "topics": [
+    {
+      "id": "bus-inspection",
+      "title": "Inspecting a bus"
+    },
+    {
+      "id": "loading-trip-start",
+      "title": "Loading and starting the trip"
+    },
+    {
+      "id": "on-the-road",
+      "title": "On the road"
+    },
+    {
+      "id": "after-trip-prohibited",
+      "title": "After-trip inspection and prohibited practices"
+    },
+    {
+      "id": "interlocks",
+      "title": "Brake-door interlocks"
+    }
+  ],
+  "questions": [
+    {
+      "id": "pt-0001",
+      "topicId": "bus-inspection",
+      "prompt": "Where on a bus are recapped or regrooved tires not allowed?",
+      "choices": [
+        "On the rear drive wheels",
+        "On any wheel of a school bus only",
+        "On the front wheels",
+        "On the inside dual wheels"
+      ],
+      "answerIndex": 2,
+      "explanation": "Buses must not have recapped or regrooved tires on the front wheels. Check the tires along with the brakes, steering, lights, horn, wipers, mirrors and other parts before every trip.",
+      "source": "CDL Manual section 4.1"
+    },
+    {
+      "id": "pt-0002",
+      "topicId": "bus-inspection",
+      "prompt": "Which of these does the inside of a bus need to be checked for before a trip?",
+      "choices": [
+        "The color of the seat covers",
+        "Secure handholds and railings, safe floor covering, working signaling devices and emergency exit handles",
+        "The volume of the radio",
+        "The temperature setting of the heater"
+      ],
+      "answerIndex": 1,
+      "explanation": "Riders can damage interior parts. Check that handholds and railings are secure, the floor covering will not trip anyone, signaling devices including any restroom emergency buzzer work, and emergency exit handles are in good condition.",
+      "source": "CDL Manual section 4.1"
+    },
+    {
+      "id": "pt-0003",
+      "topicId": "bus-inspection",
+      "prompt": "May you drive a bus with an emergency exit door or window open?",
+      "choices": [
+        "Yes, on hot days for ventilation",
+        "Yes, if no passengers are seated near it",
+        "No, never",
+        "Yes, at speeds below 30 mph"
+      ],
+      "answerIndex": 2,
+      "explanation": "Never drive with an open emergency exit door or window. The \"Emergency Exit\" signs must be clearly visible, and any red emergency door light must work.",
+      "source": "CDL Manual section 4.1"
+    },
+    {
+      "id": "pt-0004",
+      "topicId": "bus-inspection",
+      "prompt": "When must the red emergency door light be turned on, if the bus has one?",
+      "choices": [
+        "Only in fog",
+        "Only when the emergency door is open and the alarm buzzer is sounding",
+        "Only when the bus is stopped",
+        "At night, or whenever the outside lights are used"
+      ],
+      "answerIndex": 3,
+      "explanation": "If there is a red emergency door light it must work. Turn it on at night or whenever you use the outside lights.",
+      "source": "CDL Manual section 4.1"
+    },
+    {
+      "id": "pt-0005",
+      "topicId": "bus-inspection",
+      "prompt": "What is the rule about leaving roof hatches open?",
+      "choices": [
+        "They must be fully open whenever the bus carries passengers",
+        "They may be removed in summer",
+        "They must never be opened under any circumstances",
+        "Some may be locked partly open for fresh air, but do not leave them open as a regular practice"
+      ],
+      "answerIndex": 3,
+      "explanation": "Some roof hatches can be locked in a partly open position for fresh air. Do not leave them open as a regular practice, and remember the bus's higher clearance while driving with them open.",
+      "source": "CDL Manual section 4.1"
+    },
+    {
+      "id": "pt-0006",
+      "topicId": "bus-inspection",
+      "prompt": "A bus is not fitted with circuit breakers. What spare items must it carry?",
+      "choices": [
+        "Spare light bulbs for the marker lights",
+        "Spare electrical fuses",
+        "Spare fan belts",
+        "A spare battery"
+      ],
+      "answerIndex": 1,
+      "explanation": "Buses must have a fire extinguisher and the emergency reflectors required by law, and spare electrical fuses unless the bus has circuit breakers.",
+      "source": "CDL Manual section 4.1"
+    },
+    {
+      "id": "pt-0007",
+      "topicId": "loading-trip-start",
+      "prompt": "Where must passengers not leave their carry-on baggage?",
+      "choices": [
+        "In a doorway or the aisle",
+        "Under their seat",
+        "On the overhead rack",
+        "In the baggage compartment"
+      ],
+      "answerIndex": 0,
+      "explanation": "Do not let passengers leave carry-on baggage in a doorway or the aisle. There should be nothing in the aisle that might trip other riders.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0008",
+      "topicId": "loading-trip-start",
+      "prompt": "Baggage and freight on a bus must be secured so that which of these is possible?",
+      "choices": [
+        "Bags can be handed out at every stop",
+        "More bags fit in the aisle",
+        "The driver can reach any of the bags from the seat while driving",
+        "Passengers can get out by any window or door in an emergency"
+      ],
+      "answerIndex": 3,
+      "explanation": "Secure baggage and freight so the driver can move freely, passengers can leave by any window or door in an emergency, and passengers are protected if carry-ons fall or shift.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0009",
+      "topicId": "loading-trip-start",
+      "prompt": "Which hazardous materials may a bus carry?",
+      "choices": [
+        "Small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs",
+        "Liquid Class 6 poison in sealed bottles",
+        "Small amounts of tear gas",
+        "A rider's can of gasoline, if it is tightly sealed"
+      ],
+      "answerIndex": 0,
+      "explanation": "Buses may carry small-arms ammunition labeled ORM-D, emergency hospital supplies and drugs. Small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0010",
+      "topicId": "loading-trip-start",
+      "prompt": "Which of these must a bus never carry?",
+      "choices": [
+        "Emergency hospital supplies",
+        "Prescription drugs",
+        "Small-arms ammunition labeled ORM-D",
+        "Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material"
+      ],
+      "answerIndex": 3,
+      "explanation": "Buses must never carry Division 2.3 poison gas, liquid Class 6 poison, tear gas or irritating material.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0011",
+      "topicId": "loading-trip-start",
+      "prompt": "What is the most hazardous material, in total, that a bus may carry?",
+      "choices": [
+        "500 pounds, with no more than 100 pounds of any one class",
+        "1,000 pounds, with no more than 500 pounds of any one class",
+        "100 pounds, with no more than 10 pounds of any one class",
+        "There is no limit if the materials are labeled"
+      ],
+      "answerIndex": 0,
+      "explanation": "A bus must never carry more than 500 pounds total of the allowed hazardous materials, or more than 100 pounds of any one class.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0012",
+      "topicId": "loading-trip-start",
+      "prompt": "Where on a bus may labeled radioactive materials be carried?",
+      "choices": [
+        "Never in the space occupied by people",
+        "In the overhead racks",
+        "Under the passenger seats",
+        "Anywhere, as long as the driver has been told about them"
+      ],
+      "answerIndex": 0,
+      "explanation": "Buses must never carry labeled radioactive materials in the space occupied by people. Explosives are also banned from that space, except small-arms ammunition.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0013",
+      "topicId": "loading-trip-start",
+      "prompt": "A passenger wants to bring a car battery and a can of gasoline on board. What should you do?",
+      "choices": [
+        "Allow them under the passenger's seat",
+        "Allow them if they are kept in the aisle",
+        "Not allow them on board",
+        "Allow them if the passenger signs a form"
+      ],
+      "answerIndex": 2,
+      "explanation": "Some riders may try to bring common hazardous materials such as car batteries or gasoline on the bus. Do not allow them.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0014",
+      "topicId": "loading-trip-start",
+      "prompt": "How can you spot baggage that may contain hazardous materials?",
+      "choices": [
+        "By its weight",
+        "By looking for diamond-shaped hazard labels",
+        "By how new it looks",
+        "By the passenger's destination and how far they are traveling"
+      ],
+      "answerIndex": 1,
+      "explanation": "Watch for cargo or baggage containing hazardous materials, and look for the diamond-shaped hazard labels. Most hazardous materials cannot be carried on a bus.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0015",
+      "topicId": "loading-trip-start",
+      "prompt": "When may a bus carry small amounts of hazardous materials other than small-arms ammunition, emergency hospital supplies and drugs?",
+      "choices": [
+        "Whenever the passenger has a receipt for them",
+        "Only if the shipper cannot send them any other way",
+        "Only on night trips",
+        "Whenever there are fewer than ten passengers on board the bus"
+      ],
+      "answerIndex": 1,
+      "explanation": "Apart from the items buses may carry, small amounts of some other hazardous materials may be carried only if the shipper cannot send them any other way, and always within the limits.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0016",
+      "topicId": "loading-trip-start",
+      "prompt": "What is the most solid Class 6 poison a bus may carry?",
+      "choices": [
+        "100 pounds",
+        "None at all",
+        "500 pounds",
+        "1,000 pounds"
+      ],
+      "answerIndex": 0,
+      "explanation": "A bus must never carry more than 100 pounds of solid Class 6 poisons. Liquid Class 6 poisons may not be carried at all.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0017",
+      "topicId": "loading-trip-start",
+      "prompt": "Which explosives may be carried in the space occupied by bus passengers?",
+      "choices": [
+        "Any explosives in their original packaging",
+        "Small-arms ammunition only",
+        "Fireworks, if they are in a closed bag",
+        "None, not even small-arms ammunition"
+      ],
+      "answerIndex": 1,
+      "explanation": "Buses must never carry explosives in the space occupied by people, except small-arms ammunition.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0018",
+      "topicId": "loading-trip-start",
+      "prompt": "What does the standee line mark?",
+      "choices": [
+        "Where passengers line up to board",
+        "Where wheelchairs must be secured",
+        "The edge of the step-down between the seats and the aisle",
+        "The point forward of which no rider may stand"
+      ],
+      "answerIndex": 3,
+      "explanation": "No rider may stand forward of the rear of the driver's seat. Buses that allow standing have a 2-inch line on the floor, or some other means, showing riders where they cannot stand.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0019",
+      "topicId": "loading-trip-start",
+      "prompt": "How far forward may a standing rider be on a bus?",
+      "choices": [
+        "Anywhere, if the bus is under 30 mph",
+        "Up to the front door",
+        "No farther forward than the rear of the driver's seat",
+        "Next to the driver, as long as they hold on to a rail or a seat back"
+      ],
+      "answerIndex": 2,
+      "explanation": "All standing riders must stay behind the standee line, so no rider stands forward of the rear of the driver's seat.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0020",
+      "topicId": "loading-trip-start",
+      "prompt": "On a charter trip, why should you not let riders on the bus until departure time?",
+      "choices": [
+        "So they cannot choose their seats early",
+        "Because the insurance does not start until departure",
+        "To save fuel on the heater",
+        "To help prevent theft or vandalism of the bus"
+      ],
+      "answerIndex": 3,
+      "explanation": "Charter bus drivers should not let riders board until departure time, which helps prevent theft or vandalism of the bus.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0021",
+      "topicId": "loading-trip-start",
+      "prompt": "When you arrive at a destination, what should you remind riders to do?",
+      "choices": [
+        "Leave their carry-ons for the next trip",
+        "Stand up before the bus stops so they can get off quickly",
+        "Take their carry-on items with them",
+        "Stay on the bus until you have refueled"
+      ],
+      "answerIndex": 2,
+      "explanation": "Announce the location, the reason for stopping, the next departure time and the bus number, and remind riders to take their carry-ons. If the aisle is lower than the seats, remind them of the step-down before the bus stops.",
+      "source": "CDL Manual section 4.2"
+    },
+    {
+      "id": "pt-0022",
+      "topicId": "on-the-road",
+      "prompt": "When is the best time to tell riders about rules on smoking, drinking or playing radios?",
+      "choices": [
+        "At the start of the trip",
+        "After the first complaint",
+        "At the first rest stop",
+        "Only if a rider asks"
+      ],
+      "answerIndex": 0,
+      "explanation": "Many carriers have passenger comfort and safety rules. Mentioning them at the start of the trip helps avoid trouble later on.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0023",
+      "topicId": "on-the-road",
+      "prompt": "A rider is disruptive and has to leave the bus. Where should you let them off?",
+      "choices": [
+        "Wherever they start causing trouble, so the other riders are protected at once",
+        "On the shoulder of the highway",
+        "Somewhere safe, such as the next scheduled stop or a well-lit area",
+        "At the end of the line only"
+      ],
+      "answerIndex": 2,
+      "explanation": "You must not discharge a disruptive rider where it would be unsafe for them. It may be safer at the next scheduled stop or in a well-lit area where there are other people.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0024",
+      "topicId": "on-the-road",
+      "prompt": "Where do many bus crashes happen?",
+      "choices": [
+        "On straight rural highways",
+        "At intersections",
+        "In parking lots",
+        "On bridges"
+      ],
+      "answerIndex": 1,
+      "explanation": "Bus crashes often happen at intersections. Use caution even when a signal or stop sign controls the other traffic.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0025",
+      "topicId": "on-the-road",
+      "prompt": "You are pulling out from a bus stop. What should you do?",
+      "choices": [
+        "Wait for a gap big enough to merge, and watch your clearance for mirrors, poles and tree limbs",
+        "Signal and pull out, because other drivers must let you in",
+        "Pull out quickly before a gap closes",
+        "Sound the horn and pull out"
+      ],
+      "answerIndex": 0,
+      "explanation": "School and mass transit buses sometimes scrape off mirrors or hit passing vehicles when pulling out from a stop. Know the gap your bus needs, wait for it, and never assume other drivers will brake to give you room.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0026",
+      "topicId": "on-the-road",
+      "prompt": "Your bus leans toward the outside on a banked curve. What does this tell you?",
+      "choices": [
+        "The tires are over-inflated",
+        "The road is correctly banked for a bus",
+        "The passengers are seated on one side",
+        "You are driving too fast for the curve"
+      ],
+      "answerIndex": 3,
+      "explanation": "If your bus leans toward the outside on a banked curve, you are driving too fast. The posted speed may be safe for cars but too high for many buses.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0027",
+      "topicId": "on-the-road",
+      "prompt": "What can happen if you take a curve too fast in a bus?",
+      "choices": [
+        "With good traction it may roll over, and with poor traction it may slide off the curve",
+        "Nothing, because buses have a low center of gravity",
+        "Only the passengers feel uncomfortable",
+        "The brakes lock automatically"
+      ],
+      "answerIndex": 0,
+      "explanation": "Crashes on curves that kill people often come from too much speed. With good traction the bus may roll over; with poor traction it may slide off the curve. Reduce speed for curves.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0028",
+      "topicId": "on-the-road",
+      "prompt": "How far before a railroad crossing must a bus stop?",
+      "choices": [
+        "At the crossing gate, however close or far that is from the rails",
+        "Within 10 feet of the nearest rail",
+        "At least 100 feet from the nearest rail",
+        "Between 15 and 50 feet from the nearest rail"
+      ],
+      "answerIndex": 3,
+      "explanation": "Stop the bus between 15 and 50 feet before the crossing, then listen and look both ways for an approaching train.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0029",
+      "topicId": "on-the-road",
+      "prompt": "At a railroad crossing, why might you open the bus's forward door?",
+      "choices": [
+        "To let a passenger look out for trains",
+        "To help you see or hear an approaching train",
+        "To cool the bus",
+        "Because the law requires all doors open while crossing"
+      ],
+      "answerIndex": 1,
+      "explanation": "Open the forward door if it improves your ability to see or hear an approaching train. After a train has passed, make sure no other train is coming before you cross.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0030",
+      "topicId": "on-the-road",
+      "prompt": "At which railroad crossing is a bus not required to stop, though it must still slow down and check carefully?",
+      "choices": [
+        "A crossing on a quiet country road",
+        "A crossing marked \"exempt\" or \"abandoned\"",
+        "Any crossing where you can see a long way down the tracks",
+        "A crossing with no gates or signals"
+      ],
+      "answerIndex": 1,
+      "explanation": "A bus need not stop, but must slow down and check carefully, at streetcar crossings, where a police officer or flagger directs traffic, where a traffic signal shows green, and at crossings marked exempt or abandoned.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0031",
+      "topicId": "on-the-road",
+      "prompt": "At a drawbridge with no signal light and no traffic control attendant, where must you stop?",
+      "choices": [
+        "You need not stop at drawbridges",
+        "At least 15 feet before the draw of the bridge",
+        "At least 50 feet before the draw of the bridge",
+        "Right at the edge of the draw"
+      ],
+      "answerIndex": 2,
+      "explanation": "Stop at least 50 feet before the draw of the bridge and look to make sure the draw is completely closed before crossing.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0032",
+      "topicId": "on-the-road",
+      "prompt": "At which drawbridge may a bus cross without stopping, after slowing down and making sure it is safe?",
+      "choices": [
+        "One with no attendant, if no boats are in sight",
+        "Any drawbridge in daylight",
+        "One with a traffic light showing green, or an attendant who controls traffic when the bridge opens",
+        "Any drawbridge shorter than 50 feet"
+      ],
+      "answerIndex": 2,
+      "explanation": "You do not need to stop, but must slow down and make sure it is safe, when a traffic light shows green or the bridge has an attendant or traffic officer who controls traffic whenever it opens.",
+      "source": "CDL Manual section 4.3"
+    },
+    {
+      "id": "pt-0033",
+      "topicId": "after-trip-prohibited",
+      "prompt": "If you drive for an interstate carrier, what must you complete at the end of each shift?",
+      "choices": [
+        "A fuel receipt for each tank filled",
+        "Nothing, if the bus is not damaged",
+        "A passenger head count report listing every stop on the route",
+        "A written inspection report for each bus driven"
+      ],
+      "answerIndex": 3,
+      "explanation": "Inspect your bus at the end of each shift. If you work for an interstate carrier, you must complete a written inspection report for each bus you drove.",
+      "source": "CDL Manual section 4.4"
+    },
+    {
+      "id": "pt-0034",
+      "topicId": "after-trip-prohibited",
+      "prompt": "You find no defects during your after-trip inspection. What should your written report say?",
+      "choices": [
+        "Nothing; leave the report blank and hand it in",
+        "Only the mileage",
+        "Only the fuel level",
+        "That there are no defects"
+      ],
+      "answerIndex": 3,
+      "explanation": "The report must list any defect that would affect safety or cause a breakdown. If there are no defects, the report should say so.",
+      "source": "CDL Manual section 4.4"
+    },
+    {
+      "id": "pt-0035",
+      "topicId": "after-trip-prohibited",
+      "prompt": "Why should you report rider damage to seats, handholds, emergency exits or windows at the end of your shift?",
+      "choices": [
+        "So the bus can be taken out of service permanently and replaced",
+        "So the riders can be charged for it",
+        "So mechanics can repair it before the bus goes out again",
+        "It does not need to be reported"
+      ],
+      "answerIndex": 2,
+      "explanation": "Riders sometimes damage safety-related parts. Reporting the damage at the end of your shift lets mechanics repair it before the bus is used again.",
+      "source": "CDL Manual section 4.4"
+    },
+    {
+      "id": "pt-0036",
+      "topicId": "after-trip-prohibited",
+      "prompt": "What should mass transit drivers also check after a trip?",
+      "choices": [
+        "The tire tread only",
+        "That every seat has a seat belt",
+        "That the passenger signaling devices and brake-door interlocks work properly",
+        "The radio and the air conditioning"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mass transit drivers should also make sure the passenger signaling devices and brake-door interlocks work properly.",
+      "source": "CDL Manual section 4.4"
+    },
+    {
+      "id": "pt-0037",
+      "topicId": "after-trip-prohibited",
+      "prompt": "What is the rule about fueling a bus with riders on board?",
+      "choices": [
+        "Avoid it unless absolutely necessary, and never refuel in a closed building with riders on board",
+        "It is allowed only inside a garage",
+        "Riders must stand outside the door while you fuel",
+        "It is fine anywhere, at any time"
+      ],
+      "answerIndex": 0,
+      "explanation": "Avoid fueling the bus with riders on board unless it is absolutely necessary, and never refuel in a closed building with riders on board.",
+      "source": "CDL Manual section 4.5"
+    },
+    {
+      "id": "pt-0038",
+      "topicId": "after-trip-prohibited",
+      "prompt": "Your bus has broken down with riders aboard. May you have it towed or pushed with them on board?",
+      "choices": [
+        "Only if getting off would be unsafe, and then only to the nearest safe place to let them off",
+        "Yes, if the riders agree",
+        "Yes, to the nearest garage",
+        "Yes, at any time"
+      ],
+      "answerIndex": 0,
+      "explanation": "Do not tow or push a disabled bus with riders aboard unless getting off would be unsafe. Then only tow or push it to the nearest safe spot to discharge the passengers.",
+      "source": "CDL Manual section 4.5"
+    },
+    {
+      "id": "pt-0039",
+      "topicId": "after-trip-prohibited",
+      "prompt": "Should you hold conversations with riders while you are driving?",
+      "choices": [
+        "Yes, it keeps you alert",
+        "No, do not talk with riders or do anything else distracting while driving",
+        "Yes, if they sit behind the standee line",
+        "Yes, as long as you keep looking at them in the inside mirror while you talk"
+      ],
+      "answerIndex": 1,
+      "explanation": "Do not talk with riders or engage in any other distracting activity while you are driving.",
+      "source": "CDL Manual section 4.5"
+    },
+    {
+      "id": "pt-0040",
+      "topicId": "interlocks",
+      "prompt": "What does a brake and accelerator interlock on an urban transit bus do?",
+      "choices": [
+        "It stops the engine when a rider stands forward of the standee line",
+        "It locks the doors while the bus is moving",
+        "It applies the brakes and holds the throttle at idle when the rear door is open",
+        "It sounds a buzzer when the bus is speeding"
+      ],
+      "answerIndex": 2,
+      "explanation": "Urban mass transit coaches may have a brake and accelerator interlock, which applies the brakes and holds the throttle in the idle position when the rear door is open.",
+      "source": "CDL Manual section 4.6"
+    },
+    {
+      "id": "pt-0041",
+      "topicId": "interlocks",
+      "prompt": "When does the brake-door interlock release?",
+      "choices": [
+        "After 30 seconds",
+        "When you close the rear door",
+        "When you set the parking brake",
+        "When you press the accelerator hard"
+      ],
+      "answerIndex": 1,
+      "explanation": "The interlock releases when you close the rear door.",
+      "source": "CDL Manual section 4.6"
+    },
+    {
+      "id": "pt-0042",
+      "topicId": "interlocks",
+      "prompt": "May you use the brake-door interlock in place of the parking brake?",
+      "choices": [
+        "Yes, it does the same job",
+        "No, do not use it instead of the parking brake",
+        "Yes, but only for short stops of a few minutes at a time",
+        "Yes, if the engine is off"
+      ],
+      "answerIndex": 1,
+      "explanation": "The interlock is a safety feature, not a parking brake. Do not use it in place of the parking brake.",
+      "source": "CDL Manual section 4.6"
+    }
+  ]
+}

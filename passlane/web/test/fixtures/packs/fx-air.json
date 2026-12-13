@@ -1,0 +1,106 @@
+{
+  "packId": "fx-air",
+  "exam": "cdl",
+  "title": "Air Brakes",
+  "description": "Fixture paid pack one.",
+  "version": 1,
+  "free": false,
+  "passMark": 0.8,
+  "examQuestionCount": 25,
+  "topics": [
+    {
+      "id": "fx-air-parts",
+      "title": "Air brake parts"
+    },
+    {
+      "id": "fx-air-check",
+      "title": "Air brake checks"
+    }
+  ],
+  "questions": [
+    {
+      "id": "fx-a-1",
+      "topicId": "fx-air-parts",
+      "prompt": "SAMPLEAIR one",
+      "choices": [
+        "SAMPLEAIR one choice A",
+        "SAMPLEAIR one choice B",
+        "SAMPLEAIR one choice C",
+        "SAMPLEAIR one choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-a-1.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-a-3",
+      "topicId": "fx-air-check",
+      "prompt": "SAMPLEAIR three",
+      "choices": [
+        "SAMPLEAIR three choice A",
+        "SAMPLEAIR three choice B",
+        "SAMPLEAIR three choice C",
+        "SAMPLEAIR three choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-a-3.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-a-4",
+      "topicId": "fx-air-parts",
+      "prompt": "SAMPLEAIR four topup",
+      "choices": [
+        "SAMPLEAIR four topup choice A",
+        "SAMPLEAIR four topup choice B",
+        "SAMPLEAIR four topup choice C",
+        "SAMPLEAIR four topup choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-a-4.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-a-2",
+      "topicId": "fx-air-parts",
+      "prompt": "PAIDSECRET air two",
+      "choices": [
+        "PAIDSECRET air two choice A",
+        "PAIDSECRET air two choice B",
+        "PAIDSECRET air two choice C",
+        "PAIDSECRET air two choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-a-2.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-a-5",
+      "topicId": "fx-air-check",
+      "prompt": "PAIDSECRET air five",
+      "choices": [
+        "PAIDSECRET air five choice A",
+        "PAIDSECRET air five choice B",
+        "PAIDSECRET air five choice C",
+        "PAIDSECRET air five choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-a-5.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-a-6",
+      "topicId": "fx-air-check",
+      "prompt": "PAIDSECRET air six",
+      "choices": [
+        "PAIDSECRET air six choice A",
+        "PAIDSECRET air six choice B",
+        "PAIDSECRET air six choice C",
+        "PAIDSECRET air six choice D"
+      ],
+      "answerIndex": 0,
+      "explanation": "Explanation for fx-a-6.",
+      "source": "CDL Manual section 1.1"
+    }
+  ]
+}

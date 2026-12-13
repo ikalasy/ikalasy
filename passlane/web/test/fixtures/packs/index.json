@@ -1,0 +1,23 @@
+[
+  {
+    "packId": "fx-air",
+    "title": "Air Brakes",
+    "description": "Fixture paid pack one.",
+    "free": false,
+    "questionCount": 6
+  },
+  {
+    "packId": "fx-general",
+    "title": "General Knowledge",
+    "description": "Fixture free pack.",
+    "free": true,
+    "questionCount": 4
+  },
+  {
+    "packId": "fx-tank",
+    "title": "Tanker Vehicles",
+    "description": "Fixture paid pack two.",
+    "free": false,
+    "questionCount": 5
+  }
+]

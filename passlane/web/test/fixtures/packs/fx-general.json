@@ -1,0 +1,77 @@
+{
+  "packId": "fx-general",
+  "exam": "cdl",
+  "title": "General Knowledge",
+  "description": "Fixture free pack.",
+  "version": 1,
+  "free": true,
+  "passMark": 0.8,
+  "examQuestionCount": 4,
+  "topics": [
+    {
+      "id": "fx-inspection",
+      "title": "Vehicle inspection"
+    },
+    {
+      "id": "fx-night-driving",
+      "title": "Night, weather and mountain driving"
+    }
+  ],
+  "questions": [
+    {
+      "id": "fx-g-1",
+      "topicId": "fx-inspection",
+      "prompt": "FREEQ one: what do you check first?",
+      "choices": [
+        "FREEQ one: what do you check first? choice A",
+        "FREEQ one: what do you check first? choice B",
+        "FREEQ one: what do you check first? choice C",
+        "FREEQ one: what do you check first? choice D"
+      ],
+      "answerIndex": 1,
+      "explanation": "Explanation for fx-g-1.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-g-2",
+      "topicId": "fx-inspection",
+      "prompt": "FREEQ two: is 5 < 6 & \"quoted\" text <b>escaped</b>?",
+      "choices": [
+        "Yes",
+        "No",
+        "Maybe"
+      ],
+      "answerIndex": 0,
+      "explanation": "Escaping works & matters.",
+      "source": "CDL Manual section 2.1"
+    },
+    {
+      "id": "fx-g-3",
+      "topicId": "fx-night-driving",
+      "prompt": "FREEQ three: when should you dim your lights?",
+      "choices": [
+        "FREEQ three: when should you dim your lights? choice A",
+        "FREEQ three: when should you dim your lights? choice B",
+        "FREEQ three: when should you dim your lights? choice C",
+        "FREEQ three: when should you dim your lights? choice D"
+      ],
+      "answerIndex": 2,
+      "explanation": "Explanation for fx-g-3.",
+      "source": "CDL Manual section 1.1"
+    },
+    {
+      "id": "fx-g-4",
+      "topicId": "fx-night-driving",
+      "prompt": "FREEQ four: what about fog?",
+      "choices": [
+        "FREEQ four: what about fog? choice A",
+        "FREEQ four: what about fog? choice B",
+        "FREEQ four: what about fog? choice C",
+        "FREEQ four: what about fog? choice D"
+      ],
+      "answerIndex": 3,
+      "explanation": "Explanation for fx-g-4.",
+      "source": "CDL Manual section 1.1"
+    }
+  ]
+}

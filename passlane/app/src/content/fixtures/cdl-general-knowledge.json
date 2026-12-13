@@ -1,0 +1,407 @@
+{
+  "packId": "cdl-general-knowledge",
+  "exam": "cdl",
+  "title": "General Knowledge",
+  "description": "Fixture pack: core CDL knowledge every driver needs, from inspection to emergencies.",
+  "version": 1,
+  "free": true,
+  "passMark": 0.8,
+  "examQuestionCount": 10,
+  "topics": [
+    {
+      "id": "vehicle-inspection",
+      "title": "Vehicle inspection"
+    },
+    {
+      "id": "seeing-communicating",
+      "title": "Seeing and communicating"
+    },
+    {
+      "id": "speed-space",
+      "title": "Speed and space management"
+    },
+    {
+      "id": "emergencies",
+      "title": "Emergencies and fires"
+    },
+    {
+      "id": "driving-conditions",
+      "title": "Night, heat, mountains and rail crossings"
+    }
+  ],
+  "questions": [
+    {
+      "id": "gkfx-0001",
+      "topicId": "vehicle-inspection",
+      "prompt": "What is the minimum tread depth for the front (steering axle) tires?",
+      "choices": [
+        "2/32 inch in every major groove",
+        "1/32 inch in every major groove",
+        "4/32 inch in every major groove",
+        "6/32 inch in every major groove"
+      ],
+      "answerIndex": 2,
+      "explanation": "Steering axle tires need at least 4/32 inch of tread in every major groove. Other tires need at least 2/32 inch.",
+      "source": "CDL Manual section 2.1"
+    },
+    {
+      "id": "gkfx-0002",
+      "topicId": "vehicle-inspection",
+      "prompt": "What is the minimum tread depth for tires that are not on the steering axle?",
+      "choices": [
+        "2/32 inch",
+        "4/32 inch",
+        "1/32 inch",
+        "8/32 inch"
+      ],
+      "answerIndex": 0,
+      "explanation": "Tires other than the front steering tires need at least 2/32 inch of tread depth in every major groove.",
+      "source": "CDL Manual section 2.1"
+    },
+    {
+      "id": "gkfx-0003",
+      "topicId": "vehicle-inspection",
+      "prompt": "During an inspection you notice rust trails around the lug nuts of a wheel. What could this mean?",
+      "choices": [
+        "The wheel was recently balanced",
+        "The tire is underinflated",
+        "Nothing, rust trails are normal on steel wheels",
+        "The lug nuts may be loose"
+      ],
+      "answerIndex": 3,
+      "explanation": "Rust around wheel nuts can mean the nuts are loose. Check them and have them tightened before driving.",
+      "source": "CDL Manual section 2.1"
+    },
+    {
+      "id": "gkfx-0004",
+      "topicId": "vehicle-inspection",
+      "prompt": "How much free play in the steering wheel makes a vehicle hard to steer and should be reported?",
+      "choices": [
+        "Any play at all",
+        "More than about 10 degrees (about 2 inches at the rim of a 20-inch wheel)",
+        "More than about 45 degrees"
+      ],
+      "answerIndex": 1,
+      "explanation": "Steering wheel play of more than 10 degrees, roughly 2 inches at the rim of a 20-inch wheel, can make it hard to steer.",
+      "source": "CDL Manual section 2.1"
+    },
+    {
+      "id": "gkfx-0005",
+      "topicId": "vehicle-inspection",
+      "prompt": "To test hydraulic brakes for leaks, you pump the pedal three times, then hold firm pressure for five seconds. What should happen?",
+      "choices": [
+        "The pedal should slowly sink to the floor",
+        "The pedal should not move",
+        "The brake warning light should come on",
+        "The engine speed should rise"
+      ],
+      "answerIndex": 1,
+      "explanation": "If the pedal moves while you hold steady pressure, there may be a leak or other problem that must be fixed before driving.",
+      "source": "CDL Manual section 2.1"
+    },
+    {
+      "id": "gkfx-0006",
+      "topicId": "vehicle-inspection",
+      "prompt": "Why should you not remove the radiator cap when the engine is hot?",
+      "choices": [
+        "Scalding coolant can spray out under pressure",
+        "It voids the engine warranty",
+        "It resets the temperature gauge"
+      ],
+      "answerIndex": 0,
+      "explanation": "A hot cooling system is under pressure. Opening it can spray scalding fluid, steam or coolant and cause serious burns.",
+      "source": "CDL Manual section 2.1"
+    },
+    {
+      "id": "gkfx-0007",
+      "topicId": "seeing-communicating",
+      "prompt": "How far ahead should you look while driving?",
+      "choices": [
+        "12 to 15 seconds ahead",
+        "3 to 5 seconds ahead",
+        "Only as far as the vehicle in front of you",
+        "30 to 40 seconds ahead"
+      ],
+      "answerIndex": 0,
+      "explanation": "Looking 12 to 15 seconds ahead gives you time to spot hazards and change speed or lanes early. At highway speed that is about a quarter of a mile.",
+      "source": "CDL Manual section 2.4"
+    },
+    {
+      "id": "gkfx-0008",
+      "topicId": "seeing-communicating",
+      "prompt": "At highway speed, about how much distance does a 12 to 15 second look-ahead cover?",
+      "choices": [
+        "About one car length",
+        "About 100 feet",
+        "About a quarter of a mile",
+        "About two miles"
+      ],
+      "answerIndex": 2,
+      "explanation": "At lower speeds 12 to 15 seconds is about one block; at highway speeds it is about a quarter of a mile.",
+      "source": "CDL Manual section 2.4"
+    },
+    {
+      "id": "gkfx-0009",
+      "topicId": "seeing-communicating",
+      "prompt": "After stopping on the shoulder of a road for an emergency, within how many minutes should you put out your warning devices?",
+      "choices": [
+        "30 minutes",
+        "1 hour",
+        "10 minutes",
+        "Only if a police officer asks"
+      ],
+      "answerIndex": 2,
+      "explanation": "Turn on your hazard flashers right away and place your reflective warning triangles within 10 minutes of stopping.",
+      "source": "CDL Manual section 2.5"
+    },
+    {
+      "id": "gkfx-0010",
+      "topicId": "seeing-communicating",
+      "prompt": "You stop on a two-lane road carrying traffic in both directions. Where do you place the three warning triangles?",
+      "choices": [
+        "One within 10 feet of the vehicle on the traffic side, one about 100 feet behind, and one about 100 feet ahead",
+        "All three directly behind the vehicle, 10 feet apart",
+        "One beside each mirror and one on the roof",
+        "One about 500 feet ahead and two on the shoulder beside the vehicle"
+      ],
+      "answerIndex": 0,
+      "explanation": "On a two-lane, two-way road, place one triangle within 10 feet of the front or rear corner on the traffic side, one about 100 feet behind and one about 100 feet ahead.",
+      "source": "CDL Manual section 2.5"
+    },
+    {
+      "id": "gkfx-0011",
+      "topicId": "seeing-communicating",
+      "prompt": "If a hill or curve keeps drivers behind you from seeing your stopped vehicle, how far back may you move the rear warning triangle?",
+      "choices": [
+        "Up to 500 feet",
+        "Up to 50 feet",
+        "Up to one mile"
+      ],
+      "answerIndex": 0,
+      "explanation": "When a hill, curve or other obstruction blocks the view, move the rear triangle back as far as needed, up to 500 feet, to give drivers warning.",
+      "source": "CDL Manual section 2.5"
+    },
+    {
+      "id": "gkfx-0012",
+      "topicId": "speed-space",
+      "prompt": "You drive a 40-foot vehicle at less than 40 mph. What is the minimum following distance you should keep?",
+      "choices": [
+        "2 seconds",
+        "4 seconds",
+        "1 second",
+        "10 seconds"
+      ],
+      "answerIndex": 1,
+      "explanation": "Keep at least one second for every 10 feet of vehicle length below 40 mph, so a 40-foot vehicle needs 4 seconds.",
+      "source": "CDL Manual section 2.7"
+    },
+    {
+      "id": "gkfx-0013",
+      "topicId": "speed-space",
+      "prompt": "The same 40-foot vehicle is now traveling above 40 mph. What following distance should you keep?",
+      "choices": [
+        "4 seconds",
+        "5 seconds",
+        "3 seconds",
+        "8 seconds"
+      ],
+      "answerIndex": 1,
+      "explanation": "Above 40 mph, add one second to the one-second-per-10-feet rule, so a 40-foot vehicle needs 5 seconds.",
+      "source": "CDL Manual section 2.7"
+    },
+    {
+      "id": "gkfx-0014",
+      "topicId": "speed-space",
+      "prompt": "Total stopping distance is made up of which three parts?",
+      "choices": [
+        "Reaction distance, coasting distance and gear distance",
+        "Braking distance, skid distance and lane distance",
+        "Following distance, mirror distance and braking distance",
+        "Perception distance, reaction distance and braking distance"
+      ],
+      "answerIndex": 3,
+      "explanation": "Total stopping distance is the distance traveled while you perceive the hazard, while you react, and while the brakes bring the vehicle to a stop.",
+      "source": "CDL Manual section 2.6"
+    },
+    {
+      "id": "gkfx-0015",
+      "topicId": "speed-space",
+      "prompt": "If you double your speed, about how much longer is your braking distance?",
+      "choices": [
+        "About four times longer",
+        "About the same",
+        "About twice as long",
+        "About ten times longer"
+      ],
+      "answerIndex": 0,
+      "explanation": "Braking distance grows with the square of speed, so doubling speed makes it about four times longer.",
+      "source": "CDL Manual section 2.6"
+    },
+    {
+      "id": "gkfx-0016",
+      "topicId": "speed-space",
+      "prompt": "Why does an empty truck usually need a longer distance to stop than a loaded one?",
+      "choices": [
+        "Empty trucks have weaker brakes by design",
+        "Its engine produces less braking power",
+        "It has less traction, so the brakes can lock and the wheels can skid more easily",
+        "It has more wind resistance"
+      ],
+      "answerIndex": 2,
+      "explanation": "An empty vehicle presses less weight on its tires, so it has less traction. Stiff suspension and strong brakes can then cause wheel lockup and skids.",
+      "source": "CDL Manual section 2.6"
+    },
+    {
+      "id": "gkfx-0017",
+      "topicId": "speed-space",
+      "prompt": "Hydroplaning on a wet road can happen at speeds as low as:",
+      "choices": [
+        "55 mph",
+        "70 mph",
+        "30 mph",
+        "5 mph"
+      ],
+      "answerIndex": 2,
+      "explanation": "With enough water on the road, tires can lose contact with the surface at speeds as low as 30 mph, especially with low tire pressure or worn tread.",
+      "source": "CDL Manual section 2.6"
+    },
+    {
+      "id": "gkfx-0018",
+      "topicId": "emergencies",
+      "prompt": "A vehicle pulls out in front of you and there is no room to stop. Why is steering around it often the better choice?",
+      "choices": [
+        "You can usually turn to miss an obstacle more quickly than you can stop",
+        "Steering never causes a rollover",
+        "Braking is not allowed in an emergency",
+        "Steering uses less fuel"
+      ],
+      "answerIndex": 0,
+      "explanation": "Top-heavy vehicles and those with trailers may not stop in time, but you can often steer around the hazard faster. Keep both hands on the wheel.",
+      "source": "CDL Manual section 2.17"
+    },
+    {
+      "id": "gkfx-0019",
+      "topicId": "emergencies",
+      "prompt": "If you must leave the road to avoid a crash, how should you brake?",
+      "choices": [
+        "Brake as hard as possible right away",
+        "Pull the parking brake immediately",
+        "Shift to neutral and coast to a stop",
+        "Avoid braking until speed drops to about 20 mph, then brake very gently"
+      ],
+      "answerIndex": 3,
+      "explanation": "Braking hard on a soft shoulder can cause a skid. Keep one set of wheels on the pavement if you can and brake gently once you have slowed to about 20 mph.",
+      "source": "CDL Manual section 2.17"
+    },
+    {
+      "id": "gkfx-0020",
+      "topicId": "emergencies",
+      "prompt": "What should you do first when a tire fails at speed?",
+      "choices": [
+        "Brake hard right away",
+        "Hold the steering wheel firmly and stay off the brake until the vehicle has slowed",
+        "Steer sharply toward the shoulder",
+        "Shift into a lower gear immediately"
+      ],
+      "answerIndex": 1,
+      "explanation": "Braking during a tire failure can cause loss of control. Grip the wheel, let the vehicle slow, then brake gently and pull off the road.",
+      "source": "CDL Manual section 2.17"
+    },
+    {
+      "id": "gkfx-0021",
+      "topicId": "emergencies",
+      "prompt": "Your vehicle has ABS and the ABS stops working. What braking ability do you still have?",
+      "choices": [
+        "No braking at all",
+        "Normal braking, the same as a vehicle without ABS",
+        "Only the parking brake"
+      ],
+      "answerIndex": 1,
+      "explanation": "ABS is an addition to the normal brakes. If it fails you still have normal brakes, but have the ABS serviced soon.",
+      "source": "CDL Manual section 2.18"
+    },
+    {
+      "id": "gkfx-0022",
+      "topicId": "emergencies",
+      "prompt": "When using a fire extinguisher on a vehicle fire, where should you stand?",
+      "choices": [
+        "Downwind, so the smoke blows away from the fire",
+        "Directly over the fire",
+        "Inside the cab with the door open",
+        "Upwind, with your back to the wind"
+      ],
+      "answerIndex": 3,
+      "explanation": "Stand upwind so the extinguishing agent reaches the fire and the flames and smoke blow away from you. Aim at the source or base of the fire.",
+      "source": "CDL Manual section 2.21"
+    },
+    {
+      "id": "gkfx-0023",
+      "topicId": "driving-conditions",
+      "prompt": "At night, when should you dim your high beams for an oncoming vehicle?",
+      "choices": [
+        "When it is within 500 feet",
+        "When it is within 50 feet",
+        "Only if the other driver flashes their lights",
+        "When it is within 2 miles"
+      ],
+      "answerIndex": 0,
+      "explanation": "Dim your lights within 500 feet of an oncoming vehicle and when following another vehicle within 500 feet, so you do not blind other drivers.",
+      "source": "CDL Manual section 2.11"
+    },
+    {
+      "id": "gkfx-0024",
+      "topicId": "driving-conditions",
+      "prompt": "When should you choose the gear for going down a long, steep grade?",
+      "choices": [
+        "Halfway down, once you know how steep it is",
+        "At the bottom of the grade",
+        "Before you start down the grade",
+        "Whenever the brakes begin to fade"
+      ],
+      "answerIndex": 2,
+      "explanation": "Shift into a low gear before starting down. Trying to downshift once speed has built up can leave you unable to get into any gear.",
+      "source": "CDL Manual section 2.16"
+    },
+    {
+      "id": "gkfx-0025",
+      "topicId": "driving-conditions",
+      "prompt": "Your safe speed on a downgrade is 40 mph. Using the proper braking technique, when should you release the brakes?",
+      "choices": [
+        "When speed drops to 20 mph",
+        "Only at the bottom of the grade",
+        "When speed drops to about 35 mph",
+        "When speed rises to 45 mph"
+      ],
+      "answerIndex": 2,
+      "explanation": "Apply the brakes firmly enough to slow to about 5 mph below your safe speed, then release. Repeat when you reach the safe speed again.",
+      "source": "CDL Manual section 2.16"
+    },
+    {
+      "id": "gkfx-0026",
+      "topicId": "driving-conditions",
+      "prompt": "What should you avoid doing while driving across railroad tracks?",
+      "choices": [
+        "Changing gears",
+        "Keeping a steady speed",
+        "Looking both ways"
+      ],
+      "answerIndex": 0,
+      "explanation": "Do not shift gears while crossing tracks. Shift before you start across so you do not stall on the crossing.",
+      "source": "CDL Manual section 2.15"
+    },
+    {
+      "id": "gkfx-0027",
+      "topicId": "driving-conditions",
+      "prompt": "In hot weather, how often should you check your tires during a trip?",
+      "choices": [
+        "Once a week",
+        "Only at the end of the day",
+        "Every 1,000 miles",
+        "Every two hours or every 100 miles"
+      ],
+      "answerIndex": 3,
+      "explanation": "Heat raises tire pressure and temperature. Inspect tires every two hours or 100 miles in hot weather and never let air out of a hot tire.",
+      "source": "CDL Manual section 2.14"
+    }
+  ]
+}
