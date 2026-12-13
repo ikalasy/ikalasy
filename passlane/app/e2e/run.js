@@ -46,6 +46,8 @@ const APP = path.resolve(__dirname, '..');
 const ART = path.join(__dirname, 'artifacts');
 const PROXY_ORIGIN = 'https://proxy.e2e.test';
 const SUPPORT_EMAIL = 'support@getpasslane.app';
+const PRIVACY_URL = 'https://getpasslane.app/privacy';
+const MOCK_APP_USER_ID = 'mock-user'; // MockBillingService (web)
 const PROGRESS_KEY = 'passlane/progress/v1';
 
 // ---------- content (same source as the bundle: src/content/generated.ts) ----------
@@ -204,6 +206,7 @@ async function assertPaywallHonest(page, h, where, needs = null) {
     'Exam simulator: Free No, Full Unlock Yes, Pro Yes',
   ]) assert(await h.label(label).count() === 1, `${where}: comparison row missing: ${label}`);
   assert(await h.isVisible('paywall-unlock') && await h.isVisible('paywall-pro'), `${where}: both the Full Unlock and Pro offers must be shown`);
+  await assertPrivacyLink(h, 'paywall-privacy-policy', where);
   const unlockText = await h.text('paywall-unlock');
   assert(/\$4\.99/.test(unlockText) && /One-time purchase, not a subscription\./.test(unlockText), `${where}: unlock card lacks price/one-time label: ${unlockText}`);
   assert(/All eight CDL packs/.test(unlockText) && /Unlimited full-length practice tests/.test(unlockText) && /exam simulator/i.test(unlockText) && /missed/i.test(unlockText),
@@ -253,6 +256,47 @@ async function assertPaywallHonest(page, h, where, needs = null) {
   assert((await h.vis('paywall-cta').innerText()).includes('Start 7-day free trial'), `${where}: annual CTA wrong`);
   assert((await h.vis('paywall-buy-unlock').innerText()).includes('Buy Full Unlock for $4.99'), `${where}: unlock CTA wrong`);
   ok(`${where}: paywall honest (close at once; Free/Full Unlock/Pro side by side with what each includes; one-time label; annual pre-selected with $3.33/month; body-size disclosures; no timers/discounts/weekly/ads${needs ? `; says ${needs === 'unlock' ? 'Full Unlock is enough' : 'only Pro helps'}` : ''})`);
+}
+
+/** The "Privacy policy" link is present, a named link with a 44x44 px box. */
+async function assertPrivacyLink(h, id, where) {
+  assert(await h.isVisible(id), `${where}: "Privacy policy" link missing (${id})`);
+  const el = h.vis(id);
+  const name = ((await el.getAttribute('aria-label')) || (await el.innerText())).trim();
+  assert(name === 'Privacy policy', `${where}: privacy link accessible name is "${name}"`);
+  assert((await el.getAttribute('role')) === 'link' || (await el.evaluate((n) => n.tagName)) === 'A', `${where}: privacy policy control should be a link`);
+  const box = await el.boundingBox();
+  assert(box && box.width >= 44 && box.height >= 44, `${where}: privacy link smaller than 44x44 (${box && `${Math.round(box.width)}x${Math.round(box.height)}`})`);
+}
+
+/** Pressing the privacy link opens the policy URL in a new tab (stubbed, no network) and leaves the app as it was. */
+async function assertPrivacyLinkOpens(context, page, h, id, screenId, where) {
+  const opened = context.waitForEvent('page', { timeout: 10000 });
+  await h.vis(id).click();
+  const tab = await opened;
+  await tab.waitForLoadState('domcontentloaded').catch(() => undefined);
+  const url = tab.url();
+  await tab.close();
+  assert(url === PRIVACY_URL, `${where}: privacy link opened ${url}, expected ${PRIVACY_URL}`);
+  await page.bringToFront();
+  assert(await h.isVisible(screenId), `${where}: ${screenId} should still be shown after opening the privacy policy`);
+}
+
+/** Settings shows the Support ID (the RevenueCat app user id; mock-user on web) with a working copy button. */
+async function assertSupportId(page, h, where) {
+  assert(await h.isVisible('settings-support-id'), `${where}: Support ID row missing`);
+  const row = await h.text('settings-support-id');
+  assert(row.includes('Support ID') && row.includes(MOCK_APP_USER_ID), `${where}: Support ID row should show ${MOCK_APP_USER_ID}: ${row}`);
+  assert(/quote this ID when you ask about a purchase or request deletion of your data/i.test(await h.text('support-card')), `${where}: Support ID help line missing`);
+  assert(await h.isVisible('settings-support-id-copy'), `${where}: copy button missing`);
+  const box = await h.vis('settings-support-id-copy').boundingBox();
+  assert(box && box.width >= 44 && box.height >= 44, `${where}: copy button smaller than 44x44`);
+  await h.vis('settings-support-id-copy').click();
+  await h.waitVisible('support-id-note', 5000);
+  const note = await h.text('support-id-note');
+  assert(note === 'Support ID copied.', `${where}: copy note: ${note}`);
+  const clip = await page.evaluate(() => navigator.clipboard.readText()).catch((e) => `error: ${e}`);
+  assert(clip === MOCK_APP_USER_ID, `${where}: clipboard holds "${clip}", expected ${MOCK_APP_USER_ID}`);
 }
 
 /** Edits the persisted progress blob in place ('__TODAY__' becomes the browser's local day key), then reloads the app at /. */
@@ -323,6 +367,8 @@ async function mainFlow(browser, base, content) {
   page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`); });
   const h = makeHelpers(page, base, errors, 'main-');
+  // The privacy policy link opens a new tab; answer it locally so the run needs no network.
+  await context.route('https://getpasslane.app/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Privacy policy</title><h1>Privacy policy</h1>' }));
   const wrongIds = new Set();
   let answered = 0;
   let correct = 0;
@@ -386,6 +432,8 @@ async function mainFlow(browser, base, content) {
   await h.expectPath(/^\/paywall\?from=onboarding/);
   await assertPaywallHonest(page, h, 'onboarding paywall', null);
   await h.shot('paywall-onboarding');
+  await assertPrivacyLinkOpens(context, page, h, 'paywall-privacy-policy', 'paywall-screen', 'onboarding paywall');
+  ok(`paywall "Privacy policy" link opens ${PRIVACY_URL} in a new tab; the paywall stays`);
   await h.vis('paywall-close').click();
   await h.waitVisible('today-screen');
   ok('closed paywall -> Today');
@@ -685,6 +733,8 @@ async function mainFlow(browser, base, content) {
   assert(/not credited toward it/.test(await h.text('plan-detail')), 'settings is honest that the unlock price is not credited toward Pro');
   assert(await h.isVisible('privacy-choices'), 'Settings has a "Privacy choices" entry for a tier with ads');
   assert(/not shown in this build/.test(await h.text('privacy-card')), 'privacy card explains there are no ads on web');
+  await assertPrivacyLink(h, 'settings-privacy-policy', 'Settings (Full Unlock)');
+  await assertSupportId(page, h, 'Settings (Full Unlock)');
   await h.shot('settings-unlock');
   await h.vis('settings-upgrade').click();
   await h.expectPath(/^\/paywall\?from=settings/);
@@ -695,7 +745,7 @@ async function mainFlow(browser, base, content) {
   await h.shot('paywall-unlock-owner');
   await h.vis('paywall-close').click();
   await h.waitVisible('settings-screen');
-  ok('Settings: tier "Full Unlock", upgrade path to Pro, privacy choices entry, no credit implied');
+  ok('Settings: tier "Full Unlock", upgrade path to Pro, privacy choices entry, no credit implied, privacy policy link, Support ID mock-user copied');
 
   step('Mock Pro purchase removes the daily cap');
   await h.vis('tab-today').click();
@@ -766,6 +816,10 @@ async function mainFlow(browser, base, content) {
   await h.waitVisible('settings-screen');
   assert((await h.text('plan-name')) === 'PassLane Pro', 'settings shows the Pro tier');
   assert(!(await h.isVisible('settings-upgrade')) && !(await h.isVisible('privacy-card')), 'no upgrade or ad privacy card for Pro on web');
+  await assertPrivacyLink(h, 'settings-privacy-policy', 'Settings (Pro)');
+  assert((await h.text('settings-support-id')).includes(MOCK_APP_USER_ID), 'Settings (Pro) shows the Support ID');
+  await assertPrivacyLinkOpens(context, page, h, 'settings-privacy-policy', 'settings-screen', 'Settings (Pro)');
+  ok(`Settings "Privacy policy" link opens ${PRIVACY_URL}; Support ID shown for Pro`);
   const toggle = page.locator('[data-testid="reminder-toggle"]:visible [role="switch"], [data-testid="reminder-toggle"]:visible input, [data-testid="reminder-toggle"][role="switch"]:visible').first();
   const checkedBefore = await toggle.evaluate((el) => (el.checked !== undefined ? el.checked : el.getAttribute('aria-checked') === 'true'));
   assert(checkedBefore === false, 'reminder must be off by default');
