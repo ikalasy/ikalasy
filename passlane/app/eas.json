@@ -3,11 +3,19 @@
   "build": {
     "preview": {
       "distribution": "internal",
-      "android": { "buildType": "apk" }
+      "android": { "buildType": "apk" },
+      "env": {
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_keTCZLRJUQUSfEqaOjAikwWEHWa"
+      }
     },
     "production": {
       "android": { "buildType": "app-bundle" },
-      "autoIncrement": false
+      "autoIncrement": false,
+      "env": {
+        "EXPO_PUBLIC_ADMOB_BANNER_ID": "ca-app-pub-6458693514840635/5801720384",
+        "EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID": "ca-app-pub-6458693514840635/6107348852",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_keTCZLRJUQUSfEqaOjAikwWEHWa"
+      }
     }
   }
 }

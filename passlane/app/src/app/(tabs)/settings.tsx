@@ -1,3 +1,4 @@
+import * as Clipboard from 'expo-clipboard';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -9,10 +10,11 @@ import { DAILY_STUDY_CAP, FREE_PRACTICE_TEST_LIMIT, freePracticeTestsLeft } from
 import { tierName } from '../../domain/pricing';
 import { contentSource } from '../../content';
 import { formatTime, normalizeTime } from '../../domain/reminder';
+import { openExternalLink, PRIVACY_LINK_FALLBACK, PRIVACY_POLICY_URL, SUPPORT_ID_HELP, SUPPORT_ID_UNAVAILABLE } from '../../features/links';
 import { paywallHref, PRESET_TIMES, stepTime } from '../../features/study/helpers';
 import { useApp } from '../../state/AppStore';
 import {
-  Button, Card, colors, ConfirmPanel, Icon, InlineNote, OptionRow, Screen, SectionLabel, SignPanel, space, Stepper, Tag, Text, ToggleRow,
+  Button, Card, colors, ConfirmPanel, fonts, Icon, InlineNote, OptionRow, Screen, SectionLabel, SignPanel, space, Stepper, Tag, Text, TextLink, ToggleRow,
 } from '../../ui';
 
 function safeSource(): string {
@@ -30,6 +32,8 @@ export default function SettingsScreen() {
   const [restoring, setRestoring] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [copyNote, setCopyNote] = useState<{ tone: 'go' | 'info'; text: string } | null>(null);
+  const [linkNote, setLinkNote] = useState<string | null>(null);
   if (!ready) return <Screen><View /></Screen>;
 
   const reminder = progress.reminder;
@@ -75,6 +79,22 @@ export default function SettingsScreen() {
     try { await actions.resetAll(); } finally { setResetting(false); }
     setConfirmReset(false);
     router.replace('/');
+  };
+
+  const supportId = billing.appUserId.trim();
+
+  const copySupportId = async () => {
+    setCopyNote(null);
+    let copied = false;
+    try { copied = await Clipboard.setStringAsync(supportId); } catch { copied = false; }
+    setCopyNote(copied
+      ? { tone: 'go', text: 'Support ID copied.' }
+      : { tone: 'info', text: 'The Support ID could not be copied. Select it above and copy it by hand.' });
+  };
+
+  const openPrivacyPolicy = async () => {
+    setLinkNote(null);
+    if (!(await openExternalLink(PRIVACY_POLICY_URL))) setLinkNote(PRIVACY_LINK_FALLBACK);
   };
 
   const timeLabel = formatTime(reminder.hour, reminder.minute);
@@ -197,9 +217,31 @@ export default function SettingsScreen() {
         <Text variant="small" color={colors.muted}>Questions are original and written from the public model CDL manual. Each one lists the manual section it comes from.</Text>
       </Card>
 
+      <Card style={{ gap: space.md }} testID="support-card">
+        <SectionLabel>Support</SectionLabel>
+        <View testID="settings-support-id" accessible accessibilityLabel={`Support ID: ${supportId || SUPPORT_ID_UNAVAILABLE}`} style={{ gap: space.xs }}>
+          <Text variant="label" color={colors.muted}>Support ID</Text>
+          {supportId
+            ? <Text variant="bodyStrong" selectable style={{ fontFamily: fonts.mono }} testID="settings-support-id-value">{supportId}</Text>
+            : <Text color={colors.muted} testID="settings-support-id-value">{SUPPORT_ID_UNAVAILABLE}</Text>}
+        </View>
+        {supportId ? (
+          <Button label="Copy Support ID" variant="secondary" compact testID="settings-support-id-copy" onPress={copySupportId} />
+        ) : null}
+        {copyNote ? <InlineNote tone={copyNote.tone} testID="support-id-note">{copyNote.text}</InlineNote> : null}
+        <Text variant="small" color={colors.muted}>{SUPPORT_ID_HELP}</Text>
+      </Card>
+
       <Card style={{ gap: space.md }}>
         <SectionLabel>Your data</SectionLabel>
         <Text variant="small" color={colors.muted}>Your progress is stored only on this device. There is no account.</Text>
+        <TextLink
+          label="Privacy policy"
+          testID="settings-privacy-policy"
+          accessibilityHint="Opens the PassLane privacy policy in your browser"
+          onPress={openPrivacyPolicy}
+        />
+        {linkNote ? <InlineNote tone="info" testID="settings-privacy-note">{linkNote}</InlineNote> : null}
         {confirmReset ? (
           <ConfirmPanel
             testID="reset-confirm"

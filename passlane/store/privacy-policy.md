@@ -1,8 +1,9 @@
 # PassLane Privacy Policy
 
-**Effective date:** [PLACEHOLDER: effective date, e.g. the v1 release date]
-**Who we are:** PassLane is published by Red Whistle Inc., a Delaware corporation, [PLACEHOLDER: postal address] ("PassLane", "we", "us").
-**Contact:** privacy@getpasslane.app [PLACEHOLDER: confirm this mailbox exists before publishing]
+**Effective date:** [PLACEHOLDER: effective date, e.g. the v1 release date]\
+**Who we are:** PassLane is published by Red Whistle Inc., a Delaware corporation, [PLACEHOLDER: postal address] ("PassLane", "we", "us").\
+**Contact:** privacy@getpasslane.app [PLACEHOLDER: confirm this mailbox exists before publishing]\
+**Published at:** https://getpasslane.app/privacy
 
 This policy explains what information the PassLane Android app (package `com.passlane.app`) uses,
 where it goes and how long it is kept. We have tried to write it in plain language. The short version:
@@ -59,6 +60,9 @@ whether you own Full Unlock or have an active Pro subscription. To do this, Reve
 - basic device and app information, such as the app version, operating system version, device
   locale/country and similar technical details its software kit sends with requests.
 
+The app shows this anonymous app user ID as **Support ID** in its Settings screen, with a button to
+copy it. Quote it when you contact us about a purchase.
+
 RevenueCat processes this on our behalf as a service provider. RevenueCat's privacy policy:
 https://www.revenuecat.com/privacy [PLACEHOLDER: confirm the current URL]
 
@@ -66,8 +70,9 @@ https://www.revenuecat.com/privacy [PLACEHOLDER: confirm the current URL]
 
 If you use the free tier or Full Unlock, the app shows ads: a banner on some screens and, at most,
 one full-screen ad after you finish a practice test or exam. Ads are never shown during a question,
-and there are no rewarded ads. **PassLane Pro has no ads.** [TO CONFIRM with Team A: the app does not
-initialise the ads software or request ads for Pro users once their subscription is known.]
+and there are no rewarded ads. **PassLane Pro has no ads.** The app starts Google's ads software only after it
+knows whether you have PassLane Pro, and never starts it for PassLane Pro users, so no ads are
+requested for them.
 
 Ads are provided by **Google** through the **Google Mobile Ads SDK** (AdMob). When the app requests
 or shows an ad, the Google Mobile Ads SDK collects and sends to Google:
@@ -88,16 +93,17 @@ information is shared with Google for advertising; Google handles it under its o
 - Google Privacy Policy: https://policies.google.com/privacy
 
 We do not receive the identifiers or location data Google's ads software collects, and we do not send
-Google your study progress, answers or purchase details. [TO CONFIRM: whether we will view aggregated
-AdMob reports, which do not identify you.]
+Google your study progress, answers or purchase details. We look only at AdMob's standard revenue
+reporting, which is aggregated and does not identify you, and we do not view AdMob audience reports.
+[TO CONFIRM: that we view no AdMob audience reports beyond AdMob's standard revenue reporting.]
 
 **Consent.** Before the app requests its first ad, it uses Google's consent tool (the User Messaging
 Platform). If you are in the European Economic Area, the United Kingdom or Switzerland, you are asked
 whether you consent to the use of your data for personalised ads and related purposes, and you can
 decline. Where you decline, Google may still show non-personalised ads, which use the data above in a
 limited way (for example to count ads and prevent fraud) but not to personalise ads to you. You can
-change your choice at any time from the app's privacy options [PLACEHOLDER: name the settings entry,
-e.g. Settings > Privacy options, once Team A confirms it]. [TO CONFIRM: whether a consent or opt-out
+change your choice at any time in the app under **Settings > Privacy choices**, which reopens Google's
+consent form when one is available for you. [TO CONFIRM: whether a consent or opt-out
 message is also shown for US state privacy laws; see section 9.]
 
 **Your advertising ID.** You can reset your advertising ID, delete it, or turn off personalised ads
@@ -146,8 +152,8 @@ AI-generated explanations can be wrong. Always check against your state's CDL ma
 ## 6. What we do not do
 
 - No account, no sign-in, no email collection.
-- We do not add analytics software of our own. The only advertising software is Google's, described
-  in section 4.
+- We do not add analytics software of our own: the app contains no analytics SDK. The only
+  advertising software is Google's, described in section 4.
 - We do not sell your study progress, answers or purchase details, and we do not give them to
   advertisers.
 - We do not use your information to make automated decisions about you.
@@ -176,7 +182,7 @@ as encrypted secrets in our hosting account and are never shipped in the app.
 - You can use the free tier without buying anything and without the AI feature.
 - **To stop seeing ads**, subscribe to PassLane Pro. Full Unlock does not remove ads.
 - In the EEA, UK and Switzerland you can withhold or withdraw consent to personalised ads in the
-  app's privacy options (section 4). Anywhere, you can reset or delete your advertising ID or turn off
+  app under Settings > Privacy choices (section 4). Anywhere, you can reset or delete your advertising ID or turn off
   ad personalisation in Android settings.
 - Do not tap "Explain this differently" if you do not want any question data sent to Anthropic.
 - Reminders are off unless you turn them on, and you can turn them off at any time in the app or in
@@ -206,9 +212,9 @@ Because there is no account, we cannot look you up by name or email. Here is how
 - **Data on our server:** usage counters and subscription check results expire on their own within
   about 48 hours. Cached explanations contain no personal information.
 - **Purchase records held by RevenueCat:** email privacy@getpasslane.app [PLACEHOLDER] with your request.
-  To find your records we need your RevenueCat app user ID [PLACEHOLDER: describe where the app shows
-  this ID, e.g. a "Support ID" on the settings screen, once Team A confirms it exists] or, failing
-  that, the Google Play order number of your purchase (it starts with "GPA." and is in your Google
+  To find your records we need your RevenueCat app user ID, shown as **Support ID** in the app's
+  Settings screen (tap its copy button and paste it into your email) or, failing that, the Google
+  Play order number of your purchase (it starts with "GPA." and is in your Google
   Play purchase receipt email). We will ask RevenueCat to delete the customer record and confirm to
   you within 30 days. Google keeps its own records of Play purchases; contact Google for those.
   Deleting the RevenueCat record does not cancel a subscription or remove a purchase from your Google
@@ -217,9 +223,10 @@ Because there is no account, we cannot look you up by name or email. Here is how
 ## 11. Changes to this policy
 
 If we change this policy we will update the effective date above, and for material changes we will
-say so in the app's release notes. [PLACEHOLDER: public URL where this policy is hosted]
+say so in the app's release notes. The current version is always at https://getpasslane.app/privacy
+and is linked from the app's Settings screen (**Privacy policy**).
 
 ## 12. Contact
 
-Questions or requests: privacy@getpasslane.app [PLACEHOLDER: confirm]
+Questions or requests: privacy@getpasslane.app [PLACEHOLDER: confirm]\
 Red Whistle Inc. [PLACEHOLDER: postal address]

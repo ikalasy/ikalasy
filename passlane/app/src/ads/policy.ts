@@ -42,5 +42,8 @@ export function resolveUnitId(envValue: string | undefined | null, testId: strin
   return v.length > 0 ? v : testId;
 }
 
-/** Google's public sample AdMob app id for Android (app.json). Replace it before release; see README. */
+/**
+ * Google's public sample AdMob app id for Android. app.json carries the real PassLane id; a release
+ * build refuses this one (scripts/release-config.js). See README "Release configuration".
+ */
 export const SAMPLE_ANDROID_APP_ID = 'ca-app-pub-3940256099942544~3347511713';

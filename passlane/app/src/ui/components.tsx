@@ -183,6 +183,29 @@ export function NavRow(props: {
   );
 }
 
+/**
+ * An underlined text link that opens something outside the app (a web page). Role "link", >= 48dp
+ * tall, with a hint saying where it goes. The caller decides what pressing it does.
+ */
+export function TextLink(props: {
+  label: string; onPress: () => void; testID?: string; accessibilityHint?: string; icon?: IconName; onDark?: boolean;
+}) {
+  const fg = props.onDark ? colors.onDark : colors.asphalt;
+  return (
+    <Pressable
+      testID={props.testID}
+      accessibilityRole="link"
+      accessibilityLabel={props.label}
+      accessibilityHint={props.accessibilityHint}
+      onPress={props.onPress}
+      style={({ pressed }) => [styles.textLink, pressed && { opacity: 0.7 }]}
+    >
+      {props.icon ? <Icon name={props.icon} size={18} color={fg} /> : null}
+      <Text variant="bodyStrong" color={fg} style={{ textDecorationLine: 'underline' }}>{props.label}</Text>
+    </Pressable>
+  );
+}
+
 /** Inline confirmation (works on web, where Alert buttons do nothing). */
 export function ConfirmPanel(props: {
   title: string; body: string; confirmLabel: string; cancelLabel?: string;
@@ -286,6 +309,7 @@ const styles = StyleSheet.create({
   laneTrack: { flexDirection: 'row', gap: 4, paddingHorizontal: 6, paddingVertical: 6, borderRadius: radius.sm },
   tag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: radius.sm, borderWidth: 1, alignSelf: 'flex-start' },
   note: { flexDirection: 'row', gap: space.sm, alignItems: 'flex-start', padding: space.md, borderLeftWidth: 4, borderRadius: radius.sm },
+  textLink: { minHeight: TOUCH, minWidth: TOUCH, flexDirection: 'row', alignItems: 'center', gap: space.xs, alignSelf: 'flex-start', paddingVertical: space.xs },
   navRow: {
     minHeight: TOUCH + 8, flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, paddingHorizontal: space.md,
     borderTopWidth: 1, borderTopColor: colors.line,

@@ -54,6 +54,7 @@
     "export:web": "expo export --platform web",
     "e2e": "node e2e/run.js",
     "e2e:proxy": "node scripts/sync-packs.js && EXPO_PUBLIC_PROXY_URL=https://proxy.e2e.test expo export --platform web --clear --output-dir e2e/artifacts/dist-proxy && E2E_ONLY_PROXY=1 E2E_PROXY_DIST=e2e/artifacts/dist-proxy node e2e/run.js",
+    "check:release": "PASSLANE_RELEASE=1 node scripts/release-config.js",
     "build:aab": "node scripts/sync-packs.js && npx eas-cli@latest build --platform android --profile production"
   },
   "private": true,

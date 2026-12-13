@@ -2,9 +2,12 @@
 import { readFile, writeFile, mkdir, rm, copyFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { renderPolicy } from './policy.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = join(HERE, '..', 'assets');
+/** The privacy policy published at /privacy/ (store/privacy-policy.md is the single source). */
+export const DEFAULT_POLICY_PATH = join(HERE, '..', '..', 'store', 'privacy-policy.md');
 
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.passlane.app';
 export const DEFAULT_BASE_URL = 'https://getpasslane.app';
@@ -187,6 +190,7 @@ ${page.body}
     <nav aria-label="Footer"><ul class="footer-links">
       <li><a href="/">Home</a></li>
       ${site.packs.map((p) => `<li><a href="/packs/${p.packId}/">${esc(p.title)}</a></li>`).join('\n      ')}
+      <li><a href="/privacy/">Privacy policy</a></li>
     </ul></nav>
     <p class="disclaimer">${esc(DISCLAIMER)}</p>
     <p class="small">PassLane is for adults preparing for a commercial driver's licence knowledge test. Google Play is a trademark of Google LLC.</p>
@@ -530,6 +534,30 @@ ${sampleBlock}
   return { path, file: `packs/${pack.packId}/index.html`, type: 'pack', title, description, crumbs, body };
 }
 
+function privacyPage(policy) {
+  const path = '/privacy/';
+  return {
+    path,
+    file: 'privacy/index.html',
+    type: 'privacy',
+    title: 'Privacy Policy | PassLane',
+    description: 'How the PassLane CDL practice app handles your information: what stays on your phone, ads, purchases and the optional AI explanations.',
+    crumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Privacy policy', path },
+    ],
+    body: `
+<article class="policy">
+${policy.html}
+</article>`,
+  };
+}
+
+/** Human-readable list of unresolved editorial notes, one per line. */
+export function formatNotes(notes) {
+  return notes.map((n) => `  line ${n.line} [${n.kind === 'marker' ? 'shown as "to be added"' : 'hidden'}] ${n.text}`).join('\n');
+}
+
 function notFoundPage() {
   return {
     path: null,
@@ -550,12 +578,23 @@ function notFoundPage() {
 
 // ---------- build ----------
 
-export async function build({ packsDir, outDir, baseUrl = DEFAULT_BASE_URL } = {}) {
+export async function build({ packsDir, outDir, baseUrl = DEFAULT_BASE_URL, policyPath = DEFAULT_POLICY_PATH, strict = false } = {}) {
   baseUrl = String(baseUrl).replace(/\/+$/, '');
   const packs = await loadPacks(packsDir);
   const site = { packs, baseUrl, practice: planPractice(packs) };
+  const policy = renderPolicy(await readFile(policyPath, 'utf8'));
+  if (!policy.title) throw new Error(`${policyPath}: the privacy policy needs a "# " title`);
+  if (strict && policy.notes.length) {
+    throw new Error(`--strict: ${policy.notes.length} unresolved editorial note(s) in ${policyPath}:\n${formatNotes(policy.notes)}`);
+  }
 
-  const pages = [landingPage(site), ...site.practice.map((pp) => practicePage(site, pp)), ...packs.map((p) => packPage(site, p)), notFoundPage()];
+  const pages = [
+    landingPage(site),
+    ...site.practice.map((pp) => practicePage(site, pp)),
+    ...packs.map((p) => packPage(site, p)),
+    privacyPage(policy),
+    notFoundPage(),
+  ];
 
   await rm(outDir, { recursive: true, force: true });
   await mkdir(join(outDir, 'assets'), { recursive: true });
@@ -576,5 +615,9 @@ ${indexed.map((p) => `  <url><loc>${esc(baseUrl + p.path)}</loc></url>`).join('\
   await writeFile(join(outDir, 'sitemap.xml'), sitemap);
   await writeFile(join(outDir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
 
-  return { pages: pages.map(({ path, file, type, title, description }) => ({ path, file, type, title, description })), packs: packs.length };
+  return {
+    pages: pages.map(({ path, file, type, title, description }) => ({ path, file, type, title, description })),
+    packs: packs.length,
+    policyNotes: policy.notes,
+  };
 }

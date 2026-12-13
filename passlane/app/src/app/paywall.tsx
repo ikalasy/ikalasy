@@ -19,7 +19,8 @@ import {
   unlockBenefits, unlockExcludes,
 } from '../domain/pricing';
 import type { PlanId, PlanOffer } from '../domain/types';
-import { Button, Card, colors, radius, Screen, space, Tag, Text, TOUCH } from '../ui';
+import { Button, Card, colors, InlineNote, radius, Screen, space, Tag, Text, TextLink, TOUCH } from '../ui';
+import { openExternalLink, PRIVACY_LINK_FALLBACK, PRIVACY_POLICY_URL } from '../features/links';
 import { FREE_TIER_LINE, initialPlan, offerFor, paywallExit } from '../features/onboarding/quiz';
 import { ChoiceRow, Note } from '../features/onboarding/components';
 
@@ -93,6 +94,7 @@ export default function PaywallScreen() {
   const [busy, setBusy] = useState<'unlock' | 'pro' | 'restore' | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [linkNote, setLinkNote] = useState<string | null>(null);
 
   useEffect(() => {
     actions.markPaywallSeen();
@@ -265,6 +267,17 @@ export default function PaywallScreen() {
       {notice ? <Note alert testID="paywall-notice">{notice}</Note> : null}
 
       {ownsUnlock ? null : <Text testID="paywall-free" color={colors.asphalt}>{FREE_TIER_LINE}</Text>}
+
+      <TextLink
+        label="Privacy policy"
+        testID="paywall-privacy-policy"
+        accessibilityHint="Opens the PassLane privacy policy in your browser"
+        onPress={async () => {
+          setLinkNote(null);
+          if (!(await openExternalLink(PRIVACY_POLICY_URL))) setLinkNote(PRIVACY_LINK_FALLBACK);
+        }}
+      />
+      {linkNote ? <InlineNote tone="info" testID="paywall-privacy-note">{linkNote}</InlineNote> : null}
     </Screen>
   );
 }
