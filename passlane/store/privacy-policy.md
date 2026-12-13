@@ -1,7 +1,7 @@
 # PassLane Privacy Policy
 
 **Effective date:** [PLACEHOLDER: effective date, e.g. the v1 release date]
-**Who we are:** PassLane is published by [PLACEHOLDER: legal name of the publisher], [PLACEHOLDER: postal address] ("PassLane", "we", "us").
+**Who we are:** PassLane is published by Red Whistle Inc., a Delaware corporation, [PLACEHOLDER: postal address] ("PassLane", "we", "us").
 **Contact:** privacy@passlane.app [PLACEHOLDER: confirm this mailbox exists before publishing]
 
 This policy explains what information the PassLane Android app (package `com.passlane.app`) uses,
@@ -222,4 +222,4 @@ say so in the app's release notes. [PLACEHOLDER: public URL where this policy is
 ## 12. Contact
 
 Questions or requests: privacy@passlane.app [PLACEHOLDER: confirm]
-[PLACEHOLDER: legal name of the publisher and postal address]
+Red Whistle Inc. [PLACEHOLDER: postal address]
