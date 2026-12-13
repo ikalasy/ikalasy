@@ -17,8 +17,8 @@ function richState(): ProgressState {
   s = completeOnboarding(s, { licenceClass: 'B', endorsements: ['P', 'S'], testDate: '2027-01-15', dailyGoal: 20 });
   s = applyAnswer(s, 'gk-0001', true, '2026-12-10');
   s = applyAnswer(s, 'gk-0002', false, '2026-12-10');
-  s = completeSession(s, summary({ day: '2026-12-10' }), false);
-  s = completeSession(s, summary({ id: 's2', mode: 'practice', day: '2026-12-12', passed: true, passMark: 0.8, requiredCorrect: 8 }), false);
+  s = completeSession(s, summary({ day: '2026-12-10' }), 'free');
+  s = completeSession(s, summary({ id: 's2', mode: 'practice', day: '2026-12-12', passed: true, passMark: 0.8, requiredCorrect: 8 }), 'free');
   s = setReminder(s, { enabled: true, hour: 8, minute: 15 });
   return markPaywallSeen(s);
 }
@@ -29,7 +29,7 @@ describe('initialProgress', () => {
     expect(s).toEqual({
       schemaVersion: 1, installId: 'abc', onboarded: false, paywallSeen: false, profile: null, cards: {},
       streak: { current: 0, longest: 0, lastActiveDay: null, lastFreezeWeek: null, frozenDays: [] },
-      dayLog: {}, tests: [], freePracticeTestsUsed: 0, reminder: { enabled: false, hour: 19, minute: 0 },
+      dayLog: {}, tests: [], freePracticeTestsUsed: 0, studyCount: null, reminder: { enabled: false, hour: 19, minute: 0 },
     });
   });
 });
@@ -78,6 +78,34 @@ describe('hydrateProgress', () => {
     expect(v.freePracticeTestsUsed).toBe(0);
     expect(v.reminder).toEqual({ enabled: true, hour: 23, minute: 0 });
   });
+  it('hydrates a save from before the three-tier model (no studyCount, one free test used)', () => {
+    // exact shape persisted by the previous release (free tier: 1 practice test, Plus subscription)
+    const old = {
+      schemaVersion: 1, installId: 'old-install', onboarded: true, paywallSeen: true,
+      profile: { licenceClass: 'A', endorsements: ['H'], testDate: '2027-01-15', dailyGoal: 10 },
+      cards: { 'gk-0001': { box: 2, dueDay: T, lastSeenDay: '2026-12-10', seen: 1, correct: 1, lapses: 0, lastCorrect: true } },
+      streak: { current: 2, longest: 4, lastActiveDay: T, lastFreezeWeek: null, frozenDays: [] },
+      dayLog: { [T]: { answered: 60, correct: 50, sessions: 2 } },
+      tests: [{ id: 'p1', mode: 'practice', packId: 'cdl-general-knowledge', day: T, correct: 45, total: 50, passed: true }],
+      freePracticeTestsUsed: 1,
+      reminder: { enabled: true, hour: 7, minute: 0 },
+    };
+    const s = hydrateProgress(JSON.parse(JSON.stringify(old))) as ProgressState;
+    expect(s).not.toBeNull();
+    expect(s.installId).toBe('old-install');
+    expect(s.freePracticeTestsUsed).toBe(1); // carries over: 9 of the new 10 left
+    expect(s.studyCount).toBeNull(); // nothing counted toward today's cap (old dayLog mixed tests in)
+    expect(s.cards['gk-0001'].box).toBe(2);
+    expect(s.tests).toHaveLength(1);
+    expect(s.streak.current).toBe(2);
+    expect(hydrateProgress(JSON.parse(JSON.stringify(s)))).toEqual(s);
+  });
+  it('repairs a malformed study count', () => {
+    expect(hydrateProgress({ schemaVersion: 1, installId: 'id', studyCount: { day: T, answered: 12 } })?.studyCount).toEqual({ day: T, answered: 12 });
+    expect(hydrateProgress({ schemaVersion: 1, installId: 'id', studyCount: { day: T, answered: -3 } })?.studyCount).toEqual({ day: T, answered: 0 });
+    expect(hydrateProgress({ schemaVersion: 1, installId: 'id', studyCount: { day: 'today', answered: 3 } })?.studyCount).toBeNull();
+    expect(hydrateProgress({ schemaVersion: 1, installId: 'id', studyCount: 30 })?.studyCount).toBeNull();
+  });
   it('drops a profile without a valid licence class', () => {
     expect(hydrateProgress({ schemaVersion: 1, installId: 'id', profile: { licenceClass: 'Z' } })?.profile).toBeNull();
   });
@@ -91,6 +119,27 @@ describe('completeOnboarding and markPaywallSeen', () => {
     expect(s.profile).toEqual(profile);
     expect(markPaywallSeen(s).paywallSeen).toBe(true);
     expect(s.paywallSeen).toBe(false);
+  });
+});
+
+describe('applyAnswer and the daily study count', () => {
+  it('counts only study answers toward the cap; the day log counts everything', () => {
+    let s = initialProgress('i');
+    s = applyAnswer(s, 'q1', true, T, { study: true });
+    s = applyAnswer(s, 'q2', false, T, { study: true });
+    s = applyAnswer(s, 'q3', true, T); // practice test / exam answer
+    s = applyAnswer(s, 'q4', true, T, { study: false });
+    expect(s.studyCount).toEqual({ day: T, answered: 2 });
+    expect(s.dayLog[T].answered).toBe(4);
+  });
+  it('rolls the study count over on a new day and never deletes progress', () => {
+    let s = initialProgress('i');
+    for (let i = 0; i < 30; i++) s = applyAnswer(s, `q${i}`, i % 2 === 0, T, { study: true });
+    expect(s.studyCount).toEqual({ day: T, answered: 30 });
+    s = applyAnswer(s, 'q99', true, '2026-12-13', { study: true });
+    expect(s.studyCount).toEqual({ day: '2026-12-13', answered: 1 });
+    expect(Object.keys(s.cards)).toHaveLength(31);
+    expect(s.dayLog[T].answered).toBe(30);
   });
 });
 
@@ -113,18 +162,18 @@ describe('applyAnswer', () => {
 
 describe('completeSession', () => {
   it('updates day log sessions and the streak', () => {
-    const s = completeSession(initialProgress('i'), summary(), false);
+    const s = completeSession(initialProgress('i'), summary(), 'free');
     expect(s.dayLog[T]).toEqual({ answered: 0, correct: 0, sessions: 1 });
     expect(s.streak.current).toBe(1);
     expect(s.streak.lastActiveDay).toBe(T);
-    const next = completeSession(s, summary({ day: '2026-12-13' }), false);
+    const next = completeSession(s, summary({ day: '2026-12-13' }), 'free');
     expect(next.streak.current).toBe(2);
   });
   it('appends a test record for practice and exam only', () => {
-    let s = completeSession(initialProgress('i'), summary({ mode: 'daily' }), true);
+    let s = completeSession(initialProgress('i'), summary({ mode: 'daily' }), 'pro');
     expect(s.tests).toEqual([]);
-    s = completeSession(s, summary({ id: 'p1', mode: 'practice', passed: true }), true);
-    s = completeSession(s, summary({ id: 'e1', mode: 'exam', passed: false, correct: 3 }), true);
+    s = completeSession(s, summary({ id: 'p1', mode: 'practice', passed: true }), 'pro');
+    s = completeSession(s, summary({ id: 'e1', mode: 'exam', passed: false, correct: 3 }), 'pro');
     expect(s.tests).toEqual([
       { id: 'p1', mode: 'practice', packId: 'cdl-general-knowledge', day: T, correct: 8, total: 10, passed: true },
       { id: 'e1', mode: 'exam', packId: 'cdl-general-knowledge', day: T, correct: 3, total: 10, passed: false },
@@ -134,8 +183,8 @@ describe('completeSession', () => {
   it('never counts the free practice test at completion (it is spent when the test starts)', () => {
     const base = initialProgress('i');
     for (const mode of ['practice', 'exam', 'daily', 'review', 'topic'] as const) {
-      expect(completeSession(base, summary({ mode }), false).freePracticeTestsUsed).toBe(0);
-      expect(completeSession(base, summary({ mode }), true).freePracticeTestsUsed).toBe(0);
+      expect(completeSession(base, summary({ mode }), 'free').freePracticeTestsUsed).toBe(0);
+      expect(completeSession(base, summary({ mode }), 'pro').freePracticeTestsUsed).toBe(0);
     }
   });
   it('consumeFreePracticeTest spends one free test without touching anything else', () => {
@@ -145,11 +194,11 @@ describe('completeSession', () => {
     expect({ ...used, freePracticeTestsUsed: 0 }).toEqual(base);
     expect(base.freePracticeTestsUsed).toBe(0);
     // an abandoned test is still spent: nothing but the counter is needed to gate the next one
-    expect(completeSession(used, summary({ mode: 'practice' }), false).freePracticeTestsUsed).toBe(1);
+    expect(completeSession(used, summary({ mode: 'practice' }), 'free').freePracticeTestsUsed).toBe(1);
   });
   it('demo is a no-op', () => {
     const base = initialProgress('i');
-    expect(completeSession(base, summary({ mode: 'demo' }), false)).toBe(base);
+    expect(completeSession(base, summary({ mode: 'demo' }), 'free')).toBe(base);
   });
 });
 

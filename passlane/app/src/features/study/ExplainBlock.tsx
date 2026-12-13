@@ -1,6 +1,6 @@
 /**
- * "Explain this differently" under a revealed answer. Plus only; free users see it as a Plus
- * feature that opens the paywall. Every proxy outcome has calm inline copy; when the proxy is
+ * "Explain this differently" under a revealed answer. Pro only; free and Full Unlock users see it
+ * as a Pro feature that opens the paywall (which says Full Unlock does not include it). Every proxy outcome has calm inline copy; when the proxy is
  * not configured the feature is shown as unavailable instead of failing silently.
  */
 import { router } from 'expo-router';
@@ -15,14 +15,14 @@ function safeConfigured(): boolean {
 }
 
 export function ExplainBlock(props: {
-  questionId: string; chosenIndex: number | null; isPlus: boolean; installId: string; appUserId: string;
+  questionId: string; chosenIndex: number | null; isPro: boolean; installId: string; appUserId: string;
 }) {
   const [state, setState] = useState<{ phase: 'idle' } | { phase: 'loading' } | { phase: 'done'; view: ExplainView }>({ phase: 'idle' });
   const [reportNote, setReportNote] = useState<string | null>(null);
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
 
-  if (!props.isPlus) {
+  if (!props.isPro) {
     return (
       <View style={{ marginTop: space.md, gap: space.sm }}>
         <Button
@@ -31,11 +31,11 @@ export function ExplainBlock(props: {
           icon="lock"
           compact
           testID="ai-explain"
-          accessibilityLabel="Explain this differently. PassLane Plus feature."
+          accessibilityLabel="Explain this differently. PassLane Pro feature."
           accessibilityHint="Opens the upgrade screen"
           onPress={() => router.push(paywallHref('aiExplain'))}
         />
-        <Tag label="Plus feature" icon="lock" tone="lane" />
+        <Tag label="Pro feature" icon="lock" tone="lane" />
       </View>
     );
   }

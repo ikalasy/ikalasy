@@ -9,18 +9,19 @@ import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View, type Scro
 import { useBilling } from '../billing';
 import { getFreePack } from '../content';
 import { canAccess, studyPacks } from '../domain/gating';
+import { countsTowardStudyCap, DAILY_STUDY_CAP, FREE_PRACTICE_TEST_LIMIT, studyAnsweredToday, studyCapLeft } from '../domain/limits';
 import { recommendedPackIds } from '../domain/plan';
 import { createRng } from '../domain/rng';
 import { summarize } from '../domain/scoring';
 import { buildDailySession, buildReviewSession, buildTest, buildTopicSession, examTimeLimitSeconds } from '../domain/session';
-import type { AnswerRecord, Pack, ProgressState, Question } from '../domain/types';
+import type { AnswerRecord, Pack, ProgressState, Question, Tier } from '../domain/types';
 import { ExplainBlock } from '../features/study/ExplainBlock';
 import {
-  clockMilestone, featureForMode, formatClock, modeTitle, paywallHref, parseSessionParams,
+  capStop, clockMilestone, featureForMode, formatClock, gateHref, modeTitle, parseSessionParams,
   revealsAfterEachAnswer, spokenClock, type RunnerMode,
 } from '../features/study/helpers';
 import { useApp } from '../state/AppStore';
-import { Button, colors, ConfirmPanel, Icon, LaneProgress, QuestionCard, Screen, space, Text, TOUCH } from '../ui';
+import { Button, colors, ConfirmPanel, Icon, InlineNote, LaneProgress, QuestionCard, Screen, space, Text, TOUCH } from '../ui';
 
 const REVIEW_SIZE = 20;
 const TOPIC_SIZE = 10;
@@ -32,9 +33,9 @@ type Plan =
 
 function buildPlan(a: {
   mode: RunnerMode; packId: string | null; topicId: string | null;
-  packs: Pack[]; progress: ProgressState; isPlus: boolean; today: string;
+  packs: Pack[]; progress: ProgressState; tier: Tier; today: string;
 }): Plan {
-  const { mode, packs, progress, isPlus } = a;
+  const { mode, packs, progress, tier } = a;
   const freePack = packs.find((p) => p.free) ?? getFreePack();
   const pack = a.packId ? packs.find((p) => p.packId === a.packId) : undefined;
   const rng = createRng(Date.now() % 2147483647);
@@ -43,12 +44,17 @@ function buildPlan(a: {
     return { kind: 'missing', message: 'This pack is not available in this version of the app.' };
   }
   const gatePack = pack ?? freePack;
-  const access = canAccess({ feature: featureForMode(mode), pack: gatePack, isPlus, freePracticeTestsUsed: progress.freePracticeTestsUsed });
-  if (!access.allowed) return { kind: 'redirect', href: paywallHref(featureForMode(mode)) };
+  // The same gate as the tabs, checked again here so a deep link cannot bypass it.
+  const feature = featureForMode(mode);
+  const access = canAccess({
+    feature, pack: gatePack, tier, freePracticeTestsUsed: progress.freePracticeTestsUsed,
+    studyAnsweredToday: studyAnsweredToday(progress.studyCount, a.today),
+  });
+  if (!access.allowed) return { kind: 'redirect', href: gateHref(feature, access.reason ?? 'unlockFeature') };
 
   switch (mode) {
     case 'daily': {
-      const study = studyPacks({ packs, selectedPackIds: recommendedPackIds(progress.profile, packs), isPlus });
+      const study = studyPacks({ packs, selectedPackIds: recommendedPackIds(progress.profile, packs), tier });
       const size = progress.profile?.dailyGoal ?? 10;
       const questions = buildDailySession({ packs: study, cards: progress.cards, today: a.today, size, rng });
       const title = study.length === 1 ? study[0].title : 'Daily session';
@@ -60,7 +66,7 @@ function buildPlan(a: {
       return { kind: 'ok', questions, pack: pack!, title: pack!.title, timeLimit: mode === 'exam' ? examTimeLimitSeconds(questions.length) : null };
     }
     case 'review': {
-      const study = studyPacks({ packs, selectedPackIds: packs.map((p) => p.packId), isPlus });
+      const study = studyPacks({ packs, selectedPackIds: packs.map((p) => p.packId), tier });
       const questions = buildReviewSession({ packs: study, cards: progress.cards, size: REVIEW_SIZE });
       return { kind: 'ok', questions, pack: freePack, title: modeTitle('review'), timeLimit: null };
     }
@@ -97,7 +103,7 @@ function PlannedSession(props: { mode: RunnerMode; packId: string | null; topicI
   const app = useApp();
   const billing = useBilling();
   const [plan] = useState<Plan>(() => buildPlan({
-    ...props, packs: app.packs, progress: app.progress, isPlus: billing.isPlus, today: app.today,
+    ...props, packs: app.packs, progress: app.progress, tier: billing.tier, today: app.today,
   }));
   useEffect(() => {
     if (plan.kind === 'redirect') router.replace(plan.href);
@@ -148,30 +154,37 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
   const scrollRef = useRef<ScrollViewInstance>(null);
 
   const q = questions[index];
-  const isLast = index === questions.length - 1;
+  const study = countsTowardStudyCap(mode);
+  // Live: answerQuestion updates the study count, so this drops to 0 right after the answer that hits the cap.
+  const capLeft = study ? studyCapLeft({ tier: billing.tier, count: app.progress.studyCount, today: app.today }) : null;
+  // The daily study cap was reached on this (revealed) question: the session ends here, cleanly.
+  const { stop: capHit, stopAfter } = capStop({ capLeft, revealed, index, total: questions.length });
+  const isLast = index === questions.length - 1 || capHit;
 
   const record = useCallback((i: number, choice: number | null) => {
     if (choice === null || recorded.current.has(i)) return;
     recorded.current.add(i);
-    // The free tier's single practice test is spent on its first answer, so quitting or
-    // closing the app before the end cannot be used to take it again and again.
-    if (mode === 'practice' && !billing.isPlus && recorded.current.size === 1) app.actions.consumeFreePracticeTest();
-    app.actions.answerQuestion(questions[i].id, choice === questions[i].answerIndex);
-  }, [app.actions, questions, mode, billing.isPlus]);
+    // A free practice test is spent on its first answer, so quitting or closing the app before
+    // the end cannot be used to take it again and again.
+    if (mode === 'practice' && billing.tier === 'free' && recorded.current.size === 1) app.actions.consumeFreePracticeTest();
+    app.actions.answerQuestion(questions[i].id, choice === questions[i].answerIndex, { study: countsTowardStudyCap(mode) });
+  }, [app.actions, questions, mode, billing.tier]);
 
-  const finish = useCallback(() => {
+  /** `upTo` (exclusive) ends the session early with a result for the questions answered so far. */
+  const finish = useCallback((upTo?: number) => {
     if (finished.current) return;
     finished.current = true;
     const picks = chosenRef.current;
-    const answers: AnswerRecord[] = questions.map((qq, i) => ({
+    const asked = upTo === undefined ? questions : questions.slice(0, upTo);
+    const answers: AnswerRecord[] = asked.map((qq, i) => ({
       questionId: qq.id, chosenIndex: picks[i] ?? null, correct: picks[i] === qq.answerIndex,
     }));
     const summary = summarize({
-      id: `${mode}-${Date.now()}`, mode, pack: plan.pack, title: plan.title, day: app.today, questions, answers,
+      id: `${mode}-${Date.now()}`, mode, pack: plan.pack, title: plan.title, day: app.today, questions: asked, answers,
     });
-    app.actions.finishSession(summary, billing.isPlus);
+    app.actions.finishSession(upTo === undefined ? summary : { ...summary, endedByCap: true }, billing.tier);
     router.replace('/result');
-  }, [questions, mode, plan.pack, plan.title, app.today, app.actions, billing.isPlus]);
+  }, [questions, mode, plan.pack, plan.title, app.today, app.actions, billing.tier]);
 
   const setPick = (i: number) => {
     const n = [...chosenRef.current];
@@ -193,6 +206,7 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
 
   const next = () => {
     if (!instant) record(index, chosen[index]);
+    if (capHit) { finish(stopAfter); return; }
     if (isLast) { finish(); return; }
     setIndex((i) => i + 1);
     setRevealed(false);
@@ -281,8 +295,8 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
           <ConfirmPanel
             testID="quit-confirm"
             title="Quit this session?"
-            body={mode === 'practice' && !billing.isPlus && chosen.some((c) => c !== null)
-              ? "This is your one free practice test and it has started, so quitting will not bring it back. Answers you already gave stay in your review schedule; the test will not be scored."
+            body={mode === 'practice' && billing.tier === 'free' && chosen.some((c) => c !== null)
+              ? `This practice test has started, so it counts as one of your ${FREE_PRACTICE_TEST_LIMIT} free practice tests even if you quit now. Answers you already gave stay in your review schedule; the test will not be scored.`
               : "Answers you already gave stay in your review schedule. This session will not be scored or count toward today's streak."}
             cancelLabel="Keep going"
             confirmLabel="Quit session"
@@ -302,13 +316,18 @@ function Runner(props: { mode: RunnerMode; plan: Extract<Plan, { kind: 'ok' }> }
                 key={q.id}
                 questionId={q.id}
                 chosenIndex={chosen[index]}
-                isPlus={billing.isPlus}
+                isPro={billing.isPro}
                 installId={app.progress.installId}
                 appUserId={billing.appUserId}
               />
             ) : undefined}
           />
         )}
+        {capHit && !confirmQuit ? (
+          <InlineNote tone="info" icon="clock" testID="cap-reached-note">
+            {`That was your ${DAILY_STUDY_CAP}th study question today, the daily limit. See your results for what you answered; study questions reset at midnight.`}
+          </InlineNote>
+        ) : null}
         {!instant && !confirmQuit ? (
           <Text variant="small" color={colors.muted}>
             Exam simulator: pick an answer and move on. You can change your pick until you continue. Results and explanations come at the end.

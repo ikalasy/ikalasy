@@ -1,11 +1,14 @@
 import { Redirect, router } from 'expo-router';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { View, type HostInstance } from 'react-native';
+import { AdBanner, useAds } from '../ads';
+import { useBilling } from '../billing';
 import { findQuestion } from '../content';
+import { countsTowardStudyCap, studyCapCopy, studyCapLeft } from '../domain/limits';
 import { viewStreak } from '../domain/streak';
 import type { Pack, SessionMode, SessionSummary } from '../domain/types';
 import { outcomeMessage, ResultCard, shareResult } from '../features/share';
-import { percent, resultVerdict } from '../features/study/helpers';
+import { LIMIT_HREF, paywallHref, percent, resultVerdict } from '../features/study/helpers';
 import { useApp } from '../state/AppStore';
 import {
   Button, Card, colors, Icon, InlineNote, LaneDivider, Screen, SectionLabel, SignPanel, space, Tag, Text,
@@ -30,12 +33,23 @@ function safeFind(id: string) {
 
 export default function ResultScreen() {
   const { lastResult, progress, today, packs, ready } = useApp();
+  const { tier } = useBilling();
   if (!ready || !lastResult) return <Redirect href="/(tabs)" />;
-  return <ResultView summary={lastResult} streak={viewStreak(progress.streak, today).current} packs={packs} />;
+  // The limit notice shows after a study session once today's study questions are used up.
+  const capReached = countsTowardStudyCap(lastResult.mode) && studyCapLeft({ tier, count: progress.studyCount, today }) === 0;
+  const cap = capReached ? studyCapCopy({ tier, count: progress.studyCount, now: new Date() }) : null;
+  return <ResultView summary={lastResult} streak={viewStreak(progress.streak, today).current} packs={packs} cap={cap} />;
 }
 
-function ResultView(props: { summary: SessionSummary; streak: number; packs: Pack[] }) {
-  const { summary: s, streak, packs } = props;
+function ResultView(props: { summary: SessionSummary; streak: number; packs: Pack[]; cap: ReturnType<typeof studyCapCopy> | null }) {
+  const { summary: s, streak, packs, cap } = props;
+  const ads = useAds();
+  // At most one interstitial, after a finished practice test or exam (policy in src/ads/policy.ts).
+  useEffect(() => {
+    ads.maybeShowInterstitial(s);
+    // once per result
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.id]);
   const verdict = resultVerdict(s);
   const cardRef = useRef<HostInstance | null>(null);
   const [sharing, setSharing] = useState(false);
@@ -78,6 +92,22 @@ function ResultView(props: { summary: SessionSummary; streak: number; packs: Pac
         <Text variant="bodyStrong" color={fg} testID="result-headline">{verdict.headline}</Text>
         {verdict.detail ? <Text color={muted} testID="result-detail">{verdict.detail}</Text> : null}
       </SignPanel>
+
+      {cap ? (
+        <Card style={{ gap: space.sm }} testID="cap-notice">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
+            <Icon name="clock" size={18} color={colors.asphalt} />
+            <Text variant="heading" accessibilityRole="header">{cap.title}</Text>
+          </View>
+          {s.endedByCap ? <Text testID="cap-ended">{`This session stopped after ${s.total} ${s.total === 1 ? 'question' : 'questions'} because the daily limit was reached. Your result covers the questions you answered.`}</Text> : null}
+          <Text>{cap.limit}</Text>
+          <Text testID="cap-reset">{cap.reset}</Text>
+          <Text testID="cap-remove">{cap.remove}</Text>
+          <Text color={colors.muted}>{cap.keep}</Text>
+          <Button label="See PassLane Pro" variant="secondary" testID="cap-pro" onPress={() => router.push(paywallHref('dailyCap'))} />
+          <Button label="About the daily limit" variant="ghost" testID="cap-more" onPress={() => router.push(LIMIT_HREF)} />
+        </Card>
+      ) : null}
 
       {s.byTopic.length > 0 ? (
         <Card style={{ gap: space.md }} testID="result-topics">
@@ -133,6 +163,8 @@ function ResultView(props: { summary: SessionSummary; streak: number; packs: Pac
           );
         })}
       </View>
+
+      <AdBanner placement="result" />
     </Screen>
   );
 }

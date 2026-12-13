@@ -285,6 +285,17 @@ export function freeTestLabel(used: number, limit: number): string {
   return `${left} of ${limit} free practice tests left on General Knowledge. A test is used when you answer its first question.`;
 }
 
+/**
+ * Whether a running session stops at the daily study cap. The cap is checked after the answer is
+ * recorded (`capLeft` is the live value), so the question that hits the cap is still answered and
+ * explained; then the next button finishes the session with a result for `stopAfter` questions.
+ * Not a stop when the cap is hit on the last question anyway, or for modes without a cap (null).
+ */
+export function capStop(a: { capLeft: number | null; revealed: boolean; index: number; total: number }): { stop: boolean; stopAfter: number } {
+  const stop = a.capLeft !== null && a.capLeft <= 0 && a.revealed && a.index < a.total - 1;
+  return { stop, stopAfter: a.index + 1 };
+}
+
 /** Today screen line for the daily study cap; null = no cap (Pro). */
 export function studyCapLabel(left: number | null, cap: number): string | null {
   if (left === null) return null;

@@ -2,7 +2,11 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
+import { useAds } from '../../ads';
+import { tierShowsAds } from '../../ads/policy';
 import { useBilling } from '../../billing';
+import { DAILY_STUDY_CAP, FREE_PRACTICE_TEST_LIMIT, freePracticeTestsLeft } from '../../domain/limits';
+import { tierName } from '../../domain/pricing';
 import { contentSource } from '../../content';
 import { formatTime, normalizeTime } from '../../domain/reminder';
 import { paywallHref, PRESET_TIMES, stepTime } from '../../features/study/helpers';
@@ -18,6 +22,8 @@ function safeSource(): string {
 export default function SettingsScreen() {
   const { ready, progress, packs, actions } = useApp();
   const billing = useBilling();
+  const ads = useAds();
+  const [privacyNote, setPrivacyNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [reminderNote, setReminderNote] = useState<{ tone: 'go' | 'stop' | 'info'; text: string } | null>(null);
   const [restoreNote, setRestoreNote] = useState<{ tone: 'go' | 'info'; text: string } | null>(null);
@@ -53,8 +59,10 @@ export default function SettingsScreen() {
     setRestoring(true);
     setRestoreNote(null);
     try {
-      const ok = await billing.restore();
-      setRestoreNote(ok ? { tone: 'go', text: 'PassLane Plus restored.' } : { tone: 'info', text: 'No active PassLane Plus subscription was found for this Google account.' });
+      const restored = await billing.restore();
+      setRestoreNote(restored !== 'free'
+        ? { tone: 'go', text: `${tierName(restored)} restored.` }
+        : { tone: 'info', text: 'No Full Unlock purchase or active PassLane Pro subscription was found for this Google account.' });
     } catch {
       setRestoreNote({ tone: 'info', text: 'Restore is not available right now. Please try again later.' });
     } finally {
@@ -116,35 +124,66 @@ export default function SettingsScreen() {
         {reminderNote ? <InlineNote tone={reminderNote.tone} testID="reminder-note">{reminderNote.text}</InlineNote> : null}
       </Card>
 
-      <SignPanel tone={billing.isPlus ? 'lane' : 'asphalt'} testID="plus-card">
+      <SignPanel tone={billing.isPro ? 'lane' : 'asphalt'} testID="plan-card">
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-          <Text variant="label" color={billing.isPlus ? colors.asphalt : colors.onDarkMuted} style={{ flex: 1 }}>PassLane Plus</Text>
-          {billing.isPlus ? <Tag label="Active" icon="check" tone="dark" /> : <Tag label="Free plan" tone="plain" />}
+          <Text variant="label" color={billing.isPro ? colors.asphalt : colors.onDarkMuted} style={{ flex: 1 }}>Your plan</Text>
+          <Tag label={tierName(billing.tier)} icon={billing.tier === 'free' ? undefined : 'check'} tone={billing.isPro ? 'dark' : 'plain'} />
         </View>
-        <Text variant="title" color={billing.isPlus ? colors.asphalt : colors.onDark}>
-          {billing.isPlus ? 'All packs and features unlocked' : 'You are on the free plan'}
+        <Text variant="title" color={billing.isPro ? colors.asphalt : colors.onDark} testID="plan-name">
+          {billing.tier === 'pro' ? 'PassLane Pro' : billing.tier === 'unlock' ? 'Full Unlock' : 'Free plan'}
         </Text>
-        <Text variant="small" color={billing.isPlus ? colors.asphalt : colors.onDarkMuted}>
-          {billing.isPlus
-            ? 'Thanks for supporting PassLane.'
-            : 'Free includes the General Knowledge daily session and one full practice test. Plus adds every endorsement pack, unlimited practice tests, the exam simulator, missed-question review and alternative explanations.'}
+        <Text variant="small" color={billing.isPro ? colors.asphalt : colors.onDarkMuted} testID="plan-detail">
+          {billing.tier === 'pro'
+            ? 'Every pack, unlimited practice tests, the exam simulator, missed-question review, no daily limit, no ads and AI explanations. Thanks for supporting PassLane.'
+            : billing.tier === 'unlock'
+              ? `Every pack, unlimited practice tests, the exam simulator and missed-question review, yours for good. Study mode is limited to ${DAILY_STUDY_CAP} questions a day and ads are shown. Pro removes both and adds AI explanations; it is a separate subscription and the Full Unlock price is not credited toward it.`
+              : `General Knowledge, ${DAILY_STUDY_CAP} study questions a day and ${FREE_PRACTICE_TEST_LIMIT} practice tests in total (${freePracticeTestsLeft(progress.freePracticeTestsUsed)} left), with ads. Full Unlock (one-time) opens every pack, unlimited tests, the exam simulator and missed review. Pro adds no daily limit, no ads and AI explanations.`}
         </Text>
         <View style={{ gap: space.sm }}>
-          {!billing.isPlus ? <Button label="See PassLane Plus" testID="settings-upgrade" onPress={() => router.push(paywallHref('settings'))} /> : null}
+          {billing.tier === 'free' ? <Button label="See upgrade options" testID="settings-upgrade" onPress={() => router.push(paywallHref('settings'))} /> : null}
+          {billing.tier === 'unlock' ? <Button label="Upgrade to PassLane Pro" testID="settings-upgrade" onPress={() => router.push(paywallHref('settings'))} /> : null}
+          {billing.tier !== 'pro' ? (
+            <Button label="Remove ads with Pro" variant="secondary" onDark testID="settings-remove-ads" onPress={() => router.push(paywallHref('removeAds'))} />
+          ) : null}
           <Button
             label="Restore purchases"
             variant="secondary"
-            onDark={!billing.isPlus}
+            onDark={!billing.isPro}
             loading={restoring}
             testID="settings-restore"
             onPress={restore}
           />
         </View>
         {restoreNote ? <InlineNote tone={restoreNote.tone} testID="restore-note">{restoreNote.text}</InlineNote> : null}
-        <Text variant="small" color={billing.isPlus ? colors.asphalt : colors.onDarkMuted}>
-          Manage or cancel your subscription in Google Play: Play Store, Profile, Payments and subscriptions, Subscriptions.
+        <Text variant="small" color={billing.isPro ? colors.asphalt : colors.onDarkMuted}>
+          {billing.tier === 'unlock'
+            ? 'Full Unlock is a one-time purchase and never renews. Restore purchases brings it back on a new phone.'
+            : 'Manage or cancel a Pro subscription in Google Play: Play Store, Profile, Payments and subscriptions, Subscriptions.'}
         </Text>
       </SignPanel>
+
+      {tierShowsAds(billing.tier) || ads.privacyOptionsRequired ? (
+        <Card style={{ gap: space.md }} testID="privacy-card">
+          <SectionLabel>Ads and privacy</SectionLabel>
+          <Text variant="small" color={colors.muted}>
+            {ads.supported
+              ? 'The free and Full Unlock plans show ads from Google. You can review or change the consent you gave for ads at any time.'
+              : 'Ads are not shown in this build (for example the web preview), so there are no ad privacy choices to make here.'}
+          </Text>
+          <Button
+            label="Privacy choices"
+            variant="secondary"
+            testID="privacy-choices"
+            disabled={!ads.supported}
+            onPress={async () => {
+              setPrivacyNote(null);
+              const shown = await ads.openPrivacyOptions();
+              if (!shown) setPrivacyNote('The privacy choices form is not available right now. Please try again later.');
+            }}
+          />
+          {privacyNote ? <InlineNote tone="info" testID="privacy-note">{privacyNote}</InlineNote> : null}
+        </Card>
+      ) : null}
 
       <Card style={{ gap: space.sm }} testID="content-card">
         <SectionLabel>Question content</SectionLabel>
@@ -165,7 +204,7 @@ export default function SettingsScreen() {
           <ConfirmPanel
             testID="reset-confirm"
             title="Reset all progress?"
-            body="This deletes your answers, streak, test history and study plan on this device and starts onboarding again. Your PassLane Plus subscription is not affected. This cannot be undone."
+            body="This deletes your answers, streak, test history and study plan on this device and starts onboarding again. Your Full Unlock purchase and any Pro subscription are not affected. This cannot be undone."
             cancelLabel="Keep my progress"
             confirmLabel={resetting ? 'Resetting…' : 'Reset progress'}
             destructive

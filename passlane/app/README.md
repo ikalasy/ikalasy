@@ -4,9 +4,44 @@ PassLane is an Android app for people studying for the US CDL (commercial driver
 knowledge tests. It is an exam-prep engine driven by content packs: a daily session of about
 10 questions with an explanation after every answer, spaced repetition for missed questions,
 a forgiving streak (one automatic freeze per week, never sold), readiness per topic, practice
-tests and a timed exam simulator. PassLane Plus (annual with a 7-day free trial, or monthly)
-unlocks every pack, unlimited practice tests, the exam simulator, missed-question review and
-AI "explain this differently". The binding product contract is `../SPEC.md`.
+tests and a timed exam simulator. The binding product contract is `../SPEC.md`.
+
+## Tiers
+
+| | Free | Full Unlock | PassLane Pro |
+| --- | --- | --- | --- |
+| Price | free | $4.99 one-time (`passlane_full_unlock`, non-consumable) | `passlane_pro_annual` $39.99/yr with a 7-day free trial (pre-selected), or `passlane_pro_monthly` $7.99/mo |
+| Entitlement | none | `unlock` | `pro` (the app treats `pro` as implying `unlock`) |
+| Packs | General Knowledge | all eight | all eight |
+| Practice tests | 10 in total (spent on the first answer) | unlimited | unlimited |
+| Exam simulator, missed-question review | no | yes | yes |
+| Study mode (daily, topic and missed-review sessions) | 30 answered questions per local day | 30 per local day | no limit |
+| Ads | yes | yes | no |
+| AI "explain this differently" | no | no | yes |
+
+Rules live in pure modules: `src/domain/gating.ts` (`canAccess`, `studyPacks`), `src/domain/limits.ts`
+(daily study cap, free practice tests, reset time, limit copy) and `src/domain/pricing.ts` (product
+ids, offers, paywall copy). `session.tsx` checks the same gate again, so deep links cannot bypass it.
+
+- **Daily study cap.** Daily, topic and missed-review answers are counted in `progress.studyCount`
+  (`{ day, answered }`, latest local day only). Practice tests and the exam simulator never count. The
+  count resets at local midnight; if the clock is moved backwards (or the user flies west past
+  midnight) the stored later day is kept, so no fresh allowance is handed out. When the cap is hit
+  mid-session the question is still explained, then the session ends with a result for what was
+  answered and a notice saying what the limit is, when it resets and that only Pro removes it. Starting
+  a capped session opens `/limit` (the honest limit screen). Nothing is deleted.
+- **Free practice tests.** `progress.freePracticeTestsUsed` is spent on the first answer of a test, so
+  quitting or reloading cannot retake one. Saves from the previous release (limit 1, no `studyCount`)
+  hydrate unchanged: a user who used their one test has 9 left.
+- **Entitlement** is never persisted locally; it is read from the billing service on every start.
+- **Paywall** (`/paywall?from=<reason>`): close button from the first frame; a Free / Full Unlock / Pro
+  comparison in side-by-side columns, then the Full Unlock offer ("One-time purchase, not a
+  subscription", what it includes and what it does not) and the Pro offer (annual pre-selected with
+  its per-month price, body-size disclosure with price after trial, renewal and "Cancel anytime in
+  Google Play"). `from` = `lockedPack`, `practiceTest`, `examSimulator`, `missedReview` say "Full Unlock
+  is enough"; `aiExplain`, `dailyCap`, `removeAds` say only Pro helps. The Full Unlock price is not
+  credited toward Pro and the app never says it is. Settings shows the current tier, Restore purchases,
+  an upgrade path from Full Unlock to Pro, "Remove ads with Pro", and "Privacy choices".
 
 Built with Expo SDK 58, React Native 0.88, React 19.3, expo-router, TypeScript (strict), Jest
 (`jest-expo`) and ESLint 9.
@@ -18,14 +53,18 @@ src/
   domain/         pure TypeScript, no React/Expo: types.ts (shared contract), dates, rng,
                   validatePack, srs (spaced repetition), session (daily/test/review/topic/demo
                   builders), scoring, readiness, streak (automatic weekly freeze), gating
-                  (free vs Plus), pricing (paywall copy), plan (packs per licence/endorsement),
-                  share, reminder, progress (state transitions, cumulative stats)
+                  (free / unlock / pro), limits (daily study cap, free tests), pricing (products,
+                  paywall copy), plan (packs per licence/endorsement), share, reminder, progress
   content/        index.ts (getPacks/getPack/getFreePack/findQuestion, validates every pack),
                   generated.ts (written by scripts/sync-packs.js), fixtures/ (fallback packs)
   state/          AppStore.tsx (AppStoreProvider, useApp()), persistence.ts (AsyncStorage key
                   passlane/progress/v1, debounced writes), storage.ts
-  billing/        BillingProvider/useBilling(); RevenueCat (react-native-purchases) on Android
-                  with a key, in-memory mock on web/dev, "unavailable" service otherwise
+  billing/        BillingProvider/useBilling() -> { tier: 'free'|'unlock'|'pro', isPro, hasUnlock, ... };
+                  RevenueCat (react-native-purchases) on Android with a key, in-memory mock on
+                  web/dev, "unavailable" service otherwise
+  ads/            AdsProvider/useAds(), <AdBanner placement>; policy.ts (pure rules);
+                  backend.android.tsx (react-native-google-mobile-ads); backend.tsx (no-op: web,
+                  iOS, Jest never import the native module)
   ai/             explainClient.ts: POST {EXPO_PUBLIC_PROXY_URL}/v1/explain per SPEC.md; never
                   throws; no proxy URL = feature shown as unavailable
   notifications/  reminders.ts: one opt-in daily local notification (expo-notifications)
@@ -35,18 +74,36 @@ src/
   app/            expo-router routes:
                   _layout, index (redirect), onboarding -> demo -> paywall?from=onboarding,
                   (tabs)/ index (Today), practice, progress, settings,
-                  session?mode=daily|practice|exam|review|topic&packId=&topicId=, result
+                  session?mode=daily|practice|exam|review|topic&packId=&topicId=, result, limit
 scripts/sync-packs.js   bundles the content packs (see below)
 e2e/serve.js            static server for the web export (SPA fallback)
 e2e/run.js              Playwright end-to-end run against the web export
 ```
 
-Free tier (enforced in `src/domain/gating.ts`, checked again inside `session.tsx` so deep
-links cannot bypass it): the General Knowledge daily session plus one full practice test.
-The free practice test is spent when its first question is answered (not at completion), so
-quitting, reloading or killing the app mid-test cannot be used to take it again. Entitlement
-is never persisted locally: it is read from the billing service on every start.
-Everything else opens `/paywall?from=<feature>`.
+## Ads (AdMob)
+
+Free and Full Unlock users only, exactly as SPEC.md "Ads": a banner at the end of the Today, Practice
+and result screens (inline, never over a control) and at most one interstitial after a finished
+practice test or exam (not after one stopped early). Never during a question, on onboarding, the demo,
+the paywall or the limit screen; no rewarded ads; nothing on web.
+
+- Library: `react-native-google-mobile-ads` 17.6.0 (peer `react-native >= 0.86`), Expo config plugin
+  in `app.json`. All ad code is in `src/ads/`; only `backend.android.tsx` imports the library (a Jest
+  test enforces this), so the web bundle and Jest never load it.
+- Start: the SDK is started lazily, the first time a placement mounts, and only once billing has
+  reported the tier; never for Pro. It runs the UMP consent flow (`AdsConsent.gatherConsent()`)
+  first, then `setRequestConfiguration({ maxAdContentRating: G, tagForChildDirectedTreatment: false,
+  tagForUnderAgeOfConsent: false })` (general, non-child audience), then `mobileAds().initialize()`.
+  No request is made unless UMP says `canRequestAds`. Settings > "Privacy choices" reopens the form
+  (`AdsConsent.showPrivacyOptionsForm()`).
+- Any failure (consent, load, show, a crashing view) renders nothing; no screen waits for an ad.
+- App id: `app.json` carries Google's public **sample** app id `ca-app-pub-3940256099942544~3347511713`.
+  Before release, set the real one either by editing `androidAppId` in `app.json` or with the
+  `ADMOB_ANDROID_APP_ID` environment variable at build time (`app.config.js` swaps it in).
+- Unit ids: the library's `TestIds` unless `EXPO_PUBLIC_ADMOB_BANNER_ID` /
+  `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` are set.
+- The merged manifest keeps `com.google.android.gms.permission.AD_ID` (added by the Google Mobile
+  Ads SDK); do not add it to `blockedPermissions`.
 
 ## Run
 
@@ -75,17 +132,23 @@ fails (exit code 1) on the first failed assertion or on any page error or `conso
 checks every visible control for an accessible name and a 44x44 px box, and writes screenshots
 to `e2e/artifacts/` (git-ignored).
 
-What the e2e run covers: fresh profile -> onboarding quiz -> demo (3 questions with
-explanations) -> paywall honesty checks -> Today; a free daily session with right and wrong
-answers and an explanation after each; result, share (clipboard on web); streak 1 and today's
-progress; reload persistence; paywall for the exam simulator, missed review, topic sessions,
-non-free packs, AI explain and deep links; one free practice test with the pass mark shown and
-the second one gated (also after quitting the first one early, via deep link); mock purchase; exam simulator with a running timer and no feedback until
-the end; missed-question review containing exactly the questions answered wrong; AI explain
-unavailable without a proxy; Progress totals; reminder toggle reporting "not supported" on web.
-`npm run e2e:proxy` also checks the AI explanation request body/headers against SPEC.md with a
-stubbed proxy, the "AI-generated" label, the "Report this explanation" mail link and the 429
-quota copy.
+What the e2e run covers: fresh profile -> onboarding quiz -> demo -> paywall honesty checks for the
+new layout (Free / Full Unlock / Pro columns side by side, what each includes, one-time label,
+annual pre-selected with per-month price, body-size disclosures, no timers/discounts/weekly/ads, and
+"Full Unlock is enough" vs "only Pro" by entry point) -> Today; a free daily session (counts 10
+toward the cap), result, share, reload persistence; paywall for the exam simulator, missed review,
+locked packs, AI explain and deep links; a free GK topic session opens; one free practice test that
+does not touch the cap; the 11th practice test gated (state seeded with 10 used, tab and deep link);
+the daily cap reached mid-session (seeded with 28 study answers): the session ends after 2 answers
+with a 2/2 result and a limit notice, Today shows the limit, `/limit` says what, when it resets and
+what removes it, deep links to daily/topic go there too; a mock Full Unlock purchase opens every pack
+but keeps the cap (missed review is capped too); exam simulator with a running timer; Settings shows
+"Full Unlock", the upgrade path to Pro and "Privacy choices"; a mock Pro purchase removes the cap;
+missed-question review with exactly the questions answered wrong; Progress totals; Settings shows
+"PassLane Pro"; no ad element ever renders on web; the 10th free test is spent on its first answer
+(quit, then the deep link goes to the paywall). `npm run e2e:proxy` checks that a Full Unlock user
+gets the Pro paywall for AI explain without any proxy call, then (after a mock Pro purchase) the
+request body/headers against SPEC.md, the "AI-generated" label, the report link and the 429 copy.
 
 ## Content packs
 
@@ -109,14 +172,21 @@ if `content/packs/index.json` disagrees with the packs. Pack ids in `PACK_IDS`
 
 ## Environment variables
 
-Both are inlined at build time (Expo `EXPO_PUBLIC_*`), so set them before `expo start`,
+The `EXPO_PUBLIC_*` ones are inlined at build time (Expo `EXPO_PUBLIC_*`), so set them before `expo start`,
 `expo export` or the EAS build (for EAS: in `eas.json` `build.production.env` or as EAS
 environment variables).
 
 | Variable | Purpose | When unset |
 | --- | --- | --- |
-| `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | RevenueCat public Android SDK key | dev builds and web use the mock billing service; a **release** Android build uses the "unavailable" service: prices are shown, purchase is disabled, Plus can never be granted |
+| `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | RevenueCat public Android SDK key | dev builds and web use the mock billing service; a **release** Android build uses the "unavailable" service: prices are shown, purchase is disabled, Full Unlock and Pro can never be granted |
 | `EXPO_PUBLIC_PROXY_URL` | base URL of the AI explain proxy (`../proxy`), no trailing slash | "Explain this differently" shows "not available in this build"; everything else works offline |
+| `EXPO_PUBLIC_ADMOB_BANNER_ID` | real AdMob banner unit id | Google's test banner unit |
+| `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` | real AdMob interstitial unit id | Google's test interstitial unit |
+| `ADMOB_ANDROID_APP_ID` | real AdMob app id, read by `app.config.js` at build time (not `EXPO_PUBLIC_`, not in the JS bundle) | the sample app id in `app.json` |
+
+The AI proxy request carries `Authorization: Bearer <RevenueCat app user id>`; the proxy checks the
+`pro` entitlement only, so a Full Unlock user gets 401, which the app shows as "needs PassLane Pro"
+(the app never calls the proxy unless the tier is Pro).
 
 No API key for the language model ships in the app; the proxy holds it.
 
@@ -146,13 +216,23 @@ npm run build:aab   # sync-packs, then eas build --platform android --profile pr
 
 ## What a human must still do before release
 
-- [ ] RevenueCat: create the project and Android app, entitlement `plus`, an offering with
-      `passlane_plus_annual` and `passlane_plus_monthly`.
-- [ ] Play Console: create the subscriptions `passlane_plus_annual` ($39.99/year with a 7-day
-      free-trial offer) and `passlane_plus_monthly` ($7.99/month, no trial); link Play to
+- [ ] Play Console: create the subscriptions `passlane_pro_annual` ($39.99/year, base plan with a
+      7-day free-trial offer) and `passlane_pro_monthly` ($7.99/month, no trial), and the one-time
+      in-app product `passlane_full_unlock` ($4.99, managed product, not consumed). Link Play to
       RevenueCat (service account credentials).
+- [ ] RevenueCat: project and Android app; entitlements `pro` (attach both subscriptions) and
+      `unlock` (attach `passlane_full_unlock`; attaching the Pro products to it too is optional, the
+      app treats `pro` as implying `unlock`); a current offering with packages for
+      `passlane_pro_annual` (annual), `passlane_pro_monthly` (monthly) and `passlane_full_unlock`
+      (the lifetime package). If the unlock is not in the offering, the app fetches it by product id.
+      The old `plus` entitlement and `passlane_plus_*` products are no longer read.
 - [ ] Set `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` for the production build (without it a release
-      build cannot sell or grant Plus).
+      build cannot sell or grant Full Unlock or Pro).
+- [ ] AdMob: create the app and a banner and an interstitial unit; set `ADMOB_ANDROID_APP_ID`
+      (or edit `app.json`), `EXPO_PUBLIC_ADMOB_BANNER_ID` and `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID`;
+      in AdMob > Privacy & messaging, publish a GDPR (and US states) consent message, which the UMP
+      flow shows; set the app's audience as not child-directed and the max content rating to G;
+      add `app-ads.txt` on the developer website. A release built with the sample ids shows test ads.
 - [ ] Deploy the proxy (`../proxy`), give it the model API key and RevenueCat secret, and set
       `EXPO_PUBLIC_PROXY_URL` for the build.
 - [ ] Replace the placeholder icon, adaptive icon and splash artwork in `assets/` (no splash
@@ -163,7 +243,9 @@ npm run build:aab   # sync-packs, then eas build --platform android --profile pr
       `src/features/study/helpers.ts`) exists.
 - [ ] Have a person check every question against its `source` section of the CDL manual before
       release.
-- [ ] On real Android devices: test purchase, trial, cancel and restore through RevenueCat;
+- [ ] On real Android devices: test the Full Unlock purchase and its restore on a reinstall, the Pro
+      purchase, trial, cancel and restore through RevenueCat; the consent form (with a debug EEA
+      geography), Privacy choices, banners on Today/Practice/result and the interstitial after a test;
       notification permission, the daily reminder and its time; the native share sheet with the
       result image; the hardware back button; TalkBack and font scaling; fonts and layout.
       None of this was verified here (no emulator was available; see below).
@@ -172,12 +254,17 @@ npm run build:aab   # sync-packs, then eas build --platform android --profile pr
 
 ## What was verified, and how
 
-Verified in this repository without a device: Jest unit/component tests, `tsc --noEmit`,
+Verified in this repository without a device: Jest unit/component tests (including the daily cap
+in several time zones, run in child Node processes with `TZ` set, DST days, a clock moved back, and
+hydration of saves from the previous release), `tsc --noEmit`,
 `expo lint`, `expo export --platform web`, the Playwright run above against the web export
 (Chromium, 412x915), `npx expo config --type public` (package `com.passlane.app`) and an
 offline `npx expo prebuild --platform android --no-install` in a throwaway copy
-(`targetSdkVersion=36`, manifest permissions as listed above). `compileSdkVersion` was 36 in that run and has since been left at the Expo default, because Expo SDK 58 libraries require compiling against 37 or later.
-The web preview uses the mock billing service and has no notifications; RevenueCat, local
-notifications, native sharing, AsyncStorage on device and the real proxy were not exercised.
+(`targetSdkVersion=36`, manifest permissions as listed above; with the AdMob plugin the manifest
+gets `com.google.android.gms.ads.APPLICATION_ID` and `DELAY_APP_MEASUREMENT_INIT`). `compileSdkVersion` was 36 in that run and has since been left at the Expo default, because Expo SDK 58 libraries require compiling against 37 or later.
+The web preview uses the mock billing service and has no notifications or ads; RevenueCat (including
+the non-consumable unlock and its restore), Google Mobile Ads (consent form, banners,
+interstitials), local notifications, native sharing, AsyncStorage on device and the real proxy were
+not exercised. The ad behaviour is covered by unit tests against a fake ads backend only.
 `npx expo-doctor` could not complete its two online checks (Expo API and React Native
 Directory are not reachable from the build machine); the 18 offline checks passed.

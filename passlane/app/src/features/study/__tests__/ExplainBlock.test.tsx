@@ -32,10 +32,10 @@ afterEach(() => {
   mockPush.mockReset();
 });
 
-function render(isPlus: boolean) {
+function render(isPro: boolean) {
   root = createRoot();
   act(() => {
-    root!.render(<ExplainBlock questionId="gk-0007" chosenIndex={1} isPlus={isPlus} installId="install-1" appUserId="user-1" />);
+    root!.render(<ExplainBlock questionId="gk-0007" chosenIndex={1} isPro={isPro} installId="install-1" appUserId="user-1" />);
   });
   return root;
 }
@@ -60,21 +60,21 @@ async function press(r: Root, id: string) {
 }
 
 describe('ExplainBlock', () => {
-  it('free user: the button is a Plus feature that opens the paywall', async () => {
+  it('free or Full Unlock user: the button is a Pro feature that opens the paywall', async () => {
     const r = render(false);
     await press(r, 'ai-explain');
     expect(mockPush).toHaveBeenCalledWith('/paywall?from=aiExplain');
     expect(mockExplain).not.toHaveBeenCalled();
   });
 
-  it('Plus without a proxy URL: shows the unavailable state, never calls the proxy', () => {
+  it('Pro without a proxy URL: shows the unavailable state, never calls the proxy', () => {
     mockConfigured.mockReturnValue(false);
     const r = render(true);
     expect(textOf(one(r, 'ai-explain-message'))).toContain('not available in this build');
     expect(byTestId(r, 'ai-explain-report')).toHaveLength(0);
   });
 
-  it('Plus with an AI answer: labels it AI-generated and offers a report link to support', async () => {
+  it('Pro with an AI answer: labels it AI-generated and offers a report link to support', async () => {
     mockConfigured.mockReturnValue(true);
     mockExplain.mockResolvedValue({ status: 'ok', explanation: 'Think of the brake lag as a delay.', remainingToday: 9 });
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);

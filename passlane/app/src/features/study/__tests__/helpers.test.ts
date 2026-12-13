@@ -1,6 +1,6 @@
 import {
   activityCells, clockMilestone, explainView, featureForMode, formatClock, freeTestLabel,
-  paywallHref, parseSessionParams, percent, resultVerdict, revealsAfterEachAnswer, sessionHref,
+  capStop, gateHref, LIMIT_HREF, paywallHref, parseSessionParams, studyCapLabel, percent, resultVerdict, revealsAfterEachAnswer, sessionHref,
   spokenClock, stepTime, streakCaption, testDateLabel,
 } from '../helpers';
 
@@ -145,7 +145,50 @@ describe('misc', () => {
     }
   });
   it('is honest about the free practice test', () => {
-    expect(freeTestLabel(0, 1)).toBe('1 free practice test remaining on General Knowledge.');
-    expect(freeTestLabel(1, 1)).toMatch(/used/);
+    expect(freeTestLabel(0, 10)).toBe('10 of 10 free practice tests left on General Knowledge. A test is used when you answer its first question.');
+    expect(freeTestLabel(9, 10)).toMatch(/^1 of 10 free practice tests left/);
+    expect(freeTestLabel(10, 10)).toMatch(/used \(10 of 10\)/);
+    expect(freeTestLabel(10, 10)).toMatch(/Full Unlock, a one-time purchase/);
+    expect(freeTestLabel(12, 10)).toMatch(/used/);
+  });
+});
+
+describe('gates and limits', () => {
+  it('routes each refusal to the screen that explains it', () => {
+    expect(gateHref('dailySession', 'dailyCap')).toBe(LIMIT_HREF);
+    expect(gateHref('topicPractice', 'dailyCap')).toBe('/limit');
+    expect(gateHref('practiceTest', 'lockedPack')).toBe('/paywall?from=lockedPack');
+    expect(gateHref('topicPractice', 'lockedPack')).toBe('/paywall?from=lockedPack');
+    expect(gateHref('practiceTest', 'freeTestsUsed')).toBe('/paywall?from=practiceTest');
+    expect(gateHref('examSimulator', 'unlockFeature')).toBe('/paywall?from=examSimulator');
+    expect(gateHref('missedReview', 'unlockFeature')).toBe('/paywall?from=missedReview');
+    expect(gateHref('aiExplain', 'proFeature')).toBe('/paywall?from=aiExplain');
+  });
+  it('states the daily cap and when it resets', () => {
+    expect(studyCapLabel(null, 30)).toBeNull();
+    expect(studyCapLabel(30, 30)).toBe('30 of 30 study questions left today. Practice tests do not count.');
+    expect(studyCapLabel(1, 30)).toMatch(/^1 of 30/);
+    expect(studyCapLabel(0, 30)).toMatch(/Daily limit reached: 30 of 30 .* resets at midnight/);
+  });
+  it('treats a 401 from the proxy as "Pro needed" (a Full Unlock user is not entitled)', () => {
+    const v = explainView({ status: 'notEntitled' });
+    expect(v.kind === 'message' && v.text).toMatch(/PassLane Pro/);
+    expect(v.kind === 'message' && v.text).not.toMatch(/Plus/);
+  });
+});
+
+describe('capStop: the cap hit mid-session', () => {
+  it('stops after the revealed answer that used the last study question', () => {
+    expect(capStop({ capLeft: 0, revealed: true, index: 1, total: 10 })).toEqual({ stop: true, stopAfter: 2 });
+  });
+  it('lets the user see the explanation first (not before the reveal)', () => {
+    expect(capStop({ capLeft: 0, revealed: false, index: 1, total: 10 }).stop).toBe(false);
+  });
+  it('keeps going while questions are left, and for Pro or modes without a cap', () => {
+    expect(capStop({ capLeft: 1, revealed: true, index: 1, total: 10 }).stop).toBe(false);
+    expect(capStop({ capLeft: null, revealed: true, index: 1, total: 10 }).stop).toBe(false);
+  });
+  it('is a normal finish when the cap is hit on the last question', () => {
+    expect(capStop({ capLeft: 0, revealed: true, index: 9, total: 10 }).stop).toBe(false);
   });
 });

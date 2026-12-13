@@ -106,7 +106,7 @@ it('finishSession sets lastResult, updates the streak and flushes', async () => 
     correct: 1, total: 1, byTopic: [], answers: [{ questionId: 'gk-0001', chosenIndex: 0, correct: true }],
   };
   act(() => app().actions.answerQuestion('gk-0001', true));
-  act(() => app().actions.finishSession(summary, false));
+  act(() => app().actions.finishSession(summary, 'free'));
   expect(app().lastResult).toBe(summary);
   expect(app().progress.streak.lastActiveDay).toBe(today);
   await flushWrites();

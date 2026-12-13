@@ -1,30 +1,32 @@
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { View } from 'react-native';
+import { AdBanner } from '../../ads';
 import { useBilling } from '../../billing';
 import { getFreePack } from '../../content';
-import { canAccess, studyPacks } from '../../domain/gating';
+import { canAccess, DAILY_STUDY_CAP, studyPacks } from '../../domain/gating';
+import { studyAnsweredToday, studyCapLeft } from '../../domain/limits';
 import { daysUntilTest, recommendedPackIds } from '../../domain/plan';
 import { bandLabel, packReadiness } from '../../domain/readiness';
 import { countDue, countMissed } from '../../domain/session';
 import { viewStreak } from '../../domain/streak';
-import { paywallHref, plural, sessionHref, streakCaption, testDateLabel } from '../../features/study/helpers';
+import { gateHref, plural, sessionHref, streakCaption, studyCapLabel, testDateLabel } from '../../features/study/helpers';
 import { useApp } from '../../state/AppStore';
 import {
-  Button, Card, colors, LaneProgress, MileMarker, NavRow, ReadinessLane, Screen, SectionLabel, SignPanel, space, Tag, Text,
+  Button, Card, colors, InlineNote, LaneProgress, MileMarker, NavRow, ReadinessLane, Screen, SectionLabel, SignPanel, space, Tag, Text,
 } from '../../ui';
 
 export default function TodayScreen() {
   const { ready, progress, packs, today } = useApp();
   const billing = useBilling();
-  const isPlus = billing.isPlus;
+  const tier = billing.tier;
 
   const data = useMemo(() => {
     if (!ready) return null;
     const profile = progress.profile;
     const selectedIds = recommendedPackIds(profile, packs);
     const myPacks = packs.filter((p) => selectedIds.includes(p.packId));
-    const study = studyPacks({ packs, selectedPackIds: selectedIds, isPlus });
+    const study = studyPacks({ packs, selectedPackIds: selectedIds, tier });
     return {
       streak: viewStreak(progress.streak, today),
       days: daysUntilTest(profile, today),
@@ -34,11 +36,15 @@ export default function TodayScreen() {
       due: countDue(study, progress.cards, today),
       readiness: myPacks.map((p) => ({ pack: p, r: packReadiness(p, progress.cards) })),
     };
-  }, [ready, progress, packs, today, isPlus]);
+  }, [ready, progress, packs, today, tier]);
 
   if (!data) return <Screen><View /></Screen>;
 
-  const reviewAccess = canAccess({ feature: 'missedReview', pack: getFreePack(), isPlus, freePracticeTestsUsed: progress.freePracticeTestsUsed });
+  const gate = { pack: getFreePack(), tier, freePracticeTestsUsed: progress.freePracticeTestsUsed, studyAnsweredToday: studyAnsweredToday(progress.studyCount, today) };
+  const reviewAccess = canAccess({ feature: 'missedReview', ...gate });
+  const dailyAccess = canAccess({ feature: 'dailySession', ...gate });
+  const capLeft = studyCapLeft({ tier, count: progress.studyCount, today });
+  const capLine = studyCapLabel(capLeft, DAILY_STUDY_CAP);
   const goalMet = data.answeredToday >= data.goal;
 
   return (
@@ -81,7 +87,14 @@ export default function TodayScreen() {
             : `About ${plural(Math.max(1, Math.round(data.goal * 0.25)), 'minute', 'minutes')} with an explanation after every answer.`}
           {data.due > 0 ? ` ${plural(data.due, 'review is', 'reviews are')} due today.` : ''}
         </Text>
-        <Button label="Start today's session" icon="arrow" testID="start-daily" onPress={() => router.push(sessionHref('daily'))} />
+        {capLine ? <InlineNote tone={capLeft === 0 ? 'stop' : 'info'} icon="clock" testID="study-cap-note">{capLine}</InlineNote> : null}
+        <Button
+          label={dailyAccess.allowed ? "Start today's session" : 'Daily limit reached'}
+          icon={dailyAccess.allowed ? 'arrow' : 'clock'}
+          testID="start-daily"
+          accessibilityHint={dailyAccess.allowed ? undefined : 'Opens the daily limit screen: when it resets and what removes it.'}
+          onPress={() => router.push(dailyAccess.allowed ? sessionHref('daily') : gateHref('dailySession', dailyAccess.reason ?? 'dailyCap'))}
+        />
       </Card>
 
       <Card style={{ paddingVertical: 0, paddingHorizontal: 0, overflow: 'hidden' }}>
@@ -93,9 +106,9 @@ export default function TodayScreen() {
           icon="flag"
           title="Review missed"
           detail={data.missed > 0 ? `${plural(data.missed, 'missed question', 'missed questions')} waiting` : 'Nothing missed right now'}
-          trailing={reviewAccess.allowed ? undefined : <Tag label="Plus" icon="lock" tone="lane" />}
-          accessibilityHint={reviewAccess.allowed ? undefined : 'PassLane Plus feature. Opens the upgrade screen.'}
-          onPress={() => router.push(reviewAccess.allowed ? sessionHref('review') : paywallHref('missedReview'))}
+          trailing={reviewAccess.allowed ? undefined : <Tag label={reviewAccess.reason === 'dailyCap' ? 'Limit' : 'Full Unlock'} icon="lock" tone="lane" />}
+          accessibilityHint={reviewAccess.allowed ? undefined : reviewAccess.reason === 'dailyCap' ? 'Daily study limit reached. Opens the daily limit screen.' : 'Included with Full Unlock. Opens the upgrade screen.'}
+          onPress={() => router.push(reviewAccess.allowed ? sessionHref('review') : gateHref('missedReview', reviewAccess.reason ?? 'unlockFeature'))}
         />
       </Card>
 
@@ -109,6 +122,8 @@ export default function TodayScreen() {
           Readiness estimates how well you know the questions you have practised. It is not a prediction of your test result.
         </Text>
       </View>
+
+      <AdBanner placement="today" />
     </Screen>
   );
 }

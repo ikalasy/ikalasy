@@ -36,9 +36,7 @@ function maxTier(a: Tier, b: Tier): Tier {
 /** Fills in any plan the store did not return with the fallback offer, so both columns of the paywall always render. */
 function withFallbacks(loaded: PlanOffer[]): PlanOffer[] {
   if (loaded.length === 0) return DEFAULT_OFFERS;
-  return DEFAULT_OFFERS.map((d) => loaded.find((o) => o.plan === d.plan) ?? null)
-    .filter((o): o is PlanOffer => o !== null)
-    .concat(loaded.filter((o) => !DEFAULT_OFFERS.some((d) => d.plan === o.plan)));
+  return DEFAULT_OFFERS.map((d) => loaded.find((o) => o.plan === d.plan) ?? d);
 }
 
 export function BillingProvider(props: { children: ReactNode; service?: BillingService }): ReactNode {

@@ -66,8 +66,10 @@ describe('copy', () => {
     expect(goalLine(10)).toBe('10 questions a day (about 3 minutes).');
   });
   it('states the free tier and makes no guarantee', () => {
-    expect(FREE_TIER_LINE).toMatch(/General Knowledge daily session/);
-    expect(FREE_TIER_LINE).toMatch(/one full practice test/);
+    expect(FREE_TIER_LINE).toMatch(/General Knowledge pack/);
+    expect(FREE_TIER_LINE).toMatch(/30 study questions a day/);
+    expect(FREE_TIER_LINE).toMatch(/10 practice tests/);
+    expect(FREE_TIER_LINE).toMatch(/with ads/);
     expect(FREE_TIER_LINE.toLowerCase()).not.toMatch(/guarantee/);
   });
 });
@@ -79,6 +81,11 @@ describe('paywall helpers', () => {
     expect(initialPlan([monthly, annual])).toBe('annual');
     expect(initialPlan([monthly])).toBe('monthly');
     expect(initialPlan([])).toBeNull();
+    // the one-time unlock is never the pre-selected Pro plan
+    const unlock: PlanOffer = { plan: 'unlock', productId: 'u', price: 4.99, currencyCode: 'USD', priceString: '$4.99', trialDays: 0 };
+    expect(initialPlan([unlock, monthly, annual])).toBe('annual');
+    expect(initialPlan([unlock, monthly])).toBe('monthly');
+    expect(initialPlan([unlock])).toBeNull();
     expect(offerFor([monthly, annual], 'monthly')).toBe(monthly);
   });
   it('exits to tabs only from onboarding', () => {

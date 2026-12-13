@@ -13,7 +13,7 @@ It is an exam-prep engine driven by content packs, so other exams can be added l
   score per topic, visible cumulative progress. Notifications are opt-in, capped at one a
   day, at a time the user picks, with informative copy and no guilt.
 - Monetisation, three tiers (owner's decision, 2026-12-13; replaces the earlier two-tier plan):
-  - **Free**: the General Knowledge pack; study mode (daily session, topic sessions) capped at
+  - **Free**: the General Knowledge pack; study mode (daily session, topic sessions, missed-question review) capped at
     30 answered questions per local day; 10 practice tests in total (a test is spent on its
     first answer); ads shown.
   - **Full Unlock**, one-time purchase, $4.99 (product `passlane_full_unlock`, non-consumable,

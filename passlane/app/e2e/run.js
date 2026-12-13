@@ -170,12 +170,48 @@ async function answer(page, h, content, want) {
   return q;
 }
 
-async function assertPaywallHonest(page, h, where) {
+/**
+ * Paywall honesty (SPEC.md "Paywall honesty") for the free-tier layout: close visible at once;
+ * Full Unlock and Pro side by side with what each includes; Pro annual pre-selected with its
+ * per-month equivalent; Pro price after trial, renewal period and "Cancel anytime in Google Play"
+ * in body-size text; the one-time price labelled "One-time purchase, not a subscription"; no
+ * timers, discounts or weekly plan; no ads. `needs` checks the reason line: 'unlock' says Full
+ * Unlock is enough, 'pro' says only Pro helps, null is neutral.
+ */
+async function assertPaywallHonest(page, h, where, needs = null) {
   await h.waitVisible('paywall-screen');
   // Close button present in the first rendered frame of the paywall (no delay, no timer).
   assert(await h.isVisible('paywall-close'), `${where}: close button not visible immediately`);
   const close = await h.vis('paywall-close').boundingBox();
   assert(close && close.width >= 44 && close.height >= 44, `${where}: close button too small`);
+  // Side by side: one comparison with Free, Full Unlock and Pro columns on one row, and both offers on the page.
+  const head = await page.locator('[data-testid="paywall-compare"]:visible [aria-label="Comparison of Free, Full Unlock and Pro"]').first().boundingBox();
+  assert(head, `${where}: comparison header missing`);
+  const cols = await page.evaluate(() => {
+    const root = [...document.querySelectorAll('[data-testid="paywall-compare"]')].find((e) => e.offsetParent !== null);
+    const header = root && root.querySelector('[aria-label="Comparison of Free, Full Unlock and Pro"]');
+    if (!header) return [];
+    return [...header.querySelectorAll('div')].filter((d) => ['Free', 'Full Unlock', 'Pro'].includes((d.textContent || '').trim()) && d.children.length === 0)
+      .map((d) => ({ t: d.textContent.trim(), y: Math.round(d.getBoundingClientRect().top), x: Math.round(d.getBoundingClientRect().left) }));
+  });
+  assert(cols.length === 3 && new Set(cols.map((c) => c.y)).size === 1 && cols[0].x < cols[1].x && cols[1].x < cols[2].x,
+    `${where}: Free / Full Unlock / Pro should be columns side by side: ${JSON.stringify(cols)}`);
+  for (const label of [
+    'Practice tests: Free 10 total, Full Unlock Unlimited, Pro Unlimited',
+    'Study questions a day: Free 30, Full Unlock 30, Pro No limit',
+    'Ads: Free Yes, Full Unlock Yes, Pro No ads',
+    'AI explain differently: Free No, Full Unlock No, Pro Yes',
+    'Exam simulator: Free No, Full Unlock Yes, Pro Yes',
+  ]) assert(await h.label(label).count() === 1, `${where}: comparison row missing: ${label}`);
+  assert(await h.isVisible('paywall-unlock') && await h.isVisible('paywall-pro'), `${where}: both the Full Unlock and Pro offers must be shown`);
+  const unlockText = await h.text('paywall-unlock');
+  assert(/\$4\.99/.test(unlockText) && /One-time purchase, not a subscription\./.test(unlockText), `${where}: unlock card lacks price/one-time label: ${unlockText}`);
+  assert(/All eight CDL packs/.test(unlockText) && /Unlimited full-length practice tests/.test(unlockText) && /exam simulator/i.test(unlockText) && /missed/i.test(unlockText),
+    `${where}: unlock card should list what it includes: ${unlockText}`);
+  assert(/Daily limit of 30 study questions still applies/.test(unlockText) && /Ads are still shown/.test(unlockText), `${where}: unlock card must say the cap and ads remain`);
+  const proText = await h.text('paywall-pro');
+  assert(/Everything in Full Unlock/.test(proText) && /No daily study limit/.test(proText) && /No ads/.test(proText) && /explain this differently/.test(proText),
+    `${where}: Pro card should list what it includes: ${proText}`);
   assert((await h.vis('plan-annual').getAttribute('aria-checked')) === 'true', `${where}: annual plan not pre-selected`);
   assert((await h.vis('plan-monthly').getAttribute('aria-checked')) === 'false', `${where}: monthly should not be selected`);
   const annual = await h.text('plan-annual');
@@ -183,22 +219,31 @@ async function assertPaywallHonest(page, h, where) {
   const monthly = await h.text('plan-monthly');
   assert(/\$7\.99/.test(monthly) && /No free trial/i.test(monthly), `${where}: monthly row wrong: ${monthly}`);
   const disclosure = await h.text('paywall-disclosure');
-  assert(disclosure.includes('$39.99'), `${where}: disclosure lacks the price: ${disclosure}`);
   assert(/7 days free, then \$39\.99 per year/.test(disclosure), `${where}: disclosure lacks price after trial: ${disclosure}`);
   assert(/Renews every year/.test(disclosure), `${where}: disclosure lacks renewal period: ${disclosure}`);
   assert(disclosure.includes('Cancel anytime in Google Play'), `${where}: disclosure lacks "Cancel anytime in Google Play"`);
+  const ud = await h.text('paywall-unlock-disclosure');
+  assert(/\$4\.99 once\. One-time purchase, not a subscription\. It never renews/.test(ud), `${where}: unlock disclosure: ${ud}`);
   const sizes = await page.evaluate(() => {
     const px = (id) => {
       const el = [...document.querySelectorAll(`[data-testid="${id}"]`)].find((e) => e.offsetParent !== null);
       return el ? parseFloat(getComputedStyle(el).fontSize) : 0;
     };
-    return { disclosure: px('paywall-disclosure'), body: px('paywall-free') };
+    return { disclosure: px('paywall-disclosure'), label: px('paywall-unlock-label'), unlock: px('paywall-unlock-disclosure'), body: px('paywall-free') };
   });
-  assert(sizes.disclosure >= 16 && sizes.disclosure >= sizes.body, `${where}: disclosure is not body-size text (${sizes.disclosure}px vs body ${sizes.body}px)`);
+  assert(sizes.body >= 16, `${where}: body text should be at least 16px (${sizes.body})`);
+  for (const k of ['disclosure', 'label', 'unlock']) {
+    assert(sizes[k] >= 16 && sizes[k] >= sizes.body, `${where}: ${k} is not body-size text (${sizes[k]}px vs body ${sizes.body}px)`);
+  }
   const all = await h.text('paywall-screen');
-  assert(!/weekly|per week|\/week|% off|save \d|discount|limited time|guarantee/i.test(all), `${where}: paywall contains banned wording`);
+  assert(!/weekly|per week|\/week|% off|save \d|discount|limited time|guarantee|credited toward/i.test(all), `${where}: paywall contains banned wording`);
   assert(!/\b\d{1,2}:\d{2}\b/.test(all), `${where}: paywall shows something that looks like a countdown`);
   assert(await page.locator('[role="timer"]:visible').count() === 0, `${where}: paywall has a timer element`);
+  assert(await page.locator('[data-testid^="ad-banner"]').count() === 0, `${where}: no ads on the paywall`);
+  const reason = await h.text('paywall-reason');
+  if (needs === 'unlock') assert(/Full Unlock is enough/.test(reason) && await h.isVisible('paywall-unlock') && /Enough for this/i.test(unlockText), `${where}: should say Full Unlock is enough: ${reason}`);
+  if (needs === 'pro') assert(/Only (PassLane )?Pro/.test(`${await h.text('paywall-title')} ${reason}`) && /Full Unlock (does not|both)|Free and Full Unlock both/.test(reason) && /Needed for this/i.test(proText), `${where}: should say only Pro helps: ${reason}`);
+  if (needs === null) assert(!/Enough for this|Needed for this/i.test(all), `${where}: neutral paywall should not single out a tier`);
   // Selecting monthly switches the disclosure, then back to annual.
   await h.vis('plan-monthly').click();
   const md = await h.text('paywall-disclosure');
@@ -206,7 +251,29 @@ async function assertPaywallHonest(page, h, where) {
   assert((await h.vis('paywall-cta').innerText()).includes('$7.99'), `${where}: monthly CTA should show the price`);
   await h.vis('plan-annual').click();
   assert((await h.vis('paywall-cta').innerText()).includes('Start 7-day free trial'), `${where}: annual CTA wrong`);
-  ok(`${where}: paywall honest (close visible at once, annual pre-selected with $3.33/month, body-size disclosure with price after trial, renewal, Cancel anytime in Google Play; no timers/discounts/weekly)`);
+  assert((await h.vis('paywall-buy-unlock').innerText()).includes('Buy Full Unlock for $4.99'), `${where}: unlock CTA wrong`);
+  ok(`${where}: paywall honest (close at once; Free/Full Unlock/Pro side by side with what each includes; one-time label; annual pre-selected with $3.33/month; body-size disclosures; no timers/discounts/weekly/ads${needs ? `; says ${needs === 'unlock' ? 'Full Unlock is enough' : 'only Pro helps'}` : ''})`);
+}
+
+/** Edits the persisted progress blob in place ('__TODAY__' becomes the browser's local day key), then reloads the app at /. */
+async function patchProgressAndReload(page, h, patch) {
+  // let the app's debounced write (250 ms) land first, so it cannot overwrite the patch
+  await page.waitForTimeout(800);
+  await page.evaluate(([key, p]) => {
+    const d = new Date();
+    const today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const state = JSON.parse(localStorage.getItem(key));
+    const json = JSON.stringify(p).split('__TODAY__').join(today);
+    Object.assign(state, JSON.parse(json));
+    localStorage.setItem(key, JSON.stringify(state));
+  }, [PROGRESS_KEY, patch]);
+  // a full page load: the mock billing service starts again on the free tier
+  await page.goto(h.base + '/');
+  await h.waitVisible('today-screen', 30000);
+}
+
+async function assertNoAds(page, where) {
+  assert(await page.locator('[data-testid^="ad-banner"]').count() === 0, `${where}: no ad may render on web`);
 }
 
 /** Runs a reveal-as-you-go session (daily/practice/topic/review). wrongAt(i) decides the wrong answers. */
@@ -307,19 +374,23 @@ async function mainFlow(browser, base, content) {
   await h.waitVisible('demo-continue');
   const plan = await h.text('demo-screen');
   assert(plan.includes('You got 2 of 3 warm-up questions right'), 'demo summary should count 2 of 3');
-  assert(/General Knowledge \(free\)/.test(plan) && /Air Brakes \(Plus\)/.test(plan) && /Combination Vehicles \(Plus\)/.test(plan) && /Hazardous Materials \(Plus\)/.test(plan),
-    'plan should list GK (free) and Air Brakes, Combination, Hazmat (Plus) for class A + H');
+  assert(/General Knowledge \(free\)/.test(plan) && /Air Brakes \(Full Unlock or Pro\)/.test(plan) && /Combination Vehicles \(Full Unlock or Pro\)/.test(plan) && /Hazardous Materials \(Full Unlock or Pro\)/.test(plan),
+    'plan should list GK (free) and Air Brakes, Combination, Hazmat (Full Unlock or Pro) for class A + H');
+  assert(!/Plus/.test(plan), 'no Plus wording left');
+  await assertNoAds(page, 'demo');
   await h.shot('demo-plan');
   await h.vis('demo-continue').click();
   ok('demo answered (2 right, 1 wrong), explanations shown, plan summary correct');
 
   step('Paywall after onboarding');
   await h.expectPath(/^\/paywall\?from=onboarding/);
-  await assertPaywallHonest(page, h, 'onboarding paywall');
+  await assertPaywallHonest(page, h, 'onboarding paywall', null);
   await h.shot('paywall-onboarding');
   await h.vis('paywall-close').click();
   await h.waitVisible('today-screen');
   ok('closed paywall -> Today');
+  assert((await h.text('study-cap-note')).includes('30 of 30 study questions left today'), 'Today shows the daily study allowance');
+  await assertNoAds(page, 'Today (web)');
   assert((await h.text('streak-badge')).includes('0'), 'streak starts at 0');
   await h.shot('today-fresh');
 
@@ -330,15 +401,16 @@ async function mainFlow(browser, base, content) {
     name: 'daily', expectTotal: 10, wrongAt: (i) => i === 1 || i === 4 || i === 7,
     afterReveal: async (q, i) => {
       if (i !== 0) return;
-      // Free user: AI explain is a Plus feature that opens the paywall; closing returns to the same question.
+      // Free user: AI explain is a Pro feature that opens the paywall; closing returns to the same question.
+      await assertNoAds(page, 'during a question');
       await h.shot('session-daily-revealed');
       await h.vis('ai-explain').click();
       await h.expectPath(/^\/paywall\?from=aiExplain/);
-      await h.waitVisible('paywall-close');
+      await assertPaywallHonest(page, h, 'AI explain paywall', 'pro');
       await h.vis('paywall-close').click();
       await h.waitVisible('explanation');
       assert((await h.vis('question-prompt').innerText()).trim() === q.prompt.trim(), 'returning from the paywall should keep the session question');
-      ok('free AI explain -> paywall -> back to the same revealed question');
+      ok('free AI explain -> paywall (only Pro) -> back to the same revealed question');
     },
   });
   tally(daily.results);
@@ -366,6 +438,7 @@ async function mainFlow(browser, base, content) {
   let todayText = await h.text('today-screen');
   assert(/10 of 10 questions answered/.test(todayText), `today goal should show 10 of 10: ${todayText.slice(0, 300)}`);
   assert(todayText.includes('3 missed questions waiting'), 'Today should show 3 missed questions');
+  assert((await h.text('study-cap-note')).includes('20 of 30 study questions left today'), 'daily session answers count toward the cap');
   await h.shot('today-after-daily');
   ok('streak 1, 10 of 10 answered today, 3 missed waiting');
 
@@ -381,43 +454,58 @@ async function mainFlow(browser, base, content) {
   step('Gating for a free user');
   await h.vis('start-review').click();
   await h.expectPath(/^\/paywall\?from=missedReview/);
+  await assertPaywallHonest(page, h, 'missed-review paywall', 'unlock');
   await h.shot('paywall-missed-review', { fullPage: false });
   await h.vis('paywall-close').click();
   await h.waitVisible('today-screen');
-  ok('missed-question review -> paywall');
+  ok('missed-question review -> paywall saying Full Unlock is enough');
 
   await h.vis('tab-practice').click();
   await h.waitVisible('practice-screen');
-  assert((await h.text('free-test-note')).includes('1 free practice test remaining'), 'free test note should say 1 remaining');
+  assert((await h.text('free-test-note')).includes('10 of 10 free practice tests left'), 'free test note should say 10 of 10 left');
+  await assertNoAds(page, 'Practice (web)');
   await h.shot('practice-free');
   const gated = [
     ['exam-cdl-general-knowledge', /from=examSimulator/, 'exam simulator'],
-    ['topic-cdl-general-knowledge-vehicle-inspection', /from=topicPractice/, 'topic session'],
-    ['practice-cdl-air-brakes', /from=practiceTest/, 'practice test on a non-free pack (Air Brakes)'],
-    ['exam-cdl-hazardous-materials', /from=examSimulator/, 'exam on a non-free pack (Hazmat)'],
-    ['topic-cdl-combination-vehicles-coupling', /from=topicPractice/, 'topic in a non-free pack (Combination)'],
+    ['practice-cdl-air-brakes', /from=lockedPack/, 'practice test on a non-free pack (Air Brakes)'],
+    ['exam-cdl-hazardous-materials', /from=lockedPack/, 'exam on a non-free pack (Hazmat)'],
+    ['topic-cdl-combination-vehicles-coupling', /from=lockedPack/, 'topic in a non-free pack (Combination)'],
   ];
   for (const [id, re, what] of gated) {
     await h.vis(id).scrollIntoViewIfNeeded();
     await h.vis(id).click();
     await h.expectPath(new RegExp(`^/paywall\\?${re.source}`));
     await h.waitVisible('paywall-close');
+    assert(/Full Unlock is enough/.test(await h.text('paywall-reason')), `${what}: paywall should say Full Unlock is enough`);
     await h.vis('paywall-close').click();
     await h.waitVisible('practice-screen');
-    ok(`${what} -> paywall`);
+    ok(`${what} -> paywall ("Full Unlock is enough")`);
   }
+  // Topic sessions on the free pack are study mode, free within the daily cap.
+  await h.vis('topic-cdl-general-knowledge-vehicle-inspection').scrollIntoViewIfNeeded();
+  await h.vis('topic-cdl-general-knowledge-vehicle-inspection').click();
+  await h.expectPath(/^\/session\?mode=topic&packId=cdl-general-knowledge/);
+  await h.waitVisible('question-prompt');
+  await h.vis('session-quit').click();
+  await h.vis('quit-confirm-confirm').click();
+  await h.waitVisible('practice-screen');
+  ok('a General Knowledge topic session opens for a free user (quit before answering)');
   // Defence in depth: a deep link straight into a gated session redirects too.
   await page.goto(base + '/session?mode=exam&packId=cdl-general-knowledge');
   await h.expectPath(/^\/paywall\?from=examSimulator/, 30000);
   await h.vis('paywall-close').click();
   await h.waitVisible('today-screen');
   await page.goto(base + '/session?mode=topic&packId=cdl-air-brakes&topicId=parts');
-  await h.expectPath(/^\/paywall\?from=topicPractice/, 30000);
+  await h.expectPath(/^\/paywall\?from=lockedPack/, 30000);
+  await h.vis('paywall-close').click();
+  await h.waitVisible('today-screen');
+  await page.goto(base + '/session?mode=review');
+  await h.expectPath(/^\/paywall\?from=missedReview/, 30000);
   await h.vis('paywall-close').click();
   await h.waitVisible('today-screen');
   ok('deep links into gated sessions redirect to the paywall');
 
-  step('First (free) practice test: 50 General Knowledge questions');
+  step('A free practice test: 50 General Knowledge questions, not counted toward the study cap');
   await h.vis('tab-practice').click();
   await h.waitVisible('practice-screen');
   await h.vis('practice-cdl-general-knowledge').click();
@@ -434,31 +522,116 @@ async function mainFlow(browser, base, content) {
   const pVerdict = await h.text('result-verdict');
   assert(pVerdict.toLowerCase().includes(pCorrect >= pNeed ? 'pass mark met' : 'below pass mark'), `practice verdict: ${pVerdict}`);
   assert((await h.text('result-detail')).includes(`You needed ${pNeed} of ${pTotal}`), `practice result should show the pass mark (${pNeed} of ${pTotal})`);
+  await assertNoAds(page, 'result (web)');
   await h.shot('result-practice');
   ok(`practice test ${pCorrect}/${pTotal}, pass mark ${pNeed} of ${pTotal} shown, verdict "${pCorrect >= pNeed ? 'Pass mark met' : 'Below pass mark'}"`);
   await h.vis('result-done').click();
   await h.waitVisible('today-screen');
-
-  step('Second practice test is gated');
+  assert((await h.text('study-cap-note')).includes('20 of 30 study questions left today'), 'a practice test does not count toward the study cap');
   await h.vis('tab-practice').click();
   await h.waitVisible('practice-screen');
-  assert((await h.text('free-test-note')).includes('Free practice test used'), 'free test note should say used');
+  assert((await h.text('free-test-note')).includes('9 of 10 free practice tests left'), 'one free test used');
+  ok('practice answers did not touch the study cap; 9 of 10 free tests left');
+
+  step('The 11th practice test is gated (state seeded with 10 tests used)');
+  await patchProgressAndReload(page, h, { freePracticeTestsUsed: 10 });
+  await h.vis('tab-practice').click();
+  await h.waitVisible('practice-screen');
+  assert((await h.text('free-test-note')).includes('Free practice tests used (10 of 10)'), 'free test note should say all 10 used');
   await h.vis('practice-cdl-general-knowledge').click();
   await h.expectPath(/^\/paywall\?from=practiceTest/);
-  await assertPaywallHonest(page, h, 'practice-test paywall');
-  await h.shot('paywall-second-practice');
-  ok('second practice test -> paywall');
+  await assertPaywallHonest(page, h, '11th-practice-test paywall', 'unlock');
+  await h.shot('paywall-eleventh-practice');
+  await h.vis('paywall-close').click();
+  await page.goto(base + '/session?mode=practice&packId=cdl-general-knowledge');
+  await h.expectPath(/^\/paywall\?from=practiceTest/, 30000);
+  await h.vis('paywall-close').click();
+  await h.waitVisible('today-screen');
+  ok('after 10 free tests, the tab and a deep link both open the paywall ("Full Unlock is enough")');
 
-  step('Purchase Plus with the mock (annual)');
-  await h.vis('paywall-cta').click();
+  step('Daily study cap reached mid-session (state seeded with 28 study answers today)');
+  await patchProgressAndReload(page, h, { studyCount: { day: '__TODAY__', answered: 28 } });
+  assert((await h.text('study-cap-note')).includes('2 of 30 study questions left today'), `Today shows 2 left: ${await h.text('study-cap-note')}`);
+  await h.vis('start-daily').click();
+  await h.expectPath(/^\/session\?mode=daily/);
+  await h.waitVisible('question-prompt');
+  const capRun = [];
+  for (let i = 0; i < 2; i++) {
+    await h.waitVisible('question-prompt');
+    const q = await answer(page, h, content, true);
+    await h.waitVisible('explanation');
+    capRun.push({ id: q.id, correct: true });
+    if (i === 0) {
+      assert(/Next question/.test(await h.vis('session-next').innerText()), 'session continues while study questions are left');
+      await h.vis('session-next').click();
+    }
+  }
+  await h.waitVisible('cap-reached-note');
+  assert(/daily limit/.test(await h.text('cap-reached-note')), 'in-session note explains the limit');
+  assert(/See results/.test(await h.vis('session-next').innerText()), 'the session ends cleanly at the cap: "See results"');
+  await h.shot('session-cap-reached');
+  await h.vis('session-next').click();
+  await h.expectPath(/^\/result/);
+  await h.waitVisible('result-screen');
+  tally(capRun);
+  assert((await h.text('result-headline')) === '2 of 2 correct', `capped session result covers what was answered: ${await h.text('result-headline')}`);
+  const capNotice = await h.text('cap-notice');
+  assert(/Daily study limit reached/.test(capNotice) && /stopped after 2 questions/.test(capNotice), `cap notice: ${capNotice}`);
+  assert(/reset at midnight, your local time \(in about/.test(await h.text('cap-reset')), 'cap notice says when it resets');
+  assert(/PassLane Pro removes the daily limit/.test(await h.text('cap-remove')) && /Full Unlock does not remove it/.test(await h.text('cap-remove')), 'cap notice says what removes it');
+  await h.shot('result-cap');
+  ok(`cap hit mid-session: ended after 2 answers with a 2/2 result and an honest limit notice ("${await h.text('cap-reset')}")`);
+  await h.vis('result-done').click();
+  await h.waitVisible('today-screen');
+  assert(/Daily limit reached: 30 of 30/.test(await h.text('study-cap-note')), 'Today shows the limit reached');
+  await h.vis('start-daily').click();
+  await h.expectPath(/^\/limit/);
+  await h.waitVisible('limit-panel');
+  const limitText = await h.text('limit-screen');
+  assert(/You have answered 30 study questions today/.test(limitText), 'limit screen states the limit');
+  assert(/Practice tests do not count toward this limit \(0 of 10 free tests left\)/.test(limitText), 'limit screen is honest about practice tests');
+  assert(/reset at midnight, your local time/.test(await h.text('limit-reset')), 'limit screen states when it resets');
+  assert(/PassLane Pro removes the daily limit/.test(await h.text('limit-remove')), 'limit screen states what removes it');
+  assert(/stay reviewable/.test(await h.text('limit-keep')), 'limit screen says answers stay reviewable');
+  assert(!/watch an ad|refill|buy more questions/i.test(limitText), 'no refills sold');
+  await assertNoAds(page, 'limit screen');
+  await h.shot('limit');
+  ok('limit screen: what the limit is, when it resets, what removes it, progress kept');
+  // deep links cannot bypass the cap
+  await page.goto(base + '/session?mode=daily');
+  await h.expectPath(/^\/limit/, 30000);
+  await page.goto(base + '/session?mode=topic&packId=cdl-general-knowledge&topicId=vehicle-inspection');
+  await h.expectPath(/^\/limit/, 30000);
+  await h.waitVisible('limit-panel');
+  ok('deep links to daily and topic sessions at the cap -> limit screen');
+
+  step('Mock Full Unlock purchase: packs open, the cap stays');
+  await h.vis('limit-pro').click();
+  await h.expectPath(/^\/paywall\?from=dailyCap/);
+  await assertPaywallHonest(page, h, 'daily-cap paywall', 'pro');
+  await h.shot('paywall-daily-cap');
+  await h.vis('paywall-buy-unlock').scrollIntoViewIfNeeded();
+  await h.vis('paywall-buy-unlock').click();
+  await h.expectPath(/^\/limit/);
+  await h.waitVisible('limit-panel');
+  assert(/Full Unlock, which you already have, keeps it/.test(await h.text('limit-remove')), 'after Full Unlock the limit screen still applies and says so');
+  ok('Full Unlock bought (mock): the daily limit still applies');
+  await h.vis('limit-back').click();
+  await h.waitVisible('today-screen');
+  assert(/Daily limit reached/.test(await h.text('study-cap-note')), 'Today still capped with Full Unlock');
+  await h.vis('start-review').click();
+  await h.expectPath(/^\/limit/);
+  ok('missed review is study mode: capped for Full Unlock too');
+  await h.vis('limit-back').click();
+  await h.waitVisible('today-screen');
+  await h.vis('tab-practice').click();
   await h.waitVisible('practice-screen');
-  assert(!(await h.isVisible('free-test-note')), 'Plus user should not see the free test note');
-  const practiceText = await h.text('practice-screen');
-  assert(!/Locked\. Included with PassLane Plus/.test(practiceText), 'no pack should be locked for Plus');
-  await h.shot('practice-plus');
-  ok('mock purchase -> back to Practice, every pack unlocked');
+  assert(!(await h.isVisible('free-test-note')), 'Full Unlock user should not see the free test note');
+  assert(!/Locked\. Included with Full Unlock/.test(await h.text('practice-screen')), 'no pack should be locked for Full Unlock');
+  await h.shot('practice-unlock');
+  ok('Full Unlock: every pack open, unlimited practice tests');
 
-  step('Plus: exam simulator (Air Brakes) with timer and no feedback until the end');
+  step('Full Unlock: exam simulator (Air Brakes) with timer and no feedback until the end; not blocked by the cap');
   const abPack = content.packs.get('cdl-air-brakes');
   await h.vis('exam-cdl-air-brakes').click();
   await h.expectPath(/^\/session\?mode=exam&packId=cdl-air-brakes/);
@@ -497,12 +670,53 @@ async function mainFlow(browser, base, content) {
   const eVerdict = await h.text('result-verdict');
   assert(eVerdict.toLowerCase().includes(eCorrect >= eNeed ? 'pass mark met' : 'below pass mark'), `exam verdict: ${eVerdict}`);
   assert((await h.text('result-detail')).includes(`You needed ${eNeed} of ${eTotal}`), 'exam result should show the pass mark');
+  assert(!(await h.isVisible('cap-notice')), 'an exam result carries no cap notice');
+  await assertNoAds(page, 'exam result (web)');
   await h.shot('result-exam');
   ok(`exam ${eCorrect}/${eTotal} -> "${eCorrect >= eNeed ? 'Pass mark met' : 'Below pass mark'}" against ${eNeed} of ${eTotal}`);
   await h.vis('result-done').click();
   await h.waitVisible('today-screen');
 
-  step('Plus: missed-question review shows the questions answered wrong earlier');
+  step('Full Unlock: AI explain is still Pro-only; settings offer the upgrade to Pro');
+  await h.vis('tab-settings').click();
+  await h.waitVisible('settings-screen');
+  assert((await h.text('plan-name')) === 'Full Unlock', `settings plan name: ${await h.text('plan-name')}`);
+  assert(/Upgrade to PassLane Pro/.test(await h.vis('settings-upgrade').innerText()), 'unlock -> Pro upgrade path in Settings');
+  assert(/not credited toward it/.test(await h.text('plan-detail')), 'settings is honest that the unlock price is not credited toward Pro');
+  assert(await h.isVisible('privacy-choices'), 'Settings has a "Privacy choices" entry for a tier with ads');
+  assert(/not shown in this build/.test(await h.text('privacy-card')), 'privacy card explains there are no ads on web');
+  await h.shot('settings-unlock');
+  await h.vis('settings-upgrade').click();
+  await h.expectPath(/^\/paywall\?from=settings/);
+  await h.waitVisible('paywall-unlock-owned');
+  assert(/Upgrade to PassLane Pro/.test(await h.text('paywall-title')), 'paywall title for an unlock user');
+  assert(!(await h.isVisible('paywall-buy-unlock')), 'Full Unlock cannot be bought twice');
+  assert(/not credited toward it/.test(await h.text('paywall-unlock-owned')), 'paywall is honest about no credit toward Pro');
+  await h.shot('paywall-unlock-owner');
+  await h.vis('paywall-close').click();
+  await h.waitVisible('settings-screen');
+  ok('Settings: tier "Full Unlock", upgrade path to Pro, privacy choices entry, no credit implied');
+
+  step('Mock Pro purchase removes the daily cap');
+  await h.vis('tab-today').click();
+  await h.waitVisible('today-screen');
+  await h.vis('start-daily').click();
+  await h.expectPath(/^\/limit/);
+  await h.vis('limit-pro').click();
+  await h.expectPath(/^\/paywall\?from=dailyCap/);
+  await h.waitVisible('paywall-cta');
+  await h.vis('paywall-cta').click();
+  await h.expectPath(/^\/limit/);
+  await h.waitVisible('limit-open');
+  assert(/no daily study limit/.test(await h.text('limit-open')), 'limit screen after Pro says there is no limit');
+  await h.vis('limit-back').click();
+  await h.waitVisible('today-screen');
+  assert(!(await h.isVisible('study-cap-note')), 'Pro sees no cap note');
+  assert(/Start today's session/.test(await h.vis('start-daily').innerText()), 'daily session open again for Pro');
+  await h.shot('today-pro');
+  ok('Pro bought (mock): no cap, the daily session opens again');
+
+  step('Pro: missed-question review shows the questions answered wrong earlier');
   const expectedMissed = wrongIds.size;
   todayText = await h.text('today-screen');
   assert(todayText.includes(`${expectedMissed} missed questions waiting`), `Today should show ${expectedMissed} missed questions`);
@@ -525,7 +739,8 @@ async function mainFlow(browser, base, content) {
   });
   tally(review.results);
   assert(new Set(reviewSeen).size === review.total, 'review questions are distinct');
-  ok(`review had ${review.total} questions, all from the ${expectedMissed} answered wrong before`);
+  assert(!(await h.isVisible('cap-notice')), 'Pro never sees the cap notice');
+  ok(`review had ${review.total} questions, all from the ${expectedMissed} answered wrong before; past 30 study answers with no cap`);
   await h.shot('result-review');
   await h.vis('result-done').click();
   await h.waitVisible('today-screen');
@@ -540,15 +755,17 @@ async function mainFlow(browser, base, content) {
   };
   await expectStat('Answered', answered);
   await expectStat('Accuracy', `${Math.round((correct / answered) * 100)}%`);
-  await expectStat('Sessions', 4);
+  await expectStat('Sessions', 5);
   await expectStat('Active days', 1);
   await expectStat('Tests passed', `${(pCorrect >= pNeed ? 1 : 0) + (eCorrect >= eNeed ? 1 : 0)}/2`);
   await h.shot('progress');
-  ok(`progress: ${answered} answered, ${Math.round((correct / answered) * 100)}% accuracy, 4 sessions, 1 active day, tests passed shown`);
+  ok(`progress: ${answered} answered, ${Math.round((correct / answered) * 100)}% accuracy, 5 sessions, 1 active day, tests passed shown`);
 
-  step('Settings: reminder off by default; web reports unsupported in words');
+  step('Settings: Pro plan shown; reminder off by default; web reports unsupported in words');
   await h.vis('tab-settings').click();
   await h.waitVisible('settings-screen');
+  assert((await h.text('plan-name')) === 'PassLane Pro', 'settings shows the Pro tier');
+  assert(!(await h.isVisible('settings-upgrade')) && !(await h.isVisible('privacy-card')), 'no upgrade or ad privacy card for Pro on web');
   const toggle = page.locator('[data-testid="reminder-toggle"]:visible [role="switch"], [data-testid="reminder-toggle"]:visible input, [data-testid="reminder-toggle"][role="switch"]:visible').first();
   const checkedBefore = await toggle.evaluate((el) => (el.checked !== undefined ? el.checked : el.getAttribute('aria-checked') === 'true'));
   assert(checkedBefore === false, 'reminder must be off by default');
@@ -561,13 +778,14 @@ async function mainFlow(browser, base, content) {
   assert(checkedAfter === false, 'reminder must stay off when unsupported');
   const st = await h.text('settings-screen');
   assert(!/guarantee(?!s? that)/i.test(st.replace('does not guarantee', '')), 'settings must not make guarantee claims');
+  assert(!/\bPlus\b/.test(st), 'no Plus wording left in Settings');
   await h.shot('settings-reminder-unsupported');
   ok(`reminder toggle on web: "${rn}"`);
 
   step('Tabs all render without errors');
   await h.vis('tab-today').click();
   await h.waitVisible('today-screen');
-  await h.shot('today-plus');
+  await h.shot('today-pro-end');
   h.checkErrors('end of main flow');
   await context.close();
   return { answered, correct, missed: wrongIds.size };
@@ -586,30 +804,30 @@ async function quitFlow(browser, base, content) {
     schemaVersion: 1, installId: 'install-e2e-quit', onboarded: true, paywallSeen: true,
     profile: { licenceClass: 'C', endorsements: [], testDate: null, dailyGoal: 5 },
     cards: {}, streak: { current: 0, longest: 0, lastActiveDay: null, lastFreezeWeek: null, frozenDays: [] },
-    dayLog: {}, tests: [], freePracticeTestsUsed: 0, reminder: { enabled: false, hour: 19, minute: 0 },
+    dayLog: {}, tests: [], freePracticeTestsUsed: 9, reminder: { enabled: false, hour: 19, minute: 0 },
   };
   await context.addInitScript(([key, value]) => {
     if (!localStorage.getItem(key)) localStorage.setItem(key, value);
   }, [PROGRESS_KEY, JSON.stringify(seed)]);
 
-  step('Free practice test is spent on its first answer (quit and deep link cannot retake it)');
+  step('The 10th free practice test is spent on its first answer (quit and deep link cannot retake it)');
   await page.goto(base + '/session?mode=practice&packId=cdl-general-knowledge');
   await h.waitVisible('question-prompt', 30000);
   await answer(page, h, content, true);
   await h.vis('session-quit').click();
   await h.waitVisible('quit-confirm');
-  assert(/one free practice test/.test(await h.text('quit-confirm')), 'quit panel should say the free test is spent');
+  assert(/counts as one of your 10 free practice tests/.test(await h.text('quit-confirm')), 'quit panel should say the free test is spent');
   await h.shot('quit-free-practice');
   await h.vis('quit-confirm-confirm').click();
   await h.waitVisible('today-screen');
   ok('quit after one answer: panel explains the free test is used');
   await page.goto(base + '/session?mode=practice&packId=cdl-general-knowledge');
   await h.expectPath(/^\/paywall\?from=practiceTest/);
-  ok('deep link to a second practice test after quitting -> paywall');
+  ok('deep link to an 11th practice test after quitting the 10th -> paywall');
   await h.vis('paywall-close').click();
   await h.vis('tab-practice').click();
   await h.waitVisible('practice-screen');
-  assert((await h.text('free-test-note')).includes('Free practice test used'), 'free test note should say used after quitting');
+  assert((await h.text('free-test-note')).includes('Free practice tests used (10 of 10)'), 'free test note should say used after quitting');
   ok('Practice tab shows the free test as used');
   h.checkErrors('end of quit flow');
   await context.close();
@@ -660,16 +878,30 @@ async function proxyFlow(browser, base, content) {
     return route.fulfill({ status: 429, headers: { ...cors, 'Content-Type': 'application/json' }, body: JSON.stringify({ error: 'quota' }) });
   });
 
-  step('Proxy build: buy Plus from Settings');
+  step('Proxy build: buy Full Unlock from Settings; AI explain stays Pro-only; buy Pro from its paywall');
   await page.goto(base + '/');
   await h.waitVisible('today-screen', 30000);
   await h.vis('tab-settings').click();
   await h.waitVisible('settings-upgrade');
   await h.vis('settings-upgrade').click();
   await h.expectPath(/^\/paywall\?from=settings/);
-  await h.vis('paywall-cta').click();
+  await h.vis('paywall-buy-unlock').click();
   await h.waitVisible('settings-screen');
-  ok('Plus via mock purchase');
+  await h.vis('tab-today').click();
+  await h.vis('start-daily').click();
+  await h.waitVisible('question-prompt');
+  await answer(page, h, content, true);
+  await h.waitVisible('ai-explain');
+  assert(/Pro feature/.test(await h.vis('ai-explain').getAttribute('aria-label')), 'AI explain is a Pro feature for a Full Unlock user');
+  await h.vis('ai-explain').click();
+  await h.expectPath(/^\/paywall\?from=aiExplain/);
+  assert(calls.length === 0, 'a Full Unlock user never calls the proxy');
+  await h.vis('paywall-cta').click();
+  await h.waitVisible('ai-explain');
+  ok('Full Unlock: AI explain opens the paywall, no proxy call; Pro bought from that paywall (mock)');
+  await h.vis('session-quit').click();
+  await h.vis('quit-confirm-confirm').click();
+  await h.waitVisible('today-screen');
 
   step('Proxy build: "Explain this differently" shows the AI text, labelled, with a report link');
   await h.vis('tab-today').click();
