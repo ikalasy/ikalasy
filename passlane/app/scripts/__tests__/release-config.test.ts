@@ -17,11 +17,13 @@ const APP_ID = 'ca-app-pub-6458693514840635~6079428693';
 const BANNER = 'ca-app-pub-6458693514840635/5801720384';
 const INTERSTITIAL = 'ca-app-pub-6458693514840635/6107348852';
 const RC_KEY = 'goog_keTCZLRJUQUSfEqaOjAikwWEHWa';
+const PROXY = 'https://passlane-proxy.williambroberts13.workers.dev';
 
 const GOOD_ENV: Env = {
   EXPO_PUBLIC_ADMOB_BANNER_ID: BANNER,
   EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID: INTERSTITIAL,
   EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: RC_KEY,
+  EXPO_PUBLIC_PROXY_URL: PROXY,
 };
 
 function config(appId?: string): ExpoConfig {
@@ -52,7 +54,7 @@ describe('checkReleaseConfig', () => {
     only(checkReleaseConfig(GOOD_ENV, {}), /AdMob Android app id is missing/);
   });
 
-  it.each(['EXPO_PUBLIC_ADMOB_BANNER_ID', 'EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID', 'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY'])('reports %s missing or empty', (name) => {
+  it.each(['EXPO_PUBLIC_ADMOB_BANNER_ID', 'EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID', 'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY', 'EXPO_PUBLIC_PROXY_URL'])('reports %s missing or empty', (name) => {
     const without = { ...GOOD_ENV };
     delete without[name];
     only(checkReleaseConfig(without, config(APP_ID)), new RegExp(`^${name} is missing`));
@@ -61,7 +63,7 @@ describe('checkReleaseConfig', () => {
 
   it('lists every problem when nothing is set', () => {
     const problems = checkReleaseConfig({}, config());
-    expect(problems).toHaveLength(4);
+    expect(problems).toHaveLength(5);
   });
 
   it("rejects Google's sample app ids", () => {
@@ -118,6 +120,16 @@ describe('checkReleaseConfig', () => {
     }
   });
 
+  it('requires the AI proxy URL to be an https URL', () => {
+    for (const bad of ['http://passlane-proxy.williambroberts13.workers.dev', 'passlane-proxy.williambroberts13.workers.dev', 'ftp://example.com',
+      'https://', 'https:// example.com', 'not a url', 'https://user:pw@example.com']) {
+      only(checkReleaseConfig({ ...GOOD_ENV, EXPO_PUBLIC_PROXY_URL: bad }, config(APP_ID)), /EXPO_PUBLIC_PROXY_URL .* is not an https URL/);
+    }
+    for (const good of [PROXY, `${PROXY}/`, ' https://proxy.example.com/base ']) {
+      expect(checkReleaseConfig({ ...GOOD_ENV, EXPO_PUBLIC_PROXY_URL: good }, config(APP_ID))).toEqual([]);
+    }
+  });
+
   it('reads the app id from the ads plugin entry', () => {
     expect(androidAdMobAppId(config(APP_ID))).toBe(APP_ID);
     expect(androidAdMobAppId(config())).toBe('');
@@ -142,8 +154,8 @@ describe('isReleaseBuild / assertReleaseConfig', () => {
   it('throws one error listing every problem in a release build', () => {
     let message = '';
     try { assertReleaseConfig({ PASSLANE_RELEASE: '1' }, config('ca-app-pub-3940256099942544~3347511713')); } catch (e) { message = (e as Error).message; }
-    expect(message).toMatch(/4 problems/);
-    for (const part of ["Google's sample app id", 'EXPO_PUBLIC_ADMOB_BANNER_ID is missing', 'EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID is missing', 'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY is missing']) {
+    expect(message).toMatch(/5 problems/);
+    for (const part of ["Google's sample app id", 'EXPO_PUBLIC_ADMOB_BANNER_ID is missing', 'EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID is missing', 'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY is missing', 'EXPO_PUBLIC_PROXY_URL is missing']) {
       expect(message).toContain(part);
     }
     expect(() => assertReleaseConfig({ EAS_BUILD_PROFILE: 'production', ...GOOD_ENV }, config(APP_ID))).not.toThrow();
@@ -179,7 +191,7 @@ describe('app.config.js', () => {
     expect(() => withEnv({ config: appJson.expo })).toThrow(/sample app id/);
   });
 
-  it('eas.json: production carries every real id; preview only the RevenueCat key (test ads)', () => {
+  it('eas.json: production carries every real id and the proxy; preview only the RevenueCat key (test ads, no proxy yet)', () => {
     const prod = easJson.build.production.env ?? {};
     expect(checkReleaseConfig({ ...prod }, appJson.expo)).toEqual([]);
     expect(prod).toEqual(GOOD_ENV);
@@ -187,5 +199,6 @@ describe('app.config.js', () => {
     expect(preview).toEqual({ EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: RC_KEY });
     expect(preview.EXPO_PUBLIC_ADMOB_BANNER_ID).toBeUndefined();
     expect(preview.EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID).toBeUndefined();
+    expect(preview.EXPO_PUBLIC_PROXY_URL).toBeUndefined();
   });
 });

@@ -127,6 +127,7 @@ The identifiers below are public (they ship inside the app), so they are committ
 | AdMob banner unit | `ca-app-pub-6458693514840635/5801720384` | `eas.json` `build.production.env.EXPO_PUBLIC_ADMOB_BANNER_ID` |
 | AdMob interstitial unit | `ca-app-pub-6458693514840635/6107348852` | `eas.json` `build.production.env.EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` |
 | RevenueCat Google Play public SDK key | `goog_keTCZLRJUQUSfEqaOjAikwWEHWa` | `eas.json` `build.production.env` and `build.preview.env` (`EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`) |
+| AI explain proxy URL | `https://passlane-proxy.williambroberts13.workers.dev` | `eas.json` `build.production.env.EXPO_PUBLIC_PROXY_URL` (not in `preview`: the proxy is not deployed yet, so test builds show "not available in this build") |
 
 - **Test builds use test ads.** The `preview` profile (installable APK for testers) sets the RevenueCat
   key but deliberately not the ad unit ids, so it shows Google's test ads. Never put the real unit ids
@@ -136,7 +137,7 @@ The identifiers below are public (they ship inside the app), so they are committ
 - **Release builds fail loudly when anything is missing.** `scripts/release-config.js` exports
   `checkReleaseConfig(env, expoConfig)`, a pure function that returns every problem: the AdMob app
   id, `EXPO_PUBLIC_ADMOB_BANNER_ID`, `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` or
-  `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` missing; Google's sample app id or any
+  `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` missing; `EXPO_PUBLIC_PROXY_URL` missing or not an https URL; Google's sample app id or any
   `ca-app-pub-3940256099942544` unit id; a malformed id (app id `ca-app-pub-<16 digits>~<10 digits>`,
   unit ids `ca-app-pub-<16 digits>/<10 digits>`); unit ids from another publisher than the app id; a
   RevenueCat key that does not start with `goog_`. `app.config.js` calls it and throws one error
@@ -151,8 +152,9 @@ The identifiers below are public (they ship inside the app), so they are committ
   EXPO_PUBLIC_ADMOB_BANNER_ID=ca-app-pub-6458693514840635/5801720384 \
   EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID=ca-app-pub-6458693514840635/6107348852 \
   EXPO_PUBLIC_REVENUECAT_ANDROID_KEY=goog_keTCZLRJUQUSfEqaOjAikwWEHWa \
+  EXPO_PUBLIC_PROXY_URL=https://passlane-proxy.williambroberts13.workers.dev \
   npm run check:release   # exit 0: "Release configuration OK: ..."
-  npm run check:release   # without them: exit 1, lists the three missing variables
+  npm run check:release   # without them: exit 1, lists the four missing variables
   ```
 - `android.allowBackup` is `false` in `app.json`: study data stays on the phone (as the privacy policy
   says) and is not copied to Google Drive backups or device-to-device transfer.
@@ -234,7 +236,7 @@ environment variables).
 | Variable | Purpose | When unset |
 | --- | --- | --- |
 | `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY` | RevenueCat public Android SDK key (set in `eas.json` for `production` and `preview`) | dev builds and web use the mock billing service; a **release** Android build uses the "unavailable" service: prices are shown, purchase is disabled, Full Unlock and Pro can never be granted |
-| `EXPO_PUBLIC_PROXY_URL` | base URL of the AI explain proxy (`../proxy`), no trailing slash | "Explain this differently" shows "not available in this build"; everything else works offline |
+| `EXPO_PUBLIC_PROXY_URL` | base URL of the AI explain proxy (`../proxy`), no trailing slash (set in `eas.json` for `production` only; required for a release build) | "Explain this differently" shows "not available in this build"; everything else works offline |
 | `EXPO_PUBLIC_ADMOB_BANNER_ID` | real AdMob banner unit id (set in `eas.json` for `production` only) | Google's test banner unit |
 | `EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID` | real AdMob interstitial unit id (set in `eas.json` for `production` only) | Google's test interstitial unit |
 | `ADMOB_ANDROID_APP_ID` | override for the AdMob app id, read by `app.config.js` at build time (not `EXPO_PUBLIC_`, not in the JS bundle) | the real app id in `app.json` |
@@ -287,8 +289,8 @@ npm run build:aab   # sync-packs, then eas build --platform android --profile pr
 - [ ] AdMob: in Privacy & messaging, publish a GDPR (and US states) consent message, which the UMP
       flow shows; set the app's audience as not child-directed and the max content rating to G;
       add `app-ads.txt` on the developer website.
-- [ ] Deploy the proxy (`../proxy`), give it the model API key and RevenueCat secret, and set
-      `EXPO_PUBLIC_PROXY_URL` for the build.
+- [ ] Deploy the proxy (`../proxy`) at `https://passlane-proxy.williambroberts13.workers.dev` (the
+      production build's `EXPO_PUBLIC_PROXY_URL`) and give it the model API key and RevenueCat secret.
 - [ ] Replace the placeholder icon, adaptive icon and splash artwork in `assets/` (no splash
       screen plugin is configured yet; `expo-system-ui` is not installed, so prebuild warns that
       `userInterfaceStyle` is ignored on Android).

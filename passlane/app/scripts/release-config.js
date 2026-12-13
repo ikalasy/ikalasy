@@ -1,8 +1,9 @@
 // Release configuration check. Pure: no file or network access in checkReleaseConfig().
 //
 // A release build (EAS profile "production", or PASSLANE_RELEASE=1) must carry the real AdMob app
-// id, the real banner and interstitial unit ids and the RevenueCat Google Play SDK key. Without
-// them the app would ship Google's test ads or be unable to sell anything, so app.config.js throws
+// id, the real banner and interstitial unit ids, the RevenueCat Google Play SDK key and the https
+// URL of the AI explain proxy. Without them the app would ship Google's test ads, be unable to sell
+// anything or lose a Pro feature, so app.config.js throws
 // with every problem listed. Nothing here runs for any other build, for Jest or for the web export.
 //
 //   npm run check:release   (PASSLANE_RELEASE=1 node scripts/release-config.js; used by CI)
@@ -17,6 +18,18 @@ const ADS_PLUGIN = 'react-native-google-mobile-ads';
 
 const UNIT_VARS = ['EXPO_PUBLIC_ADMOB_BANNER_ID', 'EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID'];
 const REVENUECAT_VAR = 'EXPO_PUBLIC_REVENUECAT_ANDROID_KEY';
+const PROXY_VAR = 'EXPO_PUBLIC_PROXY_URL';
+
+/** True for an absolute https URL with a host (the AI explain proxy base URL). */
+function isHttpsUrl(v) {
+  if (/\s/.test(v)) return false;
+  try {
+    const u = new URL(v);
+    return u.protocol === 'https:' && u.hostname.length > 0 && !u.username && !u.password;
+  } catch {
+    return false;
+  }
+}
 
 /** True for the builds the check guards: EAS profile "production", or PASSLANE_RELEASE=1. */
 function isReleaseBuild(env) {
@@ -87,6 +100,13 @@ function checkReleaseConfig(env, expoConfig) {
     problems.push(`${REVENUECAT_VAR} is not a RevenueCat Google Play public SDK key (it must start with "goog_").`);
   }
 
+  const proxy = read(env, PROXY_VAR);
+  if (!proxy) {
+    problems.push(`${PROXY_VAR} is missing (without it "Explain this differently" is unavailable for Pro subscribers).`);
+  } else if (!isHttpsUrl(proxy)) {
+    problems.push(`${PROXY_VAR} "${proxy}" is not an https URL.`);
+  }
+
   return problems;
 }
 
@@ -117,7 +137,7 @@ if (require.main === module) {
       if (problems.length) console.log(problems.map((p) => `  - ${p}`).join('\n'));
       process.exit(0);
     }
-    console.log(`Release configuration OK: AdMob app id ${androidAdMobAppId(config)}, banner and interstitial units set, RevenueCat key set.`);
+    console.log(`Release configuration OK: AdMob app id ${androidAdMobAppId(config)}, banner and interstitial units set, RevenueCat key set, proxy ${read(process.env, PROXY_VAR)}.`);
   } catch (e) {
     console.error(e instanceof Error ? e.message : String(e));
     process.exit(1);
