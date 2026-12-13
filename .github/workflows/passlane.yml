@@ -64,6 +64,13 @@ jobs:
           npm test
           npx tsc --noEmit
           npm run lint
+      - name: Release configuration check
+        working-directory: passlane/app
+        env:
+          EXPO_PUBLIC_ADMOB_BANNER_ID: ca-app-pub-6458693514840635/5801720384
+          EXPO_PUBLIC_ADMOB_INTERSTITIAL_ID: ca-app-pub-6458693514840635/6107348852
+          EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: goog_keTCZLRJUQUSfEqaOjAikwWEHWa
+        run: npm run check:release
 
   android:
     name: Android APK
@@ -87,9 +94,23 @@ jobs:
           npm ci
           node scripts/sync-packs.js
           npx expo prebuild --platform android --no-install
+      # Test build: real AdMob app id and RevenueCat key, but Google's test ad
+      # units (the ad unit variables are deliberately not set here).
       - name: Build the APK
         working-directory: passlane/app/android
+        env:
+          EXPO_PUBLIC_REVENUECAT_ANDROID_KEY: goog_keTCZLRJUQUSfEqaOjAikwWEHWa
         run: ./gradlew assembleRelease --no-daemon
+      - name: Check the built manifest
+        run: |
+          APK=$(ls passlane/app/android/app/build/outputs/apk/release/*.apk | head -1)
+          AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT" dump permissions "$APK" | tee permissions.txt
+          grep -q "com.google.android.gms.permission.AD_ID" permissions.txt || { echo "AD_ID permission is missing"; exit 1; }
+          "$AAPT" dump xmltree --file AndroidManifest.xml "$APK" > manifest.txt
+          grep -A1 "allowBackup" manifest.txt | head -3
+          grep "allowBackup" manifest.txt | grep -q "=false" || { echo "allowBackup is not false"; exit 1; }
+          grep -q "ca-app-pub-6458693514840635~6079428693" manifest.txt || { echo "AdMob app id is not the real one"; exit 1; }
       # Signed with the debug key and built without a RevenueCat key, so it is
       # for installing on a test device only: purchases are unavailable in it.
       - uses: actions/upload-artifact@v4
