@@ -12,5 +12,5 @@ CLAUDE_MODEL = "claude-haiku-5-5"
 
 [[kv_namespaces]]
 binding = "PASSLANE_KV"
-# PLACEHOLDER: replace with the id printed by `wrangler kv namespace create PASSLANE_KV`
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+# Namespace "passlane-proxy-quota"
+id = "d44fefb2b8554fc485b66e5fbe7278fc"

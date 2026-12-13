@@ -92,8 +92,8 @@ cd passlane/proxy
 npm ci
 npx wrangler login
 
-# 1. KV namespace; paste the printed id into wrangler.toml (replace REPLACE_WITH_KV_NAMESPACE_ID)
-npx wrangler kv namespace create PASSLANE_KV
+# 1. KV namespace: already created ("passlane-proxy-quota") and set in wrangler.toml. For a new
+#    environment: npx wrangler kv namespace create PASSLANE_KV, then put the printed id in wrangler.toml.
 
 # 2. Secrets (prompted, never echoed)
 npx wrangler secret put ANTHROPIC_API_KEY
