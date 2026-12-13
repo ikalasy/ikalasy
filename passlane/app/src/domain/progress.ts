@@ -1,8 +1,9 @@
 // Pure state transitions for everything persisted.
 import type {
   CardState, DayKey, DayLog, Endorsement, LicenceClass, Profile, ProgressState, ReminderSettings,
-  SessionSummary, StreakState, TestRecord,
+  SessionSummary, StreakState, StudyCount, TestRecord, Tier,
 } from './types';
+import { recordStudyAnswer } from './limits';
 import { scheduleAnswer } from './srs';
 import { initialStreak, recordActivity } from './streak';
 import { DEFAULT_REMINDER, normalizeTime } from './reminder';
@@ -25,6 +26,7 @@ export function initialProgress(installId: string): ProgressState {
     dayLog: {},
     tests: [],
     freePracticeTestsUsed: 0,
+    studyCount: null,
     reminder: { ...DEFAULT_REMINDER },
   };
 }
@@ -103,6 +105,11 @@ function hydrateTest(v: unknown): TestRecord | null {
   };
 }
 
+function hydrateStudyCount(v: unknown): StudyCount | null {
+  if (!isObj(v) || !isDay(v.day)) return null;
+  return { day: v.day, answered: nonNegInt(v.answered) };
+}
+
 function hydrateReminder(v: unknown): ReminderSettings {
   if (!isObj(v)) return { ...DEFAULT_REMINDER };
   const t = normalizeTime(
@@ -112,7 +119,12 @@ function hydrateReminder(v: unknown): ReminderSettings {
   return { enabled: v.enabled === true, hour: t.hour, minute: t.minute };
 }
 
-/** Parse persisted JSON defensively: bad/missing/unknown-version data -> null (caller starts fresh); fills defaults for missing fields. */
+/**
+ * Parse persisted JSON defensively: bad/missing/unknown-version data -> null (caller starts fresh);
+ * fills defaults for missing fields. Saves from before the three-tier model (no `studyCount`,
+ * `freePracticeTestsUsed` counted against a limit of 1) hydrate unchanged: the study count starts
+ * at null (nothing counted today) and the used tests carry over against the new limit of 10.
+ */
 export function hydrateProgress(raw: unknown): ProgressState | null {
   if (!isObj(raw) || raw.schemaVersion !== 1) return null;
   if (typeof raw.installId !== 'string' || raw.installId.length === 0) return null;
@@ -135,6 +147,7 @@ export function hydrateProgress(raw: unknown): ProgressState | null {
     dayLog: hydrateDayLog(raw.dayLog),
     tests: Array.isArray(raw.tests) ? raw.tests.map(hydrateTest).filter((t): t is TestRecord => t !== null) : [],
     freePracticeTestsUsed: nonNegInt(raw.freePracticeTestsUsed),
+    studyCount: hydrateStudyCount(raw.studyCount),
     reminder: hydrateReminder(raw.reminder),
   };
 }
@@ -148,24 +161,30 @@ function emptyLog(): DayLog {
   return { answered: 0, correct: 0, sessions: 0 };
 }
 
-/** Updates the card via srs.scheduleAnswer (capped by profile.testDate) and dayLog[today]. Does not touch the streak. */
-export function applyAnswer(state: ProgressState, questionId: string, correct: boolean, today: DayKey): ProgressState {
+/**
+ * Updates the card via srs.scheduleAnswer (capped by profile.testDate) and dayLog[today]. Does not
+ * touch the streak. `opts.study` (daily, topic and review sessions) also counts the answer toward
+ * the daily study cap; practice tests and the exam simulator pass false. The count is kept for
+ * every tier, so it is right if a Pro subscription lapses later the same day.
+ */
+export function applyAnswer(state: ProgressState, questionId: string, correct: boolean, today: DayKey, opts: { study?: boolean } = {}): ProgressState {
   const card = scheduleAnswer(state.cards[questionId], correct, today, { testDay: state.profile?.testDate ?? null });
   const log = state.dayLog[today] ?? emptyLog();
   return {
     ...state,
     cards: { ...state.cards, [questionId]: card },
     dayLog: { ...state.dayLog, [today]: { ...log, answered: log.answered + 1, correct: log.correct + (correct ? 1 : 0) } },
+    ...(opts.study ? { studyCount: recordStudyAnswer(state.studyCount, today) } : {}),
   };
 }
 
 /**
  * Called once when a session ends: dayLog sessions+1, streak.recordActivity, and for
- * practice/exam appends a TestRecord. Mode 'demo' changes nothing. The free practice test is
- * counted by consumeFreePracticeTest when the test starts, not here (`isPlus` is kept for the
+ * practice/exam appends a TestRecord. Mode 'demo' changes nothing. Free practice tests are
+ * counted by consumeFreePracticeTest when a test starts, not here (`tier` is kept for the
  * contract and is unused).
  */
-export function completeSession(state: ProgressState, summary: SessionSummary, isPlus: boolean): ProgressState {
+export function completeSession(state: ProgressState, summary: SessionSummary, _tier: Tier): ProgressState {
   if (summary.mode === 'demo') return state;
   const day = summary.day;
   const log = state.dayLog[day] ?? emptyLog();
@@ -185,9 +204,9 @@ export function completeSession(state: ProgressState, summary: SessionSummary, i
 }
 
 /**
- * Spends one free practice test. Called when a free-tier user answers the first question of a
- * practice test, not when the test is completed: otherwise quitting (or closing the app) just
- * before the last question would hand out unlimited free tests.
+ * Spends one of the free tier's practice tests. Called when a free-tier user answers the first
+ * question of a practice test, not when the test is completed: otherwise quitting (or closing the
+ * app) just before the last question would hand out unlimited free tests.
  */
 export function consumeFreePracticeTest(state: ProgressState): ProgressState {
   return { ...state, freePracticeTestsUsed: state.freePracticeTestsUsed + 1 };

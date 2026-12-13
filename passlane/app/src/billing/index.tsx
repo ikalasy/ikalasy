@@ -1,25 +1,45 @@
-// Billing provider + hook (Worker 3). Service classes live beside this file:
+// Billing provider + hook. Service classes live beside this file:
 //   MockBillingService.ts, RevenueCatBillingService.ts, UnavailableBillingService.ts, createBillingService.ts
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { BillingService, PlanOffer, PurchaseResult } from '../domain/types';
+import type { BillingService, PlanOffer, PurchaseResult, Tier } from '../domain/types';
 import { DEFAULT_OFFERS } from '../domain/pricing';
 import { canPurchase, createBillingService } from './createBillingService';
+import { tierAtLeast, tierForProductId } from './revenueCatMapping';
 
 export interface BillingContext {
   /** false until init() and the first entitlement check finished */
   ready: boolean;
-  isPlus: boolean;
+  /** 'free' | 'unlock' (one-time Full Unlock) | 'pro' (subscription; implies unlock) */
+  tier: Tier;
+  /** tier === 'pro': no daily cap, no ads, AI explain */
+  isPro: boolean;
+  /** tier is 'unlock' or 'pro': every pack, unlimited practice tests, exam simulator, missed review */
+  hasUnlock: boolean;
   offers: PlanOffer[];
   /** RevenueCat app user id (mock: 'mock-user'); '' until ready */
   appUserId: string;
   /** false when no store is reachable (release build without keys): paywall shows "unavailable" instead of buying */
   purchasesAvailable: boolean;
   purchase(productId: string): Promise<PurchaseResult>;
-  restore(): Promise<boolean>;
+  /** restores the one-time unlock and any active Pro subscription; resolves to the tier afterwards */
+  restore(): Promise<Tier>;
   service: BillingService;
 }
 
 const Ctx = createContext<BillingContext | null>(null);
+
+/** The higher of two tiers (a store update never downgrades a purchase made in this session until the store says so). */
+function maxTier(a: Tier, b: Tier): Tier {
+  return tierAtLeast(a, b) ? a : b;
+}
+
+/** Fills in any plan the store did not return with the fallback offer, so both columns of the paywall always render. */
+function withFallbacks(loaded: PlanOffer[]): PlanOffer[] {
+  if (loaded.length === 0) return DEFAULT_OFFERS;
+  return DEFAULT_OFFERS.map((d) => loaded.find((o) => o.plan === d.plan) ?? null)
+    .filter((o): o is PlanOffer => o !== null)
+    .concat(loaded.filter((o) => !DEFAULT_OFFERS.some((d) => d.plan === o.plan)));
+}
 
 export function BillingProvider(props: { children: ReactNode; service?: BillingService }): ReactNode {
   // created once per provider; a later change of props.service is ignored on purpose
@@ -27,27 +47,29 @@ export function BillingProvider(props: { children: ReactNode; service?: BillingS
   const purchasesAvailable = canPurchase(service);
 
   const [ready, setReady] = useState(false);
-  const [isPlus, setIsPlus] = useState(false);
+  const [tier, setTier] = useState<Tier>('free');
   const [offers, setOffers] = useState<PlanOffer[]>(DEFAULT_OFFERS);
   const [appUserId, setAppUserId] = useState('');
 
   useEffect(() => {
     let alive = true;
-    const unsubscribe = service.onEntitlementChange((plus) => { if (alive) setIsPlus(plus); });
+    const unsubscribe = service.onEntitlementChange((t) => { if (alive) setTier(t); });
     (async () => {
       try {
         await service.init();
       } catch {
         // store unreachable: stay on the free tier with fallback offers
       }
-      const [plus, loaded, userId] = await Promise.all([
-        service.isPlus().catch(() => false),
+      const [current, loaded, userId] = await Promise.all([
+        service.getTier().catch((): Tier => 'free'),
         service.getOffers().catch(() => [] as PlanOffer[]),
         service.getAppUserId().catch(() => ''),
       ]);
       if (!alive) return;
-      setIsPlus(plus);
-      setOffers(loaded.length > 0 ? loaded : DEFAULT_OFFERS);
+      setTier(current);
+      // Only the store's own offers are sold; a plan it did not return is shown from the fallback
+      // list for information, and purchase() reports it as unavailable.
+      setOffers(withFallbacks(loaded));
       setAppUserId(userId);
       setReady(true);
     })();
@@ -61,24 +83,25 @@ export function BillingProvider(props: { children: ReactNode; service?: BillingS
     } catch (err) {
       result = { status: 'error', message: err instanceof Error && err.message ? err.message : 'The purchase could not be completed.' };
     }
-    if (result.status === 'purchased') setIsPlus(true);
+    const grants = tierForProductId(productId);
+    if (result.status === 'purchased' && grants) setTier((t) => maxTier(t, grants));
     return result;
   }, [service]);
 
-  const restore = useCallback(async (): Promise<boolean> => {
-    let plus = false;
+  const restore = useCallback(async (): Promise<Tier> => {
+    let restored: Tier = 'free';
     try {
-      plus = await service.restore();
+      restored = await service.restore();
     } catch {
-      plus = false;
+      restored = 'free';
     }
-    if (plus) setIsPlus(true);
-    return plus;
+    if (restored !== 'free') setTier(restored);
+    return restored;
   }, [service]);
 
   const value = useMemo<BillingContext>(() => ({
-    ready, isPlus, offers, appUserId, purchasesAvailable, purchase, restore, service,
-  }), [ready, isPlus, offers, appUserId, purchasesAvailable, purchase, restore, service]);
+    ready, tier, isPro: tier === 'pro', hasUnlock: tier !== 'free', offers, appUserId, purchasesAvailable, purchase, restore, service,
+  }), [ready, tier, offers, appUserId, purchasesAvailable, purchase, restore, service]);
 
   return <Ctx.Provider value={value}>{props.children}</Ctx.Provider>;
 }

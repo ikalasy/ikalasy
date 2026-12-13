@@ -3,7 +3,7 @@
  * No React, no Expo, no domain stubs: everything here is unit-tested on its own.
  */
 import type {
-  DayKey, DayLog, ExplainResult, Feature, SessionMode, SessionSummary, StreakView,
+  AccessReason, DayKey, DayLog, ExplainResult, Feature, SessionMode, SessionSummary, StreakView,
 } from '../../domain/types';
 
 // ---------- session route params ----------
@@ -51,9 +51,27 @@ export function modeTitle(mode: RunnerMode): string {
   }
 }
 
-/** Paywall route for a feature a free user cannot open. */
+/** Paywall route; `from` tells the paywall why it opened (see domain/pricing paywallContext). */
 export function paywallHref(from: string): string {
   return `/paywall?from=${encodeURIComponent(from)}`;
+}
+
+/** Route for the honest daily-limit screen. */
+export const LIMIT_HREF = '/limit';
+
+/**
+ * Where a refused feature goes: the daily cap opens the limit screen (when it resets, what
+ * removes it); a locked pack, used-up free tests or a Full Unlock feature open the paywall saying
+ * Full Unlock is enough; AI explain opens the paywall saying only Pro has it.
+ */
+export function gateHref(feature: Feature, reason: AccessReason): string {
+  switch (reason) {
+    case 'dailyCap': return LIMIT_HREF;
+    case 'lockedPack': return paywallHref('lockedPack');
+    case 'freeTestsUsed': return paywallHref('practiceTest');
+    case 'proFeature': return paywallHref('aiExplain');
+    case 'unlockFeature': return paywallHref(feature);
+  }
 }
 
 /** Route that opens a session. */
@@ -229,7 +247,7 @@ export function explainView(r: ExplainResult): ExplainView {
     case 'quotaReached':
       return { kind: 'message', text: "You've used today's alternative explanations. They reset tomorrow; the explanation above still applies." };
     case 'notEntitled':
-      return { kind: 'message', text: 'This needs an active PassLane Plus subscription. If you just subscribed, try Restore purchases in Settings.' };
+      return { kind: 'message', text: 'This needs an active PassLane Pro subscription. If you just subscribed, try Restore purchases in Settings.' };
     case 'unknownQuestion':
       return { kind: 'message', text: "An alternative explanation isn't available for this question yet. The explanation above still applies." };
   }
@@ -259,10 +277,17 @@ export function reportExplanationMailto(a: { questionId: string; chosenIndex: nu
   return `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-// ---------- free tier ----------
+// ---------- free tier / limits ----------
 
 export function freeTestLabel(used: number, limit: number): string {
   const left = Math.max(0, limit - used);
-  if (left === 0) return `Free practice test used (${limit} of ${limit}). PassLane Plus unlocks unlimited tests.`;
-  return `${plural(left, 'free practice test', 'free practice tests')} remaining on General Knowledge.`;
+  if (left === 0) return `Free practice tests used (${limit} of ${limit}). Full Unlock, a one-time purchase, gives unlimited tests.`;
+  return `${left} of ${limit} free practice tests left on General Knowledge. A test is used when you answer its first question.`;
+}
+
+/** Today screen line for the daily study cap; null = no cap (Pro). */
+export function studyCapLabel(left: number | null, cap: number): string | null {
+  if (left === null) return null;
+  if (left <= 0) return `Daily limit reached: ${cap} of ${cap} study questions answered. It resets at midnight.`;
+  return `${left} of ${cap} study questions left today. Practice tests do not count.`;
 }

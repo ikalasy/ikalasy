@@ -16,7 +16,7 @@ import {
   setReminder as domainSetReminder,
 } from '../domain/progress';
 import { normalizeTime, reminderCopy } from '../domain/reminder';
-import type { DayKey, Pack, Profile, ProgressState, ReminderSettings, SessionSummary } from '../domain/types';
+import type { DayKey, Pack, Profile, ProgressState, ReminderSettings, SessionSummary, Tier } from '../domain/types';
 import { applyReminder, cancelReminder } from '../notifications/reminders';
 import { createInstallId, createPersister, loadProgress } from './persistence';
 import { asyncStorageStore } from './storage';
@@ -33,14 +33,17 @@ export interface AppStore {
   lastResult: SessionSummary | null;
   actions: {
     completeOnboarding(profile: Profile): void;
-    /** records one answer (SRS + day log); call for every answered question except in demo mode */
-    answerQuestion(questionId: string, correct: boolean): void;
-    /** call once at the end of a session; sets lastResult, updates streak/tests. isPlus comes from useBilling() */
-    finishSession(summary: SessionSummary, isPlus: boolean): void;
+    /**
+     * records one answer (SRS + day log); call for every answered question except in demo mode.
+     * `opts.study` counts it toward the daily study cap (daily, topic and review sessions).
+     */
+    answerQuestion(questionId: string, correct: boolean, opts?: { study?: boolean }): void;
+    /** call once at the end of a session; sets lastResult, updates streak/tests. tier comes from useBilling() */
+    finishSession(summary: SessionSummary, tier: Tier): void;
     /** persists settings and (re)schedules or cancels the local notification; ok=false when permission denied or unsupported (web) */
     setReminder(reminder: ReminderSettings): Promise<{ ok: boolean; reason?: 'denied' | 'unsupported' }>;
     markPaywallSeen(): void;
-    /** free tier only: spends the one free practice test (call on the first answer of a practice test) */
+    /** free tier only: spends one of the free practice tests (call on the first answer of a practice test) */
     consumeFreePracticeTest(): void;
     /** wipes local progress (settings screen) */
     resetAll(): Promise<void>;
@@ -135,14 +138,16 @@ export function AppStoreProvider(props: {
         if (!guard('completeOnboarding')) return;
         commit(domainCompleteOnboarding(progressRef.current, profile));
       },
-      answerQuestion(questionId, correct) {
+      answerQuestion(questionId, correct, opts) {
         if (!guard('answerQuestion')) return;
-        commit(applyAnswer(progressRef.current, questionId, correct, currentDay()));
+        commit(applyAnswer(progressRef.current, questionId, correct, currentDay(), { study: opts?.study === true }));
+        // the study count gates the next session, so it must survive the app being killed
+        if (opts?.study) void persister.flush();
       },
-      finishSession(summary, isPlus) {
+      finishSession(summary, tier) {
         setLastResult(summary);
         if (!guard('finishSession')) return;
-        commit(completeSession(progressRef.current, summary, isPlus));
+        commit(completeSession(progressRef.current, summary, tier));
         void persister.flush();
       },
       async setReminder(reminder) {

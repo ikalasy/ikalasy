@@ -49,7 +49,8 @@
       ],
       "expo-font",
       "expo-sharing",
-      "expo-status-bar"
+      "expo-status-bar",
+      "react-native-google-mobile-ads"
     ],
     "experiments": {
       "typedRoutes": false

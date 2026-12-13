@@ -2,7 +2,7 @@
  * Chooses the BillingService for the current build.
  *   Android with EXPO_PUBLIC_REVENUECAT_ANDROID_KEY -> RevenueCat
  *   web, or a dev build without a key              -> in-memory mock
- *   release native build without a key (or iOS)   -> unavailable (never Plus, purchases fail)
+ *   release native build without a key (or iOS)   -> unavailable (always free, purchases fail)
  */
 import { Platform } from 'react-native';
 import type { BillingService } from '../domain/types';

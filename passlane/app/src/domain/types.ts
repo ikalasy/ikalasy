@@ -91,6 +91,8 @@ export interface SessionSummary {
   day: DayKey;
   correct: number;
   total: number;
+  /** true when the session stopped early because the daily study limit was reached */
+  endedByCap?: boolean;
   /** only for practice/exam: pass mark of the pack and whether it was met */
   passMark?: number;
   passed?: boolean;
@@ -105,6 +107,11 @@ export interface TestRecord {
 }
 
 export interface DayLog { answered: number; correct: number; sessions: number }
+/**
+ * Study-mode answers (daily, topic, missed review) counted against the daily study cap. Only the
+ * latest local day is kept; practice tests and the exam simulator never count.
+ */
+export interface StudyCount { day: DayKey; answered: number }
 export interface ReminderSettings { enabled: boolean; hour: number; minute: number }
 
 /** Everything persisted on the device (single JSON blob, no account, no backend). */
@@ -118,18 +125,28 @@ export interface ProgressState {
   streak: StreakState;
   dayLog: Record<DayKey, DayLog>;
   tests: TestRecord[];
-  /** completed full practice tests while on the free tier (free tier allows 1) */
+  /** practice tests started while on the free tier (spent on the first answer; the free tier allows 10) */
   freePracticeTestsUsed: number;
+  /** study answers counted toward the daily cap; null until the first study answer (older saves lack it) */
+  studyCount: StudyCount | null;
   reminder: ReminderSettings;
 }
 
 // ---- Gating ----
 export type Feature =
   | 'dailySession' | 'practiceTest' | 'examSimulator' | 'missedReview' | 'aiExplain' | 'topicPractice';
+/**
+ * Why access was refused (undefined when allowed):
+ *   lockedPack     a pack other than General Knowledge on the free tier (Full Unlock opens it)
+ *   unlockFeature  exam simulator / missed review on the free tier (Full Unlock opens it)
+ *   freeTestsUsed  the 10 free practice tests are spent (Full Unlock opens unlimited tests)
+ *   proFeature     AI explain without Pro (only Pro opens it)
+ *   dailyCap       the daily study limit is reached (only Pro removes it; it resets at midnight)
+ */
+export type AccessReason = 'lockedPack' | 'unlockFeature' | 'freeTestsUsed' | 'proFeature' | 'dailyCap';
 export interface AccessDecision {
   allowed: boolean;
-  /** why not: shown on the upsell. undefined when allowed */
-  reason?: 'plusPack' | 'plusFeature' | 'freeTestUsed';
+  reason?: AccessReason;
 }
 
 // ---- Readiness ----
@@ -144,16 +161,19 @@ export interface Readiness {
 }
 
 // ---- Billing ----
-export type PlanId = 'annual' | 'monthly';
+/** free; Full Unlock (one-time, entitlement `unlock`); PassLane Pro (subscription, entitlement `pro`, implies unlock). */
+export type Tier = 'free' | 'unlock' | 'pro';
+/** 'annual' and 'monthly' are the Pro subscriptions; 'unlock' is the one-time Full Unlock. */
+export type PlanId = 'annual' | 'monthly' | 'unlock';
 export interface PlanOffer {
   plan: PlanId;
-  productId: string; // passlane_plus_annual | passlane_plus_monthly
+  productId: string; // passlane_pro_annual | passlane_pro_monthly | passlane_full_unlock
   /** numeric price in major units, e.g. 39.99 */
   price: number;
   currencyCode: string; // 'USD'
   /** localized display string from the store, e.g. '$39.99' */
   priceString: string;
-  /** 7 for annual, 0 for monthly */
+  /** 7 for annual, 0 for monthly and for the one-time unlock */
   trialDays: number;
 }
 export type PurchaseResult =
@@ -166,12 +186,13 @@ export interface BillingService {
   /** RevenueCat app user id; used as the Bearer token for the AI proxy */
   getAppUserId(): Promise<string>;
   getOffers(): Promise<PlanOffer[]>;
-  isPlus(): Promise<boolean>;
+  /** current tier from the store's active entitlements (pro wins over unlock) */
+  getTier(): Promise<Tier>;
   purchase(productId: string): Promise<PurchaseResult>;
-  /** returns true when Plus is active after restoring */
-  restore(): Promise<boolean>;
+  /** restores purchases (the one-time unlock and any active Pro subscription); returns the tier afterwards */
+  restore(): Promise<Tier>;
   /** returns unsubscribe */
-  onEntitlementChange(cb: (isPlus: boolean) => void): () => void;
+  onEntitlementChange(cb: (tier: Tier) => void): () => void;
 }
 
 // ---- AI explain ----
