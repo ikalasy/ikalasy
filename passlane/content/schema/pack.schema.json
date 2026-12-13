@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://passlane.app/schema/pack.schema.json",
+  "$id": "https://getpasslane.app/schema/pack.schema.json",
   "title": "PassLane content pack",
   "description": "One exam content pack, as defined in passlane/SPEC.md. Cross-field and cross-pack rules (answerIndex within choices, topicId exists, ids unique across packs, packId equals file name, free only for cdl-general-knowledge) are enforced by content/scripts/validate.mjs.",
   "type": "object",

@@ -2,7 +2,7 @@
 
 **Effective date:** [PLACEHOLDER: effective date, e.g. the v1 release date]
 **Who we are:** PassLane is published by Red Whistle Inc., a Delaware corporation, [PLACEHOLDER: postal address] ("PassLane", "we", "us").
-**Contact:** privacy@passlane.app [PLACEHOLDER: confirm this mailbox exists before publishing]
+**Contact:** privacy@getpasslane.app [PLACEHOLDER: confirm this mailbox exists before publishing]
 
 This policy explains what information the PassLane Android app (package `com.passlane.app`) uses,
 where it goes and how long it is kept. We have tried to write it in plain language. The short version:
@@ -205,7 +205,7 @@ Because there is no account, we cannot look you up by name or email. Here is how
   (https://myaccount.google.com and https://myadcenter.google.com) [PLACEHOLDER: confirm URLs].
 - **Data on our server:** usage counters and subscription check results expire on their own within
   about 48 hours. Cached explanations contain no personal information.
-- **Purchase records held by RevenueCat:** email privacy@passlane.app [PLACEHOLDER] with your request.
+- **Purchase records held by RevenueCat:** email privacy@getpasslane.app [PLACEHOLDER] with your request.
   To find your records we need your RevenueCat app user ID [PLACEHOLDER: describe where the app shows
   this ID, e.g. a "Support ID" on the settings screen, once Team A confirms it exists] or, failing
   that, the Google Play order number of your purchase (it starts with "GPA." and is in your Google
@@ -221,5 +221,5 @@ say so in the app's release notes. [PLACEHOLDER: public URL where this policy is
 
 ## 12. Contact
 
-Questions or requests: privacy@passlane.app [PLACEHOLDER: confirm]
+Questions or requests: privacy@getpasslane.app [PLACEHOLDER: confirm]
 Red Whistle Inc. [PLACEHOLDER: postal address]

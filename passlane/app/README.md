@@ -239,7 +239,7 @@ npm run build:aab   # sync-packs, then eas build --platform android --profile pr
       screen plugin is configured yet; `expo-system-ui` is not installed, so prebuild warns that
       `userInterfaceStyle` is ignored on Android).
 - [ ] Publish the privacy policy and fill in the Data safety form (`../store/`); confirm the
-      support mailbox `support@passlane.app` (used by "Report this explanation" in
+      support mailbox `support@getpasslane.app` (used by "Report this explanation" in
       `src/features/study/helpers.ts`) exists.
 - [ ] Have a person check every question against its `source` section of the CDL manual before
       release.

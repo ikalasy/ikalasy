@@ -31,7 +31,7 @@ files. Exit code 0.
 
 1. **Legal review** of `privacy-policy.md`, `subscription-disclosure.md` and the listing disclaimer.
 2. **Fill placeholders** (search for `PLACEHOLDER` and `TO CONFIRM`): publisher legal name and postal
-   address, effective date, the `privacy@passlane.app` and `support@passlane.app` mailboxes (make sure
+   address, effective date, the `privacy@getpasslane.app` and `support@getpasslane.app` mailboxes (make sure
    they exist and are monitored), terms of service URL if any, third-party policy URLs (Google,
    RevenueCat, Anthropic), Anthropic API data-retention terms for the account, where the app shows a
    support/RevenueCat ID, the name of the in-app privacy options entry for ad consent.

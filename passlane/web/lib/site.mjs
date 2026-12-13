@@ -7,7 +7,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = join(HERE, '..', 'assets');
 
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.passlane.app';
-export const DEFAULT_BASE_URL = 'https://passlane.app';
+export const DEFAULT_BASE_URL = 'https://getpasslane.app';
 export const SAMPLE_SIZE = 3;
 
 const PRICE = { unlock: '4.99', annual: '39.99', monthly: '7.99', annualPerMonth: (39.99 / 12).toFixed(2), trialDays: 7 };

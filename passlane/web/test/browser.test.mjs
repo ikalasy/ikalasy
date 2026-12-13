@@ -33,7 +33,7 @@ let dist, server, origin, browser;
 
 before(async () => {
   dist = await mkdtemp(join(tmpdir(), 'passlane-web-browser-'));
-  await build({ packsDir: PACKS, outDir: dist, baseUrl: 'https://passlane.app' });
+  await build({ packsDir: PACKS, outDir: dist, baseUrl: 'https://getpasslane.app' });
   await mkdir(SHOTS, { recursive: true });
   server = createServer(async (req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
@@ -187,7 +187,7 @@ test('practice page is usable without JavaScript (answers in details)', async ()
 test('landing, pack and 404 pages render cleanly at mobile and desktop widths', async () => {
   // Pack paths come from the built sitemap (the live packs directory can change while tests run).
   const sitemap = await readFile(join(dist, 'sitemap.xml'), 'utf8');
-  const packPaths = [...sitemap.matchAll(/<loc>https:\/\/passlane\.app(\/packs\/[^<]+)<\/loc>/g)].map((m) => m[1]);
+  const packPaths = [...sitemap.matchAll(/<loc>https:\/\/getpasslane\.app(\/packs\/[^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.ok(packPaths.length >= 1);
   const paths = ['/', await firstPracticePath(), ...packPaths, '/no-such-page/'];
   for (const [label, viewport] of [['mobile', MOBILE], ['desktop', DESKTOP]]) {

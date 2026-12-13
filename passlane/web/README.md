@@ -11,7 +11,7 @@ node build.mjs --packs <dir> --out <dir> --base-url https://example.com
 SITE_URL=https://staging.example.com npm run build
 ```
 
-`--base-url` (or `SITE_URL`, default `https://passlane.app`) is used for canonical links,
+`--base-url` (or `SITE_URL`, default `https://getpasslane.app`) is used for canonical links,
 Open Graph URLs, JSON-LD, `sitemap.xml` and `robots.txt`. Relative paths resolve against `web/`.
 
 Everything is read from `index.json` at build time; no pack, topic or question ids are hard-coded.

@@ -45,7 +45,7 @@ function loadPlaywright() {
 const APP = path.resolve(__dirname, '..');
 const ART = path.join(__dirname, 'artifacts');
 const PROXY_ORIGIN = 'https://proxy.e2e.test';
-const SUPPORT_EMAIL = 'support@passlane.app';
+const SUPPORT_EMAIL = 'support@getpasslane.app';
 const PROGRESS_KEY = 'passlane/progress/v1';
 
 // ---------- content (same source as the bundle: src/content/generated.ts) ----------

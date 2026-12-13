@@ -96,7 +96,7 @@ Counts (from `node store/check.mjs`): A title 27, short 72; B title 26, short 75
 - Category: **Education**
 - Tags (pick up to five in Play Console from Google's list; suggested): Education, Test preparation,
   Driving, Study tools, Exam prep. Confirm against the tag list Play Console actually offers.
-- Contact email on the listing: placeholder `support@passlane.app` [TO CONFIRM].
+- Contact email on the listing: placeholder `support@getpasslane.app` [TO CONFIRM].
 - Privacy policy URL: the public URL where `privacy-policy.md` is hosted [TO CONFIRM].
 
 ## What's new (v1.0.0, max 500)

@@ -254,7 +254,7 @@ export function explainView(r: ExplainResult): ExplainView {
 }
 
 /** Support mailbox for user reports (matches the Play listing contact in store/listing.md). */
-export const SUPPORT_EMAIL = 'support@passlane.app';
+export const SUPPORT_EMAIL = 'support@getpasslane.app';
 
 /**
  * mailto: link that reports a bad AI-generated explanation (Google Play AI-generated content
